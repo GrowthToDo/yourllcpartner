@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EMAIL } from '../config';
 ---
 <Base title="Terms | Your LLC Partner" description="Terms for using this website and our filing service." crumbs={[{ name: 'Terms', href: '/terms/' }]}>
   <div class="wrap page-head prose">
     <h1>Terms</h1>
     <div class="notice">Draft. Not yet reviewed by a lawyer. You receive the full terms in writing before you pay.</div>
     <h2>Who these terms are with</h2>
-    <p>Your LLC Partner is run by Gautham, Sushma and Sathyanand.</p>
+    <p>Your LLC Partner is run by Gautham, Sushma and Sathyanand. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     <h2>This website</h2>
     <p>The information here is general. It is not legal or tax advice for your case. The free check gives a first screen only. Tax rules change.</p>
     <h2>What we do</h2>

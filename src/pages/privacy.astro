@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EMAIL } from '../config';
 ---
 <Base title="Privacy | Your LLC Partner" description="What this website collects and why." crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
   <div class="wrap page-head prose">
@@ -9,6 +10,8 @@ import Base from '../layouts/Base.astro';
     <p>Your LLC Partner is run by Gautham, Sushma and Sathyanand. We decide how your data is used.</p>
     <h2>Email sign-up</h2>
     <p>If you leave your email, we store it in a Google Sheet with the date and which sign-up form you used. We use it only to email you about this service. We do not sell it. We keep it until you ask us to remove it.</p>
+    <h2>WhatsApp and email messages</h2>
+    <p>If you message or email us, we receive your number or email address and what you write. We use it to answer you. WhatsApp is run by Meta, which handles messages under its own terms.</p>
     <h2>Client documents</h2>
     <p>If you hire us, we collect what we need to prepare your filing. This can include your name, address, citizenship, tax numbers, identity documents, the LLC’s formation and EIN documents, bank statements and financial records. We use them only to prepare your filing and to meet record-keeping duties, and we keep them no longer than that needs. We ask for your written consent first. Do not send documents by email or chat.</p>
     <h2>Why we may use your data</h2>
@@ -20,7 +23,7 @@ import Base from '../layouts/Base.astro';
     <h2>Cookies and logs</h2>
     <p>This site sets no cookies of its own and runs no analytics. Netlify may log technical data such as your IP address.</p>
     <h2>Your rights</h2>
-    <p>You can ask to see, correct, delete or move your data, or object to its use. You can also complain to your local data protection authority. We will add an email address for these requests here soon.</p>
+    <p>You can ask to see, correct, delete or move your data, or object to its use. You can also complain to your local data protection authority. To make a request, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     <h2>Age</h2>
     <p>Our service is for adults. We do not knowingly collect data from anyone under 18.</p>
     <h2>Changes</h2>

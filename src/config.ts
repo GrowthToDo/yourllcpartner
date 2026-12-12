@@ -1,5 +1,7 @@
 export const BRAND = 'Your LLC Partner';
-export const WA_NUMBER: string = ''; // digits with country code
+export const WA_NUMBER: string = '919400474785'; // digits with country code
+export const WA_DISPLAY = '+91 94004 74785';
+export const EMAIL = 'gautham@sellontube.com';
 export const WAITLIST_URL =
   'https://script.google.com/macros/s/AKfycbzWgNu37UAni2yA1Z6N2FLRMg2pJ-eMwbOGJ_Mt7qxWYZgNkpAP5UhiymA4VL0LD2Vj/exec';
 export const NOINDEX: boolean = false;
