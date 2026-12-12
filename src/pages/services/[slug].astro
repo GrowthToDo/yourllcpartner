@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Price from '../../components/Price.astro';
+import { OFFER_ON, OFFER_TERMS } from '../../config';
+import { services, type Service } from '../../data/services';
+import { CHECKED } from '../../data/sources';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [
+  {
+    '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: abs(path),
+    provider: { '@id': abs('/#org') },
+    offers: { '@type': 'Offer', price: s.price.replace('$', ''), priceCurrency: 'USD' },
+  },
+  { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={s.title} description={s.description} schema={schema} crumbs={[{ name: 'Services', href: '/services/' }, { name: s.name, href: path }]}>
+  <div class="wrap page-head two">
+    <div>
+      <h1>{s.h1}</h1>
+      <p class="sub">{s.intro}</p>
+      <div class="actions"><a class="btn" href="/contact/">Contact us</a><a href="/pricing/">See pricing</a></div>
+    </div>
+    <div class="card">
+      <Price s={s} />
+      <p>{s.priceNote}</p>
+      {OFFER_ON && s.offer && <p class="micro">{OFFER_TERMS}</p>}
+    </div>
+  </div>
+  <section class="alt">
+    <div class="wrap two">
+      <div><h2>What is included</h2><ul class="ticks">{s.included.map((i) => <li>{i}</li>)}</ul></div>
+      <div>
+        <h3>This is for you if</h3><ul>{s.forWho.map((i) => <li>{i}</li>)}</ul>
+        <h3 style="margin-top:28px">We do not handle</h3><ul>{s.notFor.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>What to know</h2>
+      <div class="table"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <h2 style="margin-top:56px">Questions</h2>
+      <Faq items={s.faq} />
+      <SourceNote checked={CHECKED} links={s.sources} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,7 +1,20 @@
 # yourllpartner
 
-Landing page for the Form 5472 filing service (LLC Support). Static HTML, no build step. Netlify publishes `public/`.
+Website for Your LLC Partner (yourllcpartner.com). Astro, static. Netlify builds with `npm run build` and publishes `dist/`.
 
-Contact buttons: set `WA_NUMBER` (digits with country code) near the bottom of `public/index.html`.
+```
+npm install
+npm run dev      # local preview
+npm run build    # production build
+```
 
-Email sign-ups: the form posts to the Apps Script in `apps-script/waitlist.gs`, which adds rows to the Waitlist tab of the index sheet. Set `WAITLIST_URL` in `public/index.html`.
+## Settings: `src/config.ts`
+- `WA_NUMBER`: WhatsApp number, digits with country code. Empty = buttons go to the contact page.
+- `WAITLIST_URL`: Apps Script web app for email sign-ups (`apps-script/waitlist.gs`).
+- `NOINDEX`: keep `true` until the contact method and the preparer's facts are confirmed.
+- `SHOW_EXPERIENCE_LINE`: keep `false` until the preparer confirms the 200+ figure.
+
+## Content
+- Services: `src/data/services.ts`
+- Articles: `src/content/resources/*.md`
+- Every deadline, fee or penalty needs an official source URL and the date checked.

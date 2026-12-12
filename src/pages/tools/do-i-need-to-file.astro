@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Quiz from '../../components/Quiz.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { S, CHECKED } from '../../data/sources';
+---
+<Base title="Do I need to file Form 5472? Free 7-question check | Your LLC Partner" description="Answer seven questions to see whether your foreign-owned LLC likely needs Form 5472 for 2026. Free, and your answers stay in your browser." crumbs={[{ name: 'Do I need to file?', href: '/tools/do-i-need-to-file/' }]}>
+  <div class="wrap page-head">
+    <h1>Do I need to file Form 5472?</h1>
+    <p class="sub">Seven short questions. Free. Your answers stay in your browser. This is a first screen, not tax advice.</p>
+    <Quiz />
+    <SourceNote checked={CHECKED} links={[S.i5472]} />
+  </div>
+</Base>

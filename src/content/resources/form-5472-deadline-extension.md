@@ -1,0 +1,30 @@
+---
+title: "Form 5472 deadline and how to extend it with Form 7004"
+description: "The 2027 due date for Form 5472 and how a foreign-owned LLC asks for more time."
+published: 2026-12-12
+updated: 2026-12-12
+service: { name: "Form 7004 extension", href: "/services/form-7004-extension/" }
+sources:
+  - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]
+  - ["IRS Instructions for Form 7004", "https://www.irs.gov/instructions/i7004"]
+---
+
+For a calendar tax year 2026, Form 5472 with its pro forma 1120 is due on 15 April 2027.
+
+## Asking for more time
+
+Send Form 7004 by the regular due date. For a foreign-owned single-member LLC:
+
+- Enter the Form 1120 code on Part I, line 1.
+- Write "Foreign-owned U.S. DE" across the top.
+- Fax or mail it to the address in the Form 5472 instructions, not the usual Form 7004 address.
+
+No signature is required on Form 7004. The extension is generally six months, with special rules for June year-ends.
+
+## What an extension does not do
+
+It does not give more time to pay any tax. It also does not extend your personal Form 1040-NR.
+
+## Keep the proof
+
+Keep the fax transmission report or mailing receipt. It shows when you sent the form.

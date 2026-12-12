@@ -1,0 +1,20 @@
+---
+const links = [
+  ['Services', '/services/'],
+  ['Pricing', '/pricing/'],
+  ['Deadlines', '/tools/deadlines/'],
+  ['How we review', '/how-we-review/'],
+  ['Resources', '/resources/'],
+  ['About', '/about/'],
+];
+const path = Astro.url.pathname;
+---
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="logo" href="/">Your LLC Partner<i>.</i></a>
+    <nav aria-label="Main">
+      <ul>{links.map(([n, h]) => <li><a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{n}</a></li>)}</ul>
+    </nav>
+    <a class="btn small" href="/contact/">Contact us</a>
+  </div>
+</header>

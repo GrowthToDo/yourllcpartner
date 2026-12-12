@@ -1,0 +1,31 @@
+---
+title: "Pro forma 1120 for a foreign-owned LLC: what goes on it"
+description: "What the pro forma Form 1120 is, which items to fill, and how it travels with Form 5472."
+published: 2026-12-12
+updated: 2026-12-12
+service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
+sources:
+  - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]
+  - ["IRS Instructions for Form 1120", "https://www.irs.gov/instructions/i1120"]
+---
+
+A pro forma 1120 is a cover return. It exists so that a foreign-owned single-member LLC has a return to attach Form 5472 to. It does not make your LLC a corporation for income tax.
+
+## What to fill in
+
+- The LLC's name and address.
+- Item B, the employer identification number (EIN).
+- Item E on page one, the boxes for an initial return, final return, or a change of name or address.
+- "Foreign-owned U.S. DE" written across the top.
+
+## What to attach
+
+Form 5472, one for each related party the LLC had reportable transactions with.
+
+## Where it goes
+
+Send the pair by fax or mail to the address in the Form 5472 instructions. It is not e-filed, and it does not go to the usual Form 1120 address.
+
+## Due date
+
+The same as Form 1120. For calendar year 2026 that is 15 April 2027.

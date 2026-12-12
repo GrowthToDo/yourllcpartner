@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import WaitlistForm from '../components/WaitlistForm.astro';
+import { EMAIL, WA_DISPLAY, waLink } from '../config';
+---
+<Base title="Contact Your LLC Partner" description="Get in touch about your US LLC tax filing." crumbs={[{ name: 'Contact', href: '/contact/' }]}>
+  <div class="wrap page-head">
+    <h1>Contact us</h1>
+    <p class="sub">Ask us about your filing on WhatsApp or by email.</p>
+    <div class="actions"><a class="btn" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+    <p class="micro">WhatsApp: {WA_DISPLAY}</p>
+    <p>Not ready to talk? Leave your email and we will write to you.</p>
+    <WaitlistForm id="email-contact" label="Your email" />
+    <div class="notice">Do not send documents, passport details or ID numbers in a message.</div>
+  </div>
+</Base>

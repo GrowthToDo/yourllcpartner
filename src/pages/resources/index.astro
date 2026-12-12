@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const posts = await getCollection('resources');
+---
+<Base title="Guides for non-US owners of US LLCs | Your LLC Partner" description="Plain guides to Form 5472, the pro forma 1120, deadlines and extensions, with official sources." crumbs={[{ name: 'Resources', href: '/resources/' }]}>
+  <div class="wrap page-head">
+    <h1>Resources</h1>
+    <p class="sub">Plain guides, with the official source for every rule.</p>
+    <ul class="grid">{posts.map((p) => <li class="card"><h3>{p.data.title}</h3><p>{p.data.description}</p><a class="more" href={`/resources/${p.id}/`}>Read the guide</a></li>)}</ul>
+  </div>
+  <CtaBand />
+</Base>

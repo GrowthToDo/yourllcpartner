@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { S, CHECKED } from '../../data/sources';
+const rows = [
+  ['Form 1065 (multi-member LLC)', '15 March 2027', 'Form 7004'],
+  ['Form 5472 with pro forma 1120', '15 April 2027', 'Form 7004, by fax or mail'],
+  ['Form 1040-NR, with wages subject to US withholding or a US office', '15 April 2027', 'Form 4868'],
+  ['Form 1040-NR, all other cases', '15 June 2027', 'Form 4868'],
+  ['Delaware LLC annual tax ($400)', '1 June 2027', 'Not covered here'],
+  ['Wyoming LLC annual report', 'First day of your anniversary month', 'Not covered here'],
+];
+---
+<Base title="US LLC filing deadlines 2027 for non-residents | Your LLC Partner" description="2027 due dates for Form 5472, Form 1065, Form 1040-NR, the Delaware LLC tax and the Wyoming annual report, with official sources." crumbs={[{ name: 'Deadlines', href: '/tools/deadlines/' }]}>
+  <div class="wrap page-head">
+    <h1>US LLC filing deadlines for 2027</h1>
+    <p class="sub">Federal dates are for tax year 2026 on a calendar year.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Filing</th><th scope="col">Due</th><th scope="col">For more time</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <SourceNote checked={CHECKED} links={[S.i1065, S.i5472, S.i1040nr, S.nra, S.i7004, S.de, S.wy]} />
+  </div>
+  <CtaBand />
+</Base>

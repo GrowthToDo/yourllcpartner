@@ -1,0 +1,11 @@
+---
+interface Props { title?: string; text?: string }
+const { title = 'Not sure what your LLC has to file?', text = 'Answer seven questions about Form 5472. Free, and your answers stay in your browser.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="actions"><a class="btn" href="/tools/do-i-need-to-file/">Check if I need to file</a><a href="/contact/">Contact us</a></div>
+  </div>
+</section>

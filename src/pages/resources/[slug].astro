@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('resources')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const path = `/resources/${post.id}/`;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author: { '@id': abs('/#org') }, publisher: { '@id': abs('/#org') } }];
+---
+<Base title={`${d.title} | Your LLC Partner`} description={d.description} schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
+  <article class="wrap page-head prose">
+    <h1>{d.title}</h1>
+    <p class="micro">Checked and updated {fmt(d.updated)}. General information, not tax advice.</p>
+    <Content />
+    <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>
+    <SourceNote checked={fmt(d.updated)} links={d.sources} />
+  </article>
+  <CtaBand />
+</Base>

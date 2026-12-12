@@ -1,0 +1,40 @@
+---
+title: "Form 5472 for a foreign-owned single-member LLC"
+description: "Who must file Form 5472, what counts as a reportable transaction, when it is due and how to send it."
+published: 2026-12-12
+updated: 2026-12-12
+service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
+sources:
+  - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]
+---
+
+If you live outside the US and alone own a US LLC, you may have to file Form 5472 each year, even when the LLC earned nothing.
+
+## Who must file
+
+A US LLC with one foreign owner that is disregarded for tax is treated as a corporation for this one reporting rule. It files Form 5472 when it had a reportable transaction with a related party, such as you.
+
+## What counts as a reportable transaction
+
+- Money paid between the LLC and you or another related party, such as sales, rent, interest or loans.
+- Amounts paid or received to form, buy, sell or close the LLC.
+- Money you put into the LLC, and money it paid out to you.
+- Dealings for no payment, or for less than full value.
+
+Each related party needs its own Form 5472.
+
+## What you file
+
+Form 5472 is attached to a pro forma Form 1120. On that 1120 you give only the LLC's name, address and items B and E on page one, with "Foreign-owned U.S. DE" written across the top.
+
+## When it is due
+
+For a calendar tax year 2026, the due date is 15 April 2027. If the owner has a US tax year, the LLC uses it.
+
+## How to send it
+
+It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Check the current instructions before you send.
+
+## The penalty
+
+The IRS can charge $25,000 when the form is not filed when due. A substantially incomplete form counts as not filed. Keep the records behind your figures.

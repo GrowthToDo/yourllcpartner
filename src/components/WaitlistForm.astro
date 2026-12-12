@@ -1,0 +1,30 @@
+---
+import { WAITLIST_URL } from '../config';
+interface Props { id: string; label?: string }
+const { id, label = 'Not ready yet? Leave your email and we will keep you posted.' } = Astro.props;
+---
+<form class="wait" data-source={id} data-url={WAITLIST_URL} novalidate>
+  <label for={id}>{label}</label>
+  <div class="row"><input id={id} name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Keep me posted</button></div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="status" role="status">We will only email you about this service. See our <a href="/privacy/">privacy note</a>.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('.wait').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = f.elements.namedItem('email') as HTMLInputElement;
+      const trap = f.elements.namedItem('website') as HTMLInputElement;
+      const btn = f.querySelector('button')!;
+      const status = f.querySelector('.status')!;
+      if (!input.value.trim() || !input.checkValidity()) { status.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+      btn.disabled = true;
+      status.textContent = 'Saving...';
+      fetch(f.dataset.url!, { method: 'POST', body: new URLSearchParams({ email: input.value.trim(), website: trap.value, source: f.dataset.source! }) })
+        .then((r) => r.json())
+        .then((d) => { if (!d.ok) throw new Error(); input.value = ''; status.textContent = 'Thank you. You are on the list.'; })
+        .catch(() => { status.textContent = 'That did not go through. Please try again.'; })
+        .finally(() => { btn.disabled = false; });
+    });
+  });
+</script>
