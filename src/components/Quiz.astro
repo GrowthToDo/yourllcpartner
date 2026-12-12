@@ -1,0 +1,58 @@
+<div class="quiz" id="quiz" aria-live="polite"><noscript>Turn on JavaScript to use the check.</noscript></div>
+<script>
+  import { waLink, WA_NUMBER } from '../config';
+  const Q: [string, string?, number?][] = [
+    ['Are you the only owner of the LLC?'],
+    ['Are you a US citizen, green card holder or US tax resident?'],
+    ['Has the LLC asked the IRS to tax it as a corporation?', '', 1],
+    ['Does the LLC have a US office or US staff?'],
+    ['In 2026, did money move between you and the LLC?', 'Count formation fees you paid yourself.', 1],
+    ['Is there a year before 2026 where this filing was due and not sent?', 'Answer No if you formed the LLC in 2026.', 1],
+    ['Has the IRS sent you a letter or penalty notice about this LLC?'],
+  ];
+  const R: Record<string, string[]> = {
+    owners: ['Form 5472 filing is not the right fit', 'An LLC with more than one owner usually files a partnership return (Form 1065). <a href="/services/form-1065-filing/">See Form 1065 filing</a>.'],
+    usperson: ['This service is not the right fit', 'US citizens and residents follow different rules. Ask a CPA or EA.'],
+    notice: ['See a CPA or EA about the letter', 'We do not handle IRS letters or penalties. Do not wait: letters can carry deadlines.'],
+    late: ['See a CPA or EA about the earlier year', 'We file the coming season only and do not handle missed years.'],
+    corp: ['This service is not the right fit', 'An LLC taxed as a corporation files a full return. Ask a CPA or EA.'],
+    usoffice: ['Your case needs a CPA or EA', 'A US office or staff can change what you must file.'],
+    ask: ['Ask us before you decide', 'One of your answers needs a closer look. Formation costs and payments made for the LLC are easy to miss.', 'I did the Form 5472 check and my result needs a closer look. Can you help?'],
+    likely: ['Your LLC likely needs Form 5472 for 2026', 'For a calendar year it is due 15 April 2027. Contact us to get your price and reserve your place.', 'I did the Form 5472 check. My LLC likely needs the 2026 filing. What is the next step?'],
+  };
+  const screen = (a: string[]) => {
+    if (a[0] === 'n') return 'owners';
+    if (a[1] === 'y') return 'usperson';
+    if (a[6] === 'y') return 'notice';
+    if (a[5] === 'y') return 'late';
+    if (a[2] === 'y') return 'corp';
+    if (a[3] === 'y') return 'usoffice';
+    if (a[2] === 'u' || a[4] !== 'y' || a[5] === 'u') return 'ask';
+    return 'likely';
+  };
+  const box = document.getElementById('quiz')!;
+  const ans: string[] = [];
+  function render(focus = false) {
+    const n = ans.length, done = n === Q.length;
+    let h = `<div class="meta">${done ? 'Your result' : `Question ${n + 1} of ${Q.length}`}</div><div class="bar"><i style="width:${(n / Q.length) * 100}%"></i></div>`;
+    if (!done) {
+      const [q, hint, unsure] = Q[n];
+      h += `<p class="q" id="qt" tabindex="-1">${q}</p>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts"><button class="opt" data-v="y">Yes</button><button class="opt" data-v="n">No</button>${unsure ? '<button class="opt" data-v="u">Not sure</button>' : ''}</div>`;
+      if (n) h += '<button class="link" data-back>Back</button>';
+    } else {
+      const [title, text, msg] = R[screen(ans)];
+      h += `<div class="res"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p>`;
+      if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
+      h += '</div><button class="link" data-back>Change my last answer</button>';
+    }
+    box.innerHTML = h;
+    if (focus) document.getElementById('qt')!.focus({ preventScroll: true });
+  }
+  box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-back')) ans.pop(); else ans.push(b.dataset.v!);
+    render(true);
+  });
+  render();
+</script>

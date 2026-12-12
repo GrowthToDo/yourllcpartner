@@ -1,0 +1,14 @@
+---
+import { services } from '../data/services';
+---
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong>Services</strong><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+      <div><strong>Free tools</strong><ul><li><a href="/tools/do-i-need-to-file/">Do I need to file?</a></li><li><a href="/tools/deadlines/">Filing deadlines</a></li><li><a href="/resources/">Resources</a></li></ul></div>
+      <div><strong>Company</strong><ul><li><a href="/about/">About</a></li><li><a href="/how-we-review/">How we review</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><strong>Legal</strong><ul><li><a href="/security/">Document security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    </div>
+    <p>Your LLC Partner is not affiliated with the IRS or any state agency. We are not a CPA, EA or law firm, and we do not give legal or tax advice through this website. We cannot represent you before the IRS.</p>
+  </div>
+</footer>

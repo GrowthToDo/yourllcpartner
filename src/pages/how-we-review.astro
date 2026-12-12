@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../config';
+const checks = [
+  'You are the only owner, and whether you are a US person.',
+  'Whether the LLC chose to be taxed as a corporation.',
+  'Whether it has a US office or US staff.',
+  'The LLC’s name, address and EIN against its IRS letter.',
+  'State and date of formation.',
+  'Your name, address, citizenship and tax numbers.',
+  'Every account the LLC used, for the whole year.',
+  'Money you put in, including fees you paid for the LLC.',
+  'Money you took out.',
+  'Loans between you and the LLC.',
+  'Payments to or from your family or your other businesses.',
+  'Total assets at year end.',
+  'You read and approve the finished forms before they are sent.',
+];
+---
+<Base title="How we review your LLC filing | Your LLC Partner" description="Who prepares your filing, what gets checked before it is sent, and what we do not do." crumbs={[{ name: 'How we review', href: '/how-we-review/' }]}>
+  <div class="wrap page-head prose">
+    <h1>How we review your filing</h1>
+    <h2>Who prepares it</h2>
+    <p>Your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). The preparer is not a CA, CPA or EA.</p>
+    {SHOW_EXPERIENCE_LINE && <p>{EXPERIENCE_LINE}</p>}
+    <h2>What we check on a Form 5472 filing</h2>
+    <ol>{checks.map((c) => <li>{c}</li>)}</ol>
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not represent you before the IRS.</li>
+      <li>We do not handle penalty notices or missed years.</li>
+      <li>We do not give legal or income tax advice.</li>
+      <li>We cannot promise how the IRS will respond.</li>
+    </ul>
+  </div>
+  <CtaBand />
+</Base>

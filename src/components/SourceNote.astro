@@ -1,0 +1,7 @@
+---
+interface Props { checked: string; links: [string, string][] }
+const { checked, links } = Astro.props;
+---
+<div class="source">Official sources, checked {checked}:
+  <ul>{links.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul>
+</div>

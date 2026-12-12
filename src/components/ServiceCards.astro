@@ -1,0 +1,13 @@
+---
+import { services } from '../data/services';
+---
+<ul class="grid">
+  {services.map((s) => (
+    <li class="card">
+      <h3>{s.name}</h3>
+      <p>{s.summary}</p>
+      <p><strong>{s.price ? (s.flat ? s.price : `From ${s.price}`) : 'Ask us'}</strong></p>
+      <a class="more" href={`/services/${s.slug}/`}>See {s.name}</a>
+    </li>
+  ))}
+</ul>
