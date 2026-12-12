@@ -1,0 +1,217 @@
+<div class="quiz de" id="de-calc">
+  <noscript><p>Turn on JavaScript to use the calculator. The rules it uses are written out below.</p></noscript>
+  <div id="de-ui" hidden>
+    <fieldset>
+      <legend>What do you own?</legend>
+      <label class="pick"><input type="radio" name="de-type" value="llc" checked> Delaware LLC</label>
+      <label class="pick"><input type="radio" name="de-type" value="corp"> Delaware corporation</label>
+    </fieldset>
+
+    <div id="de-llc">
+      <label for="de-series">Number of registered series (most LLCs have none)</label>
+      <input id="de-series" type="text" inputmode="numeric" value="0" autocomplete="off">
+    </div>
+
+    <div id="de-corp" hidden>
+      <p class="hint">Copy the share numbers from your certificate of incorporation. Enter 0 as par value for no-par stock.</p>
+      {[1, 2, 3].map((n) => (
+        <div class="row">
+          <div>
+            <label for={`de-sh${n}`}>Authorized shares, class {n}{n > 1 ? ' (optional)' : ''}</label>
+            <input id={`de-sh${n}`} type="text" inputmode="numeric" autocomplete="off">
+          </div>
+          <div>
+            <label for={`de-par${n}`}>Par value per share, USD, class {n}</label>
+            <input id={`de-par${n}`} type="text" inputmode="decimal" autocomplete="off" placeholder="0.0001">
+          </div>
+        </div>
+      ))}
+      <p class="hint">The next two boxes are for the second method, which is often much lower. Fill in both or neither.</p>
+      <label for="de-issued">Total issued shares, all classes, including treasury shares</label>
+      <input id="de-issued" type="text" inputmode="numeric" autocomplete="off">
+      <label for="de-assets">Total gross assets, USD (as on Form 1120, Schedule L)</label>
+      <input id="de-assets" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+
+    <button type="button" class="btn" id="de-go">Calculate</button>
+    <div id="de-out" aria-live="polite"></div>
+    <div id="de-actions" hidden>
+      <button type="button" class="btn small" id="de-copy">Copy result</button>
+      <button type="button" class="btn small" id="de-ics">Download calendar reminder</button>
+      <p class="hint" id="de-said" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { assumedParWorking, authorizedWorking, franchiseTax, llcTax, usd, LLC_TAX, SERIES_TAX, REPORT_FEE, type ShareClass } from '../data/delaware';
+  import { buildIcs } from '../data/ics';
+
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const out = $('de-out');
+  const box = $('de-calc');
+  const isCorp = () => box.querySelector<HTMLInputElement>('input[name="de-type"]:checked')!.value === 'corp';
+  const NOTE = 'An estimate, not tax or legal advice. The bill from Delaware governs.';
+  // What "Copy result" and the calendar button use. Set by each successful calculation.
+  let last: { text: string; date: string; title: string; kind: string } | null = null;
+
+  // Returns '' for an empty box, throws a message for anything that is not a plain number.
+  function read(id: string, label: string, whole: boolean): string {
+    const el = $(id);
+    const v = el.value.replace(/[,$\s]/g, '');
+    const ok = v === '' || (whole ? /^\d{1,12}$/ : /^(\d{1,15}(\.\d{0,10})?|\.\d{1,10})$/).test(v);
+    el.setAttribute('aria-invalid', String(!ok));
+    if (!ok) throw new Error(`${label}: enter a ${whole ? 'whole number' : 'number'}, 0 or more.`);
+    return v;
+  }
+
+  const list = (steps: string[]) => `<ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+  const card = (name: string, tax: string, steps: string[], lower: boolean) =>
+    `<div class="method${lower ? ' lower' : ''}"><h3>${name}</h3><p class="amount">${tax}</p>${lower ? '<p class="tag">Lower: this is what you owe</p>' : ''}${list(steps)}</div>`;
+
+  function llcResult() {
+    const series = Number(read('de-series', 'Registered series', true) || 0);
+    const total = llcTax(series);
+    const steps = [`LLC annual tax: ${usd(LLC_TAX)}.`];
+    if (series) steps.push(`Registered series: ${series} x ${usd(SERIES_TAX)} = ${usd(series * SERIES_TAX)}.`, `Total: ${usd(total)}.`);
+    last = {
+      kind: 'llc', date: '20270601', title: 'Delaware LLC annual tax due',
+      text: [`Delaware LLC annual tax for calendar year 2026: ${usd(total)}`, 'Due: 1 June 2027', ...steps].join('\n'),
+    };
+    return `<p class="total">${usd(total)}</p>
+      <p>Delaware annual tax for calendar year 2026, due <strong>1 June 2027</strong>. An LLC files no annual report.</p>${list(steps)}`;
+  }
+
+  function corpResult() {
+    const classes: ShareClass[] = [];
+    for (const n of [1, 2, 3]) {
+      const shares = read(`de-sh${n}`, `Authorized shares, class ${n}`, true);
+      const par = read(`de-par${n}`, `Par value, class ${n}`, false);
+      if (!shares && !par) continue;
+      if (!Number(shares)) throw new Error(`Class ${n}: enter the authorized shares, above 0.`);
+      if (!par) throw new Error(`Class ${n}: enter the par value. Use 0 for no-par stock.`);
+      classes.push({ shares: Number(shares), par });
+    }
+    if (!classes.length) throw new Error('Enter the authorized shares and par value for at least one class.');
+    const issued = read('de-issued', 'Issued shares', true);
+    const assets = read('de-assets', 'Total gross assets', false);
+    if (!issued !== !assets) throw new Error('Fill in both issued shares and total gross assets, or leave both empty.');
+    const authorized = classes.reduce((n, c) => n + c.shares, 0);
+    if (issued && !Number(issued)) throw new Error('Issued shares must be above 0.');
+    if (Number(issued) > authorized) throw new Error('Issued shares cannot be more than authorized shares. Check both numbers.');
+
+    const r = franchiseTax(classes, issued ? Number(issued) : undefined, assets || undefined);
+    const asmSteps = authorizedWorking(r.authorized);
+    const apvcSteps = r.apvc ? assumedParWorking(r.apvc, Number(issued), assets) : [];
+    const installments = r.tax >= 5000 ? 'At $5,000 or more, Delaware asks for estimated payments during the year: 40% by 1 June, 20% by 1 September, 20% by 1 December and the rest by 1 March.' : '';
+
+    const text = [
+      `Delaware corporation franchise tax estimate: ${usd(r.tax)}`,
+      `Annual report fee: ${usd(REPORT_FEE)}. Total: ${usd(r.total)}`,
+      'Annual report and tax for calendar year 2026 due: 1 March 2027',
+      '', `Authorized shares method: ${usd(r.asm)}`, ...asmSteps.map((s) => '- ' + s),
+    ];
+    if (r.apvc) text.push('', `Assumed par value capital method: ${usd(r.apvc.tax)}`, ...apvcSteps.map((s) => '- ' + s));
+    if (installments) text.push('', installments);
+    last = { kind: 'corp', date: '20270301', title: 'Delaware annual report and franchise tax due', text: text.join('\n') };
+
+    let h = `<p class="total">${usd(r.total)}</p>
+      <p>Estimate for calendar year 2026, due <strong>1 March 2027</strong>: ${usd(r.tax)} franchise tax plus the ${usd(REPORT_FEE)} annual report fee.</p>
+      <div class="methods">`;
+    h += card('Authorized shares method', usd(r.asm), asmSteps, !!r.apvc && r.asm < r.apvc.tax);
+    h += r.apvc
+      ? card('Assumed par value capital method', usd(r.apvc.tax), apvcSteps, r.apvc.tax < r.asm)
+      : '<div class="method"><h3>Assumed par value capital method</h3><p>Add issued shares and total gross assets above to check this method. It can be much lower.</p></div>';
+    h += '</div>';
+    if (r.apvc && r.apvc.tax === r.asm) h += '<p>Both methods give the same tax.</p>';
+    if (installments) h += `<p>${installments}</p>`;
+    return h;
+  }
+
+  function reset() {
+    last = null;
+    $('de-actions').hidden = true;
+    $('de-said').textContent = '';
+  }
+
+  function calc() {
+    box.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    reset();
+    try {
+      out.innerHTML = (isCorp() ? corpResult() : llcResult()) + `<p class="hint">${NOTE}</p>`;
+      out.className = '';
+      $('de-actions').hidden = false;
+    } catch (e) {
+      out.textContent = (e as Error).message;
+      out.className = 'err';
+    }
+  }
+
+  $('de-ui').hidden = false;
+  $('de-go').addEventListener('click', calc);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') calc(); });
+  box.addEventListener('input', () => { if (last) { reset(); out.textContent = ''; } });
+  box.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name !== 'de-type') return;
+    $('de-llc').hidden = isCorp();
+    $('de-corp').hidden = !isCorp();
+    out.textContent = '';
+    reset();
+  });
+
+  $('de-copy').addEventListener('click', async () => {
+    if (!last) return;
+    const text = `${last.text}\n\n${NOTE}\n${location.origin}${location.pathname}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      $('de-said').textContent = 'Copied.';
+    } catch {
+      $('de-said').textContent = 'Your browser blocked copying. Select the result and copy it by hand.';
+    }
+  });
+
+  $('de-ics').addEventListener('click', () => {
+    if (!last) return;
+    const ics = buildIcs({
+      uid: `de-${last.kind}-${last.date}@yourllcpartner.com`,
+      date: last.date,
+      title: last.title,
+      description: `${last.text}\n\n${NOTE}`,
+      now: new Date(),
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = `delaware-${last.kind}-due-${last.date}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $('de-said').textContent = 'Reminder file downloaded. Open it to add the date, with an alert 14 days before, to your calendar.';
+  });
+</script>
+
+<style>
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+  label { display: block; font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
+  label.pick { display: inline-flex; gap: 8px; align-items: center; margin: 0 20px 0 0; font-weight: 600; }
+  input[type='text'] { width: 100%; font: 600 16px var(--sans); color: var(--ink); border: 1px solid #9aa6b8; border-radius: 10px; padding: 12px 14px; }
+  input[aria-invalid='true'] { border-color: #a12622; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+  .btn { margin-top: 24px; }
+  .de { max-width: 760px; }
+  #de-out:not(:empty) { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+  #de-out.err { color: #a12622; font-weight: 700; }
+  #de-out :global(p), #de-out :global(ol) { margin-top: 10px; }
+  #de-out :global(ol) { padding-left: 20px; overflow-wrap: anywhere; }
+  #de-out :global(.total) { font: 600 40px var(--serif); color: var(--navy); margin-top: 0; }
+  #de-out :global(.methods) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  #de-out :global(.method) { border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 14px; }
+  #de-out :global(.method.lower) { border: 2px solid var(--navy); }
+  #de-out :global(.method h3) { margin: 0; font-size: 16px; }
+  #de-out :global(.amount) { font: 600 28px var(--serif); color: var(--navy); }
+  #de-out :global(.tag) { font-weight: 700; margin-top: 0; }
+  #de-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  #de-actions[hidden] { display: none; }
+  #de-actions .btn { margin-top: 0; }
+  #de-said { flex-basis: 100%; margin: 0; }
+  @media (max-width: 600px) { .row, #de-out :global(.methods) { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,59 @@
+---
+import { DEADLINES } from '../data/calendar';
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+---
+<div class="dc" id="dc">
+  <fieldset>
+    <legend>Tick the filings that apply to you</legend>
+    {DEADLINES.map((d) => (
+      <label><input type="checkbox" autocomplete="off" value={d.id}> <span>{d.name}</span></label>
+    ))}
+    <label class="sel"><span>Wyoming annual report, if your LLC was formed there before 2027</span>
+      <select id="dc-wy" autocomplete="off">
+        <option value="">Not a Wyoming LLC</option>
+        {months.map((m, i) => <option value={i + 1}>Formed in {m}</option>)}
+      </select>
+    </label>
+    <label><input type="checkbox" id="dc-ext" autocomplete="off"> <span>I will send Form 7004: add the extended dates too</span></label>
+  </fieldset>
+  <button type="button" class="btn">Download calendar file (.ics)</button>
+  <p class="status micro" role="status"></p>
+  <noscript><p class="notice">Turn on JavaScript to build the calendar file. All the dates are in the table above.</p></noscript>
+</div>
+
+<script>
+  import { DEADLINES, wyoming, toIcs } from '../data/calendar';
+  const root = document.getElementById('dc')!;
+  const status = root.querySelector('.status')!;
+  root.addEventListener('change', () => (status.textContent = ''));
+  root.querySelector('button')!.addEventListener('click', () => {
+    const ids = [...root.querySelectorAll<HTMLInputElement>('input[value]:checked')].map((b) => b.value);
+    const items = DEADLINES.filter((d) => ids.includes(d.id));
+    const month = Number(root.querySelector<HTMLSelectElement>('#dc-wy')!.value);
+    if (month) items.push(wyoming(month));
+    if (!items.length) {
+      status.textContent = 'Tick at least one filing, or pick your Wyoming month.';
+      return;
+    }
+    const ext = root.querySelector<HTMLInputElement>('#dc-ext')!.checked;
+    const url = URL.createObjectURL(new Blob([toIcs(items, ext)], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'us-llc-deadlines-2027.ics';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Calendar file created. Open it to add the dates to Google Calendar, Outlook or Apple Calendar.';
+  });
+</script>
+
+<style>
+  .dc { max-width: 760px; margin-top: 20px; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 12px; margin: 0 0 20px; min-width: 0; }
+  legend { font-weight: 700; color: var(--navy); padding: 0 6px; }
+  label { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+  input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--navy); }
+  .sel { flex-direction: column; gap: 6px; }
+  select { font: 600 16px var(--sans); padding: 8px; border: 1px solid #9aa6b8; border-radius: 10px; max-width: 100%; }
+</style>

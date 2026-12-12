@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DeadlineCalendar from '../../components/DeadlineCalendar.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { S, CHECKED } from '../../data/sources';
@@ -8,19 +9,57 @@ const rows = [
   ['Form 5472 with pro forma 1120', '15 April 2027', 'Form 7004, by fax or mail'],
   ['Form 1040-NR, with wages subject to US withholding or a US office', '15 April 2027', 'Form 4868'],
   ['Form 1040-NR, all other cases', '15 June 2027', 'Form 4868'],
+  ['Delaware corporation annual report and franchise tax', '1 March 2027', 'Not covered here'],
   ['Delaware LLC annual tax ($400)', '1 June 2027', 'Not covered here'],
   ['Wyoming LLC annual report', 'First day of your anniversary month', 'Not covered here'],
 ];
+const description = '2027 due dates for non-resident LLC owners: Form 5472, 1065, 1040-NR, Delaware and Wyoming. Download the dates you need as a calendar file.';
+const schema = [{
+  '@type': 'WebApplication', name: 'US LLC deadline calendar 2027', url: new URL(Astro.url.pathname, Astro.site).href, description,
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
+}];
 ---
-<Base title="US LLC filing deadlines 2027 for non-residents | Your LLC Partner" description="2027 due dates for Form 5472, Form 1065, Form 1040-NR, the Delaware LLC tax and the Wyoming annual report, with official sources." crumbs={[{ name: 'Deadlines', href: '/tools/deadlines/' }]}>
+<Base title="US LLC tax deadlines 2027 for non-residents + calendar" description={description} schema={schema} crumbs={[{ name: 'Deadlines', href: '/tools/deadlines/' }]}>
   <div class="wrap page-head">
-    <h1>US LLC filing deadlines for 2027</h1>
-    <p class="sub">Federal dates are for tax year 2026 on a calendar year.</p>
+    <h1>US LLC filing deadlines 2027 for non-residents</h1>
+    <p class="sub">Federal dates are for tax year 2026 on a calendar year. Pick the ones that apply and add them to your calendar.</p>
     <div class="table"><table>
       <thead><tr><th scope="col">Filing</th><th scope="col">Due</th><th scope="col">For more time</th></tr></thead>
       <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
-    <SourceNote checked={CHECKED} links={[S.i1065, S.i5472, S.i1040nr, S.nra, S.i7004, S.de, S.wy]} />
+
+    <div class="prose">
+      <h2>Add your deadlines to your calendar</h2>
+      <p>The file is made in your browser. Each date is an all-day event with a reminder 14 days before. Nothing is sent or saved.</p>
+    </div>
+    <DeadlineCalendar />
+
+    <div class="prose">
+      <h2>When must Form 5472 be filed?</h2>
+      <p>With the return it is attached to, by that return's due date, including extensions. A foreign-owned single-member LLC attaches it to a pro forma Form 1120. For calendar year 2026 that is 15 April 2027. With a timely <a href="/services/form-7004-extension/">Form 7004</a>, the extension is generally six months, to 15 October 2027. See <a href="/resources/form-5472-deadline-extension/">how to extend Form 5472</a>.</p>
+
+      <h2>My tax year at home runs April to March. Which year applies?</h2>
+      <p>The LLC uses the tax year its owner uses for US tax filing. If the owner has no US tax year, the LLC uses the calendar year. So a tax year you use only for filing in your own country does not set the date.</p>
+      <p>If your US tax year is not the calendar year, the Form 1120 due date is generally the 15th day of the 4th month after the year ends. June year-ends have special rules. The dates on this page and in the calendar file are not for you.</p>
+
+      <h2>What is the deadline for non-residents to file their US taxes?</h2>
+      <p>For the personal return, Form 1040-NR: 15 April 2027 if you had wages subject to US withholding or have an office or place of business in the US, otherwise 15 June 2027. This is separate from the LLC's Form 5472.</p>
+
+      <h2>What is the deadline for filing US LLC taxes?</h2>
+      <p>It depends on how the LLC is taxed. One foreign owner and no corporation election: Form 5472 with pro forma 1120, 15 April 2027. Two or more owners taxed as a partnership: Form 1065, 15 March 2027. State fees and reports have their own dates.</p>
+
+      <h2>What if a date falls on a weekend or holiday?</h2>
+      <p>A federal filing due on a Saturday, Sunday or legal holiday is on time on the next day that is none of these. The federal dates in the table all fall on weekdays.</p>
+
+      <h2>Not sure which of these apply?</h2>
+      <ul>
+        <li><a href="/tools/do-i-need-to-file/">Do I need to file Form 5472?</a> Seven questions.</li>
+        <li><a href="/tools/form-5472-reportable-transactions/">Reportable transaction checker</a> with a list you can copy.</li>
+        <li><a href="/services/form-5472-filing/">Form 5472 filing service</a> for the 2026 tax year.</li>
+      </ul>
+    </div>
+    <SourceNote checked={CHECKED} links={[S.i1065, S.i5472, S.i1120, S.i7004, S.i1040nr, S.nra, ['26 U.S.C. 7503, weekends and holidays (Cornell LII copy)', 'https://www.law.cornell.edu/uscode/text/26/7503'], S.de, ['Delaware Division of Corporations, annual report and tax payments', 'https://corp.delaware.gov/paytaxes/'], S.wy]} />
   </div>
   <CtaBand />
 </Base>

@@ -1,0 +1,183 @@
+---
+import { waLink, WA_NUMBER } from '../config';
+
+// Every "likely" item must trace to the text of i5472, 26 CFR 1.6038A-2(b) or 26 CFR 1.482-1(i)(7).
+// Anything those sources do not clearly cover is "ask". "where" uses the lines printed on Form 5472 (Rev. 12-2026).
+type Item = { label: string; kind: 'likely' | 'ask'; why: string; rule: string; where?: string };
+
+const PART_V = 'Instructions, Part V';
+const TRANSFER = 'Instructions, Part V; 26 CFR 1.482-1(i)(7)';
+const reg = (n: string) => `26 CFR 1.6038A-2(b)(3)(${n})`;
+const ASK = 'ask' as const;
+const LIKELY = 'likely' as const;
+
+const groups: { title: string; hint?: string; items: Item[] }[] = [
+  {
+    title: 'You and your LLC',
+    items: [
+      { label: 'I paid LLC formation costs myself (state filing fee, formation service)', kind: LIKELY, why: 'Amounts paid in connection with forming the LLC are listed for a foreign-owned disregarded entity.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+      { label: 'I put money into the LLC (not as a loan)', kind: LIKELY, why: 'Contributions to the LLC are listed by name.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+      { label: 'I moved property into the LLC (equipment, domain, software, other assets)', kind: LIKELY, why: 'A contribution or transfer of any property, physical or not, is a transaction.', rule: TRANSFER, where: 'Part V' },
+      { label: 'I took money or property out of the LLC', kind: LIKELY, why: 'Distributions from the LLC are listed by name.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+      { label: 'I paid an LLC bill from my own money (annual state fee, software, registered agent)', kind: LIKELY, why: 'An advance, contribution or other transfer of money is a transaction, however it is made. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 17 if it was a loan' },
+      { label: 'The LLC paid a personal bill of mine', kind: LIKELY, why: 'A transfer of money from the LLC to or for you is a transaction. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 31 if it was a loan' },
+      { label: 'I closed, dissolved, bought or sold the LLC, and money or property moved', kind: LIKELY, why: 'Amounts paid or received in connection with dissolution, acquisition or disposition are listed.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+    ],
+  },
+  {
+    title: 'Loans and interest',
+    hint: 'With you, or with a company outside the US that you own or control.',
+    items: [
+      { label: 'A loan to the LLC, or one still open from an earlier year', kind: LIKELY, why: 'Amounts borrowed are reported, including loans already in place when the year began.', rule: `Instructions, Part IV line 17; ${reg('vii')}`, where: 'Part IV lines 17a and 17b' },
+      { label: 'A loan from the LLC, or one still open from an earlier year', kind: LIKELY, why: 'Amounts loaned are reported, including loans already in place when the year began.', rule: `Instructions, Part IV line 31; ${reg('vii')}`, where: 'Part IV lines 31a and 31b' },
+      { label: 'Interest was paid either way', kind: LIKELY, why: 'Interest paid and received is a listed type.', rule: reg('viii'), where: 'Part IV line 18 (received) or 32 (paid)' },
+    ],
+  },
+  {
+    title: 'Business between the LLC and you, or your company outside the US',
+    hint: 'Count a company only if you own or control it.',
+    items: [
+      { label: 'Goods held for sale (inventory) were bought or sold', kind: LIKELY, why: 'Sales and purchases of inventory are a listed type.', rule: reg('i'), where: 'Part IV line 9 (sales) or 23 (purchases)' },
+      { label: 'Other physical property was bought or sold (equipment, for example)', kind: LIKELY, why: 'Sales and purchases of other tangible property are a listed type.', rule: reg('ii'), where: 'Part IV line 10 (sales) or 24 (purchases)' },
+      { label: 'Rent or royalties were paid either way', kind: LIKELY, why: 'Rents and royalties are a listed type.', rule: reg('iii'), where: 'Part IV rents line 13a (received) or 27a (paid); royalties 13b or 27b' },
+      { label: 'Intellectual property was sold, or a fee was paid to use it (brand, software, design)', kind: LIKELY, why: 'Sales of intangible property and payments for its use are a listed type.', rule: reg('iv'), where: 'Part IV line 14 (received) or 28 (paid)' },
+      { label: 'Services were paid for either way (management, technical, development and so on)', kind: LIKELY, why: 'Payments for technical, managerial and other services are a listed type.', rule: reg('v'), where: 'Part IV line 15 (received) or 29 (paid)' },
+      { label: 'Commissions were paid either way', kind: LIKELY, why: 'Commissions paid and received are a listed type.', rule: reg('vi'), where: 'Part IV line 16 (received) or 30 (paid)' },
+      { label: 'Insurance or reinsurance premiums were paid either way', kind: LIKELY, why: 'Premiums are a listed type.', rule: reg('ix'), where: 'Part IV line 19 (received) or 33 (paid)' },
+      { label: 'Loan guarantee fees were paid either way', kind: LIKELY, why: 'The form has its own lines for loan guarantee fees.', rule: 'Form 5472, Part IV lines 20 and 34', where: 'Part IV line 20 (received) or 34 (paid)' },
+      { label: 'Property or services changed hands free, below full price or as a swap', kind: LIKELY, why: 'Dealings without money, or for less than full value, must be described with an estimate of value.', rule: 'Instructions, Part VI; 26 CFR 1.6038A-2(b)(4)', where: 'Part VI' },
+      { label: 'Some other money or property moved between them', kind: LIKELY, why: 'A foreign-owned disregarded entity also reports other transactions that are not in the monetary list.', rule: TRANSFER, where: 'Part V, or Part IV line 21 or 35' },
+    ],
+  },
+  {
+    title: 'Cases that need a person to look',
+    items: [
+      { label: 'I worked for my own LLC and was not paid for it', kind: ASK, why: 'Unpaid services can matter, but the sources we read do not clearly say how an owner\'s own work is treated.', rule: '26 CFR 1.6038A-2(b)(4)' },
+      { label: 'The LLC dealt with a US company or US person connected to me', kind: ASK, why: 'US related parties count as related parties, but their transactions do not have to be itemised in Parts IV to VI. Ask what you need to file.', rule: 'Instructions, Reportable transaction' },
+      { label: 'The LLC paid, or was paid by, a relative of mine', kind: ASK, why: 'Some family members can be related parties under other tax code sections. Have this checked.', rule: 'Instructions, Related party' },
+      { label: 'The LLC dealt with a business where I hold a share or have some influence, but not clear control', kind: ASK, why: 'Whether that business is a related party depends on ownership and control facts.', rule: 'Instructions, Related party' },
+      { label: 'Money meant for the LLC went to my personal account', kind: ASK, why: 'This can be a transfer between you and the LLC. A preparer needs to see how it happened.', rule: '26 CFR 1.482-1(i)(7)' },
+      { label: 'The LLC only dealt with customers or suppliers who seem unconnected to me', kind: ASK, why: 'The form is about related parties. Confirm that none is related to you, and check the other boxes again, including formation costs.', rule: 'Instructions, Related party' },
+    ],
+  },
+];
+---
+<div class="rc" id="rc">
+  {groups.map((g) => (
+    <fieldset>
+      <legend>{g.title}</legend>
+      {g.hint && <p class="hint">{g.hint}</p>}
+      {g.items.map((i) => (
+        <label>
+          <input type="checkbox" autocomplete="off" data-kind={i.kind} data-why={i.why} data-rule={i.rule} data-where={i.where}>
+          <span>{i.label}</span>
+        </label>
+      ))}
+    </fieldset>
+  ))}
+  <noscript><p class="notice">Turn on JavaScript to see results for your ticks. You can still read the list of transaction types below.</p></noscript>
+  <div class="rc-res" hidden>
+    <h2 class="q" aria-live="polite"></h2>
+    <p class="lead-line"></p>
+    <div data-group="likely" hidden><h3>Likely reportable</h3><ul></ul></div>
+    <div data-group="ask" hidden><h3>Ask a tax professional</h3><ul></ul></div>
+    <div class="handoff" hidden>
+      <h3>Your list for a preparer</h3>
+      <p>Fill in who, when and how much, then copy it. Changing a tick rebuilds the list.</p>
+      <label for="rc-list">Transaction list</label>
+      <textarea id="rc-list" rows="14" autocomplete="off" spellcheck="false"></textarea>
+      <button type="button" class="btn">Copy the list</button>
+      <p class="status micro" role="status"></p>
+    </div>
+    <a class="btn" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a>
+    <p class="micro">Do not send documents or ID numbers in a message.</p>
+  </div>
+</div>
+
+<script>
+  import { preparerSummary } from '../data/f5472';
+  const root = document.getElementById('rc')!;
+  const res = root.querySelector<HTMLElement>('.rc-res')!;
+  const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+
+  const handoff = res.querySelector<HTMLElement>('.handoff')!;
+  const list = handoff.querySelector('textarea')!;
+  const copy = handoff.querySelector('button')!;
+  const status = handoff.querySelector('.status')!;
+
+  function update() {
+    const ticked = boxes.filter((b) => b.checked);
+    let likely = 0;
+    for (const kind of ['likely', 'ask']) {
+      const group = res.querySelector<HTMLElement>(`[data-group="${kind}"]`)!;
+      const rows = ticked.filter((b) => b.dataset.kind === kind).map((b) => {
+        const li = document.createElement('li');
+        const name = document.createElement('strong');
+        name.textContent = b.nextElementSibling!.textContent;
+        const where = document.createElement('p');
+        where.textContent = `On the form: ${b.dataset.where}`;
+        where.hidden = !b.dataset.where;
+        const why = document.createElement('p');
+        why.textContent = b.dataset.why!;
+        const rule = document.createElement('p');
+        rule.className = 'micro';
+        rule.textContent = `Rule: ${b.dataset.rule}`;
+        li.append(name, where, why, rule);
+        return li;
+      });
+      group.querySelector('ul')!.replaceChildren(...rows);
+      group.hidden = !rows.length;
+      if (kind === 'likely') likely = rows.length;
+    }
+    const [title, text] = likely
+      ? ['You likely have reportable transactions', 'A foreign-owned disregarded LLC with a reportable transaction with a related party generally files Form 5472. Have a preparer confirm the list.']
+      : ticked.length
+        ? ['Your answers need a closer look', 'Ask a tax professional about the items below before you decide anything.']
+        : ['This needs a closer look', 'Nothing is ticked, so this check cannot give you an answer. It does not mean you have nothing to file. Think about formation costs and bills you paid yourself, then ask a tax professional.'];
+    const h = res.querySelector('h2')!;
+    if (h.textContent !== title) h.textContent = title;
+    res.querySelector('.lead-line')!.textContent = text;
+
+    const pick = (kind: string) => ticked.filter((b) => b.dataset.kind === kind).map((b) => ({
+      label: b.nextElementSibling!.textContent!, where: b.dataset.where, rule: b.dataset.rule!,
+    }));
+    handoff.hidden = !ticked.length;
+    list.value = preparerSummary(pick('likely'), pick('ask'));
+    status.textContent = '';
+  }
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(list.value);
+      status.textContent = 'Copied. Paste it into an email or document for your preparer.';
+    } catch {
+      list.select();
+      status.textContent = 'Press Ctrl+C (Cmd+C on a Mac) to copy the selected text.';
+    }
+  });
+
+  res.hidden = false;
+  root.addEventListener('change', (e) => { if (e.target !== list) update(); });
+  addEventListener('pageshow', update);
+  update();
+</script>
+
+<style>
+  .rc { max-width: 760px; margin-top: 32px; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 12px; margin: 0 0 20px; min-width: 0; }
+  legend { font-weight: 700; color: var(--navy); padding: 0 6px; }
+  .hint { margin: 4px 0; font-size: 14px; }
+  label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+  input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--navy); }
+  .rc-res { border: 2px solid var(--navy); border-radius: 12px; padding: 24px 20px; }
+  .rc-res h3 { margin-top: 24px; }
+  .rc-res :global(ul) { padding-left: 20px; }
+  .rc-res :global(li) { margin-top: 14px; }
+  .rc-res :global(li p) { color: var(--slate); margin-top: 4px; font-size: 16px; }
+  .rc-res :global(li p.micro) { font-size: 13px; }
+  .rc-res .btn { margin-top: 24px; }
+  .handoff p { margin-top: 8px; }
+  .handoff label { padding: 12px 0 4px; font-weight: 700; }
+  textarea { width: 100%; font: 500 15px/1.5 var(--sans); color: var(--ink); border: 1px solid #9aa6b8; border-radius: 10px; padding: 12px; }
+  .handoff .btn { margin-top: 12px; }
+</style>

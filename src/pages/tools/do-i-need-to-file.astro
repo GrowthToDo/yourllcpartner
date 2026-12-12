@@ -2,13 +2,46 @@
 import Base from '../../layouts/Base.astro';
 import Quiz from '../../components/Quiz.astro';
 import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { S, CHECKED } from '../../data/sources';
+const description = 'Do you need to file Form 5472? Seven questions for non-US owners of US LLCs, with the reason behind each. Free, answers stay in your browser.';
+const schema = [{
+  '@type': 'WebApplication', name: 'Do I need to file Form 5472? check', url: new URL(Astro.url.pathname, Astro.site).href, description,
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
+}];
 ---
-<Base title="Do I need to file Form 5472? Free 7-question check | Your LLC Partner" description="Answer seven questions to see whether your foreign-owned LLC likely needs Form 5472 for 2026. Free, and your answers stay in your browser." crumbs={[{ name: 'Do I need to file?', href: '/tools/do-i-need-to-file/' }]}>
+<Base title="Do I need to file Form 5472? Free 7-question check" description={description} schema={schema} crumbs={[{ name: 'Do I need to file?', href: '/tools/do-i-need-to-file/' }]}>
   <div class="wrap page-head">
     <h1>Do I need to file Form 5472?</h1>
-    <p class="sub">Seven short questions. Free. Your answers stay in your browser. This is a first screen, not tax advice.</p>
+    <p class="sub">Seven short questions for non-US owners of US LLCs. Your result shows why each one was asked. Your answers stay in your browser. This is a first screen, not tax advice.</p>
     <Quiz />
-    <SourceNote checked={CHECKED} links={[S.i5472]} />
+
+    <div class="prose">
+      <h2>Who files Form 5472?</h2>
+      <p>A "reporting corporation" that had a reportable transaction with a related party. That means a 25% foreign-owned US corporation, or a foreign corporation engaged in a US trade or business. A US LLC that is disregarded for tax and wholly owned by one foreign person counts as a corporation for this reporting rule.</p>
+      <p>So for a single-member LLC owned from outside the US, look for two things:</p>
+      <ol>
+        <li>One foreign owner, and no election to be taxed as a corporation (an LLC that elected it follows the corporation rules).</li>
+        <li>At least one <a href="/tools/form-5472-reportable-transactions/">reportable transaction</a> in the year, such as paying the formation fee yourself or putting money into the LLC.</li>
+      </ol>
+
+      <h2>Do I need to file Form 5472 if my LLC made no money?</h2>
+      <p>You may. The test is whether there was a reportable transaction with a related party, not whether the LLC earned income. Contributions, distributions and formation costs count.</p>
+
+      <h2>What is the purpose of Form 5472?</h2>
+      <p>It gives the IRS information required under sections 6038A and 6038C of the tax code about transactions between a reporting corporation and its related parties. A foreign-owned disregarded LLC files it with a <a href="/resources/pro-forma-1120/">pro forma Form 1120</a>.</p>
+
+      <h2>What is the penalty for not filing Form 5472?</h2>
+      <p>$25,000 when it is not filed when due and in the manner prescribed. A substantially incomplete form counts as not filed. If the failure continues more than 90 days after the IRS sends notice, further penalties of $25,000 apply for each 30-day period or part of one.</p>
+
+      <h2>After the check</h2>
+      <ul>
+        <li><a href="/tools/deadlines/">US LLC filing deadlines 2027</a>. Calendar year 2026 is due 15 April 2027.</li>
+        <li><a href="/services/form-5472-filing/">Form 5472 filing service</a> for the 2026 tax year.</li>
+      </ul>
+    </div>
+    <SourceNote checked={CHECKED} links={[S.i5472, ['26 U.S.C. 6038A (Cornell LII copy)', 'https://www.law.cornell.edu/uscode/text/26/6038A']]} />
   </div>
+  <CtaBand title="Ready for the 2026 filing?" />
 </Base>
