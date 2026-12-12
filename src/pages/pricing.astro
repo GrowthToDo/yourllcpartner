@@ -15,7 +15,7 @@ const [main, ...others] = services;
       <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Loans, your family or other companies of yours, or imports from them.</p></li>
       {others.map((s) => <li class="card"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><a class="more" href={`/services/${s.slug}/`}>What is included</a></li>)}
     </ul>
-    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS} </Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR.</div>
+    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR.</div>
   </div>
   <section class="alt">
     <div class="wrap prose">
