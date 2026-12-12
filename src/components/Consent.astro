@@ -1,0 +1,49 @@
+---
+import { GA_ID } from '../config';
+---
+{GA_ID && (
+  <div class="consent" id="consent" role="region" aria-label="Cookie choice" data-ga={GA_ID} hidden>
+    <p>May we use Google Analytics cookies to see which pages help visitors? <a href="/privacy/">Privacy note</a></p>
+    <div><button type="button" class="btn small" data-choice="yes">Accept</button> <button type="button" class="btn small" data-choice="no">Decline</button></div>
+  </div>
+)}
+<script>
+  const box = document.getElementById('consent');
+  if (box) {
+    const KEY = 'analytics-consent';
+    const id = box.dataset.ga!;
+    const load = () => {
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('js', new Date());
+      w.gtag('config', id);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.append(s);
+    };
+    const clear = () => {
+      for (const c of document.cookie.split(';')) {
+        const name = c.split('=')[0].trim();
+        if (!name.startsWith('_ga')) continue;
+        const gone = `${name}=; Max-Age=0; path=/`;
+        document.cookie = gone;
+        document.cookie = `${gone}; domain=.${location.hostname.replace(/^www[.]/, '')}`;
+      }
+    };
+    const choice = localStorage.getItem(KEY);
+    if (choice === 'yes') load();
+    if (!choice) box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const v = (e.target as HTMLElement).dataset.choice;
+      if (!v) return;
+      const before = localStorage.getItem(KEY);
+      localStorage.setItem(KEY, v);
+      box.hidden = true;
+      if (v === 'yes' && before !== 'yes') load();
+      if (v === 'no' && before === 'yes') { clear(); location.reload(); }
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => { box.hidden = false; }));
+  }
+</script>
