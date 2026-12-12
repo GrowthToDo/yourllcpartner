@@ -1,0 +1,10 @@
+---
+import { OFFER_ON } from '../config';
+import type { Service } from '../data/services';
+const { s } = Astro.props as { s: Service };
+const show = (v: string) => `${s.flat ? '' : 'From '}${v}${s.suffix ? ' ' + s.suffix : ''}`;
+const offer = OFFER_ON ? s.offer : undefined;
+---
+{offer && <p class="was">Price after the offer: <s>{show(s.price)}</s></p>}
+<div class="price">{show(offer ?? s.price)}</div>
+{offer && <p class="tag">Offer price, first 27 LLCs</p>}

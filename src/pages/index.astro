@@ -4,7 +4,7 @@ import ServiceCards from '../components/ServiceCards.astro';
 import CtaBand from '../components/CtaBand.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
 import Faq from '../components/Faq.astro';
-import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../config';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, OFFER_HEADLINE } from '../config';
 ---
 <Base title="US tax filing for non-US LLC owners | Your LLC Partner" description="Form 5472, Form 1065, extensions, 1040-NR and state annual filings for founders who own a US LLC from abroad. You approve before we send.">
   <div class="wrap hero split">
@@ -13,7 +13,7 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../config';
       <p class="sub">For founders outside the US who own a US LLC. No US income? You may still need to file.</p>
       {SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
       <div class="actions"><a class="btn" href="/tools/do-i-need-to-file/">Check if I need to file</a><a href="/services/">See services</a></div>
-      <p class="micro">Form 5472 filing from $249. We are not a CPA, EA or law firm.</p>
+      <p class="micro">{OFFER_ON ? <Fragment><strong>{OFFER_HEADLINE}</strong> Form 5472 filing <s>$249</s> $149. <a href="/pricing/">See offer terms</a>.</Fragment> : 'Form 5472 filing from $249.'} We are not a CPA, EA or law firm.</p>
       <WaitlistForm id="email-top" />
     </div>
     <div class="card" aria-label="Example of the steps of one filing">

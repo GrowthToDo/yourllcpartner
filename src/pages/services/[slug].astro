@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Price from '../../components/Price.astro';
+import { OFFER_ON, OFFER_TERMS } from '../../config';
 import { services, type Service } from '../../data/services';
 import { CHECKED } from '../../data/sources';
 
@@ -16,7 +18,7 @@ const schema = [
   {
     '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: abs(path),
     provider: { '@id': abs('/#org') },
-    ...(s.price ? { offers: { '@type': 'Offer', price: s.price.replace('$', ''), priceCurrency: 'USD' } } : {}),
+    offers: { '@type': 'Offer', price: s.price.replace('$', ''), priceCurrency: 'USD' },
   },
   { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
@@ -29,8 +31,9 @@ const schema = [
       <div class="actions"><a class="btn" href="/contact/">Contact us</a><a href="/pricing/">See pricing</a></div>
     </div>
     <div class="card">
-      <div class="price">{s.price ? (s.flat ? s.price : `From ${s.price}`) : 'Ask us'}</div>
+      <Price s={s} />
       <p>{s.priceNote}</p>
+      {OFFER_ON && s.offer && <p class="micro">{OFFER_TERMS}</p>}
     </div>
   </div>
   <section class="alt">

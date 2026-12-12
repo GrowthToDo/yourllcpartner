@@ -2,7 +2,7 @@ import { S } from './sources';
 
 export interface Service {
   slug: string; name: string; title: string; description: string; h1: string; summary: string; intro: string;
-  price: string | null; flat?: boolean; priceNote: string;
+  price: string; offer?: string; flat?: boolean; suffix?: string; priceNote: string;
   forWho: string[]; included: string[]; notFor: string[];
   facts: [string, string][]; faq: [string, string][]; sources: [string, string][];
 }
@@ -11,11 +11,11 @@ export const services: Service[] = [
   {
     slug: 'form-5472-filing', name: 'Form 5472 filing',
     title: 'Form 5472 filing service for foreign-owned LLCs | Your LLC Partner',
-    description: 'Form 5472 and pro forma 1120 filing for non-US owners of single-member US LLCs. Fixed price from $249. You approve before we send.',
+    description: 'Form 5472 and pro forma 1120 filing for non-US owners of single-member US LLCs. $249, or $149 for the first 27 LLCs. You approve before we send.',
     h1: 'Form 5472 filing for your foreign-owned LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
     intro: 'For non-US owners of a single-member US LLC. No US income? You may still need to file.',
-    price: '$249', priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.',
+    price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.',
     forWho: ['You alone own a US LLC and live outside the US.', 'The LLC is not taxed as a corporation.', 'You need the 2026 filing.'],
     included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
     notFor: ['Earlier years that were due and not filed', 'IRS letters or penalty notices', 'An LLC with a US office or US staff', 'Income tax advice'],
@@ -38,7 +38,7 @@ export const services: Service[] = [
     h1: 'Get more time with Form 7004',
     summary: 'An extension of time to file Form 5472 with pro forma 1120, or Form 1065.',
     intro: 'If your documents will be late, ask for more time before the deadline passes.',
-    price: '$49', flat: true, priceNote: 'As an add-on to our Form 5472 filing.',
+    price: '$49', offer: '$19', flat: true, priceNote: 'As an add-on to our Form 5472 filing.',
     forWho: ['Your books or statements will not be ready in time.', 'Your LLC files Form 5472 with a pro forma 1120, or Form 1065.'],
     included: ['Form 7004 prepared for your LLC', 'Sent before the original due date', 'Proof of sending'],
     notFor: ['Extending your personal Form 1040-NR, which uses a different form (4868)', 'Extending time to pay tax', 'A deadline that has already passed'],
@@ -57,7 +57,7 @@ export const services: Service[] = [
     h1: 'Wyoming annual report and Delaware annual tax',
     summary: 'The yearly state filing that keeps a Wyoming or Delaware LLC in good standing.',
     intro: 'Your state has its own yearly requirement, separate from the IRS.',
-    price: null, priceNote: 'State fees are paid to the state and are separate from our fee.',
+    price: '$99', flat: true, suffix: '+ state fee', priceNote: 'Our fee. State fees are paid to the state and are separate.',
     forWho: ['Your LLC is formed in Wyoming or Delaware.'],
     included: ['A check of your due date', 'The filing or payment on the state portal', 'A copy of the confirmation'],
     notFor: ['California and other states (ask us)', 'Registered agent service', 'Reinstating a dissolved LLC'],
@@ -76,7 +76,7 @@ export const services: Service[] = [
     h1: 'Form 1065 for LLCs with more than one owner',
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',
-    price: null, priceNote: 'We confirm that your case fits before quoting a price.',
+    price: '$499', priceNote: 'We confirm that your case fits and give you the final price in writing.',
     forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
     included: ['Form 1065 and a Schedule K-1 for each partner', 'Your review before filing'],
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
@@ -94,7 +94,7 @@ export const services: Service[] = [
     h1: 'Form 1040-NR for non-resident owners',
     summary: 'The personal US return, for owners whose case is simple.',
     intro: 'Some LLC owners must also file a personal US return. We check whether you do, and whether your case is one we can take.',
-    price: null, priceNote: 'We confirm that your case fits before quoting a price.',
+    price: '$349', offer: '$249', priceNote: 'We confirm that your case fits and give you the final price in writing.',
     forWho: ['You are a non-resident with a simple US filing and no treaty position.'],
     included: ['A check of whether you need to file', 'Form 1040-NR prepared and signed by your preparer', 'Your review before filing'],
     notFor: ['Treaty-based positions (Form 8833)', 'Questions of whether your income is effectively connected, which need tax advice', 'Representation before the IRS'],

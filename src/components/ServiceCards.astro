@@ -1,12 +1,13 @@
 ---
 import { services } from '../data/services';
+import Price from './Price.astro';
 ---
 <ul class="grid">
   {services.map((s) => (
     <li class="card">
       <h3>{s.name}</h3>
       <p>{s.summary}</p>
-      <p><strong>{s.price ? (s.flat ? s.price : `From ${s.price}`) : 'Ask us'}</strong></p>
+      <Price s={s} />
       <a class="more" href={`/services/${s.slug}/`}>See {s.name}</a>
     </li>
   ))}
