@@ -44,6 +44,12 @@ import { GA_ID } from '../config';
       if (v === 'yes' && before !== 'yes') load();
       if (v === 'no' && before === 'yes') { clear(); location.reload(); }
     });
+    // Contact clicks. gtag exists only after Accept. Never send the link address: the WhatsApp text can hold a check result.
+    document.addEventListener('click', (e) => {
+      const href = (e.target as Element).closest('a')?.getAttribute('href') ?? '';
+      const name = href.startsWith('https://wa.me/') ? 'whatsapp_click' : href.startsWith('mailto:') ? 'email_click' : '';
+      if (name) (window as any).gtag?.('event', name);
+    });
     document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => { box.hidden = false; }));
   }
 </script>

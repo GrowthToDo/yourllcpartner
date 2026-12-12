@@ -48,6 +48,7 @@
   };
   const box = document.getElementById('quiz')!;
   const ans: string[] = [];
+  let counted = false;
   function render(focus = false) {
     const n = ans.length, done = n === Q.length;
     let h = `<div class="meta">${done ? 'Your result' : `Question ${n + 1} of ${Q.length}`}</div><div class="bar"><i style="width:${(n / Q.length) * 100}%"></i></div>`;
@@ -56,6 +57,8 @@
       h += `<p class="q" id="qt" tabindex="-1">${q}</p>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts"><button class="opt" data-v="y">Yes</button><button class="opt" data-v="n">No</button>${unsure ? '<button class="opt" data-v="u">Not sure</button>' : ''}</div>`;
       if (n) h += '<button class="link" data-back>Back</button>';
     } else {
+      // Count the finish only. Answers and result stay in the browser.
+      if (!counted) { counted = true; (window as any).gtag?.('event', 'check_complete'); }
       const [title, text, msg] = R[screen(ans)];
       h += `<div class="res"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p>`;
       if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
