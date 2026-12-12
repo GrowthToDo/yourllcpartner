@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { tools } from '../../data/tools';
+---
+<Base title="Free tools for non-US LLC owners | Your LLC Partner" description="Free checkers, converters and calculators for people outside the US who own a US LLC. No sign-up, and what you enter stays in your browser." crumbs={[{ name: 'Free tools', href: '/tools/' }]}>
+  <div class="wrap page-head">
+    <h1>Free tools for non-US LLC owners</h1>
+    <p class="sub">No sign-up. What you enter stays in your browser.</p>
+    <ul class="grid">
+      {tools.map((t) => (
+        <li class="card">
+          <h2 class="card-title">{t.name}</h2>
+          <p>{t.summary}</p>
+          <a class="more" href={`/tools/${t.slug}/`}>Open {t.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <CtaBand />
+</Base>
+<style>
+  .card-title { font: 700 19px var(--sans); }
+</style>

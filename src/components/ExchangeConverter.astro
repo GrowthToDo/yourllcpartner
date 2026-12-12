@@ -1,0 +1,69 @@
+---
+import { RATES, YEARS } from '../data/exchange-rates';
+---
+<div class="conv">
+  <noscript><p>Turn on JavaScript to use the converter. The full rate table is below, and you can do the division by hand.</p></noscript>
+  <div id="fx" hidden>
+    <div class="fields">
+      <label>Currency
+        <select id="fx-cur">{RATES.map(([country, currency], i) => <option value={i} selected={country === 'India'}>{country} ({currency})</option>)}</select>
+      </label>
+      <label>Tax year
+        <select id="fx-year">{YEARS.map((y, i) => <option value={i}>{y}</option>)}</select>
+      </label>
+      <label>Direction
+        <select id="fx-dir">
+          <option value="to">Foreign currency to U.S. dollars</option>
+          <option value="from">U.S. dollars to foreign currency</option>
+        </select>
+      </label>
+      <label><span id="fx-label">Amount</span>
+        <input id="fx-amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fx-hint">
+      </label>
+    </div>
+    <p class="hint" id="fx-hint">Use a dot for decimals. Commas as thousands separators are fine.</p>
+    <div class="out" role="status"><p class="q" id="fx-result"></p><p class="hint" id="fx-math"></p></div>
+  </div>
+</div>
+<script>
+  import { RATES, YEARS } from '../data/exchange-rates';
+  import { parseAmount } from '../data/rate-schedule';
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const cur = el<HTMLSelectElement>('fx-cur');
+  const year = el<HTMLSelectElement>('fx-year');
+  const dir = el<HTMLSelectElement>('fx-dir');
+  const amount = el<HTMLInputElement>('fx-amount');
+  const money = (n: number) => (n > 0 && n < 0.005 ? 'less than 0.01' : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  function update() {
+    const [country, currency, ...rates] = RATES[Number(cur.value)];
+    const rate = rates[Number(year.value)];
+    const toUsd = dir.value === 'to';
+    const name = `${country} ${currency}`;
+    el('fx-label').textContent = `Amount in ${toUsd ? name : 'U.S. dollars'}`;
+    const raw = amount.value.trim();
+    const n = parseAmount(raw);
+    const ok = !Number.isNaN(n);
+    amount.setAttribute('aria-invalid', String(raw !== '' && !ok));
+    let result = 'Enter an amount to convert.';
+    let math = `IRS ${YEARS[Number(year.value)]} rate for ${name}: ${rate} per 1 U.S. dollar.`;
+    if (raw && !ok) result = 'Enter a number such as 2500 or 2,500.75.';
+    else if (raw) {
+      const value = money(toUsd ? n / Number(rate) : n * Number(rate));
+      result = toUsd ? `${value} U.S. dollars` : `${value} (${name})`;
+      math = `${n.toLocaleString('en-US', { maximumFractionDigits: 20 })} ${toUsd ? 'divided' : 'multiplied'} by ${rate}. ${math}`;
+    }
+    el('fx-result').textContent = result;
+    el('fx-math').textContent = math;
+  }
+  for (const c of [cur, year, dir, amount]) c.addEventListener('input', update);
+  el('fx').hidden = false;
+  update();
+</script>
+<style>
+  .conv{max-width:640px;margin-top:32px;border:1px solid var(--line);border-radius:12px;padding:24px}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:15px}
+  select,input{width:100%;min-width:0;font:600 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #9aa6b8;border-radius:10px;padding:11px 12px}
+  .out{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:560px){.conv{padding:18px 14px}.fields{grid-template-columns:minmax(0,1fr)}}
+</style>

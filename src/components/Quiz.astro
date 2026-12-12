@@ -11,7 +11,7 @@
     ['Has the IRS sent you a letter or penalty notice about this LLC?'],
   ];
   const R: Record<string, string[]> = {
-    owners: ['Form 5472 filing is not the right fit', 'An LLC with more than one owner usually files a partnership return (Form 1065). <a href="/services/form-1065-filing/">See Form 1065 filing</a>.'],
+    owners: ['This check covers single-owner LLCs only', 'An LLC with more than one owner usually files a partnership return (Form 1065). Ask a tax professional whether anything else applies. <a href="/services/form-1065-filing/">See Form 1065 filing</a>.'],
     usperson: ['This service is not the right fit', 'US citizens and residents follow different rules. Ask a CPA or EA.'],
     notice: ['See a CPA or EA about the letter', 'We do not handle IRS letters or penalties. Do not wait: letters can carry deadlines.'],
     late: ['See a CPA or EA about the earlier year', 'We file the coming season only and do not handle missed years.'],
@@ -30,6 +30,22 @@
     if (a[2] === 'u' || a[4] !== 'y' || a[5] === 'u') return 'ask';
     return 'likely';
   };
+  // Why each question is asked, in the order of Q.
+  const WHY = [
+    'This check is for an LLC wholly owned by one person.',
+    'The reporting rule for disregarded LLCs is for those wholly owned by a foreign person.',
+    'An LLC taxed as a corporation is not disregarded and follows the corporation rules.',
+    'A US office or staff raises income tax questions that this check does not cover.',
+    'Form 5472 turns on reportable transactions, including formation costs and contributions.',
+    'Each tax year is a separate filing. We file the coming season only.',
+    'An IRS letter needs someone who can represent you.',
+  ];
+  const WORD: Record<string, string> = { y: 'Yes', n: 'No', u: 'Not sure' };
+  const record = () => {
+    const [title, text] = R[screen(ans)];
+    return ['Form 5472 first screen (not tax advice), yourllcpartner.com', `Result: ${title}. ${text.replace(/<[^>]+>/g, '')}`, '',
+      ...Q.map(([q], i) => `${i + 1}. ${q} ${WORD[ans[i]]}\n   Why asked: ${WHY[i]}`)].join('\n');
+  };
   const box = document.getElementById('quiz')!;
   const ans: string[] = [];
   function render(focus = false) {
@@ -43,7 +59,9 @@
       const [title, text, msg] = R[screen(ans)];
       h += `<div class="res"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p>`;
       if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
-      h += '</div><button class="link" data-back>Change my last answer</button>';
+      h += '<p><a href="/tools/form-5472-reportable-transactions/">List your reportable transactions</a> or <a href="/tools/deadlines/">add the deadline to your calendar</a>.</p>';
+      h += `<details><summary>Your answers and why we asked</summary><ol>${Q.map(([q], i) => `<li>${q} <strong>${WORD[ans[i]]}</strong>. ${WHY[i]}</li>`).join('')}</ol></details>`;
+      h += '<button class="link" data-copy>Copy my answers and result</button><p role="status"></p></div><button class="link" data-back>Change my last answer</button>';
     }
     box.innerHTML = h;
     if (focus) document.getElementById('qt')!.focus({ preventScroll: true });
@@ -51,6 +69,14 @@
   box.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
+    if (b.hasAttribute('data-copy')) {
+      const status = b.nextElementSibling!;
+      navigator.clipboard.writeText(record()).then(
+        () => (status.textContent = 'Copied.'),
+        () => (status.textContent = 'Copying is blocked in this browser. Select the text above instead.'),
+      );
+      return;
+    }
     if (b.hasAttribute('data-back')) ans.pop(); else ans.push(b.dataset.v!);
     render(true);
   });

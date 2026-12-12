@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExchangeConverter from '../../components/ExchangeConverter.astro';
+import RateSchedule from '../../components/RateSchedule.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { RATES, YEARS } from '../../data/exchange-rates';
+import { BRAND } from '../../config';
+
+const title = 'IRS Exchange Rates: Yearly Average Converter, 2021-2025';
+const description = 'IRS exchange rates for 2021 to 2025. Convert with the IRS yearly average exchange rate and print a schedule of rates used for Form 5472.';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@type': 'WebApplication',
+  name: 'IRS exchange rate converter and schedule builder',
+  url: abs('/tools/irs-exchange-rates/'),
+  description,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', '@id': abs('/#org'), name: BRAND },
+}];
+
+const faqs: [string, string][] = [
+  ['Is there an official IRS exchange rate?', 'No. The IRS says it has no official exchange rate, and that it generally accepts any posted exchange rate that is used consistently.'],
+  ['What is the current IRS exchange rate?', 'The latest yearly average in the IRS table we checked on 12 December 2026 is for 2025. For daily rates, the IRS "Foreign currency and currency exchange rates" page lists government resources (Treasury, Federal Reserve, Department of Agriculture) and outside sites such as Oanda.com and xe.com.'],
+  ['Where are the 2026 rates?', 'The IRS table we checked on 12 December 2026 covers 2021 to 2025. It has no 2026 rates, so this converter has none either. Check the IRS page again before you file for 2026.'],
+  ['My currency is not in the table. What can I do?', 'Use a posted exchange rate from another source, and use it consistently. In the schedule builder, choose "My own posted rate" and record where the rate comes from.'],
+  ['I am a US citizen living abroad. Can I use these rates?', 'The IRS page with these rates is about translating foreign currency for a U.S. tax return, so it is not limited to LLC owners. The schedule wording on this page is written for Form 5472. Other filings can set their own rate rules, so check the instructions for your form.'],
+];
+---
+<Base title={title} description={description} schema={schema} crumbs={[{ name: 'IRS exchange rates', href: '/tools/irs-exchange-rates/' }]}>
+  <div class="wrap page-head">
+    <h1>IRS exchange rates: yearly average converter and table</h1>
+    <p class="sub">Convert foreign currency to U.S. dollars with the IRS yearly average exchange rate, then <a href="#schedule">build a schedule of the rates you used</a> for Form 5472. Made for non-US owners of US LLCs. Free, and what you type stays in your browser.</p>
+    <p class="notice">The IRS has not published 2026 rates in the table we checked on 12 December 2026. The years available are 2021 to 2025. This is a calculator, not tax advice.</p>
+    <ExchangeConverter />
+
+    <div class="prose">
+      <h2 id="schedule">Exchange rate schedule for Form 5472</h2>
+      <p>For Part IV of Form 5472, the instructions say: "State all amounts in U.S. dollars and attach a schedule showing the exchange rates used." They say the same for lines 41a to 41d. Paste your amounts, then print the schedule or copy it into a spreadsheet.</p>
+      <p>In the text we checked, the instructions do not set a layout for the schedule, name a rate source or choose between a spot rate and a yearly average. The IRS general rule is the spot rate (see below), so pick the rate that fits your facts.</p>
+    </div>
+    <RateSchedule />
+    <div class="prose">
+      <p>Not sure what to list? Use the <a href="/tools/form-5472-reportable-transactions/">Form 5472 reportable transaction checker</a>.</p>
+
+      <h2>How to convert with the IRS rates</h2>
+      <p>Each IRS rate is the amount of foreign currency for 1 U.S. dollar.</p>
+      <ul>
+        <li>Foreign currency to U.S. dollars: <strong>divide</strong> the foreign amount by the rate.</li>
+        <li>U.S. dollars to foreign currency: <strong>multiply</strong> the dollar amount by the rate.</li>
+      </ul>
+
+      <h2>What exchange rate should I use for my US tax return?</h2>
+      <p>The IRS says you must report amounts on a U.S. tax return in U.S. dollars. In general, you use the spot rate when you receive, pay or accrue the item. The IRS also says it has no official exchange rate and generally accepts any posted rate that is used consistently. An exception applies to some qualified business units that use a foreign currency. Keep a note of each rate and where you got it.</p>
+      <p>Do not use these rates to pay U.S. tax. The IRS says they do not apply to tax payments.</p>
+
+      <h2 id="rates">IRS yearly average exchange rate table, {YEARS[YEARS.length - 1]} to {YEARS[0]}</h2>
+      <p>Foreign currency per 1 U.S. dollar. Country and currency names are as the IRS lists them. We corrected two punctuation errors in the IRS table: the euro rate for 2024 (printed as "0,924") and the Russian ruble rate for 2021 (printed as ".73.686").</p>
+    </div>
+    <div class="table" role="region" aria-labelledby="rates" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">Country</th><th scope="col">Currency</th>{YEARS.map((y) => <th scope="col">{y}</th>)}</tr>
+        </thead>
+        <tbody>
+          {RATES.map(([country, currency, ...rates]) => <tr><th scope="row">{country}</th><td>{currency}</td>{rates.map((r) => <td>{r}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Common questions</h2>
+    </div>
+    <Faq items={faqs} />
+    <div class="prose">
+      <h2>Next steps for your LLC</h2>
+      <ul>
+        <li><a href="/tools/deadlines/">Filing deadlines</a> for federal and state filings.</li>
+        <li><a href="/tools/delaware-llc-tax-calculator/">Delaware LLC tax calculator</a>, if your company is in Delaware.</li>
+        <li><a href="/services/form-5472-filing/">Form 5472 filing service</a>, if you want us to prepare it.</li>
+      </ul>
+    </div>
+    <SourceNote checked="12 December 2026" links={[
+      ['IRS, yearly average currency exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates'],
+      ['IRS, foreign currency and currency exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates'],
+      ['IRS Instructions for Form 5472', 'https://www.irs.gov/instructions/i5472'],
+    ]} />
+  </div>
+  <CtaBand />
+</Base>
+<style>
+  .table td{font-variant-numeric:tabular-nums}
+  .table th,.table td{padding:10px 12px}
+</style>

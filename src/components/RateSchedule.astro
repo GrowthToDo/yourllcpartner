@@ -1,0 +1,196 @@
+---
+import { RATES, YEARS } from '../data/exchange-rates';
+---
+<div class="sched">
+  <noscript><p>Turn on JavaScript to build a schedule. You can also copy rates from the table below by hand.</p></noscript>
+  <div id="rs" hidden>
+    <div class="rs-fields">
+      <label>Rate to use
+        <select id="rs-mode">
+          <option value="irs">IRS yearly average</option>
+          <option value="own">My own posted rate (for example a spot rate)</option>
+        </select>
+      </label>
+      <label>Tax year
+        <select id="rs-year">{YEARS.map((y) => <option value={y}>{y}</option>)}</select>
+      </label>
+      <label data-mode="irs">Currency
+        <select id="rs-cur">{RATES.map(([country, currency], i) => <option value={i} selected={country === 'India'}>{country} ({currency})</option>)}</select>
+      </label>
+      <label data-mode="own" hidden>Currency name
+        <input id="rs-name" type="text" autocomplete="off">
+      </label>
+      <label data-mode="own" hidden>Rate (foreign currency per 1 U.S. dollar)
+        <input id="rs-rate" type="text" inputmode="decimal" autocomplete="off">
+      </label>
+      <label data-mode="own" hidden>Where the rate comes from
+        <input id="rs-source" type="text" autocomplete="off">
+      </label>
+    </div>
+    <label class="rs-wide">Amounts in that currency, one per line, amount last
+      <textarea id="rs-lines" rows="5" spellcheck="false" placeholder={'Capital contribution 250,000\nLoan from owner 100,000\n4 March, money taken out 45,500.50'}></textarea>
+    </label>
+    <p class="hint">You can paste two spreadsheet columns (description, amount). To add another currency or year, change the choices and add again.</p>
+    <button type="button" class="btn small" id="rs-add">Add to schedule</button>
+    <p class="hint" id="rs-msg" role="status"></p>
+
+    <div id="rs-out" hidden>
+      <div id="rs-sheet">
+        <h3>Schedule of exchange rates used</h3>
+        <label class="rs-wide rs-llc">LLC name (optional)
+          <input id="rs-llc" type="text" autocomplete="off">
+        </label>
+        <p id="rs-llc-print"></p>
+        <div class="table" role="region" aria-label="Schedule of exchange rates used" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Description</th><th scope="col">Currency</th><th scope="col">Foreign amount</th><th scope="col">Tax year</th><th scope="col">Rate per 1 USD</th><th scope="col">U.S. dollars</th><th scope="col" class="rs-x" aria-label="Remove"></th></tr></thead>
+            <tbody id="rs-body"></tbody>
+            <tfoot><tr><th scope="row" colspan="5">Total of listed rows</th><td id="rs-total"></td><td class="rs-x"></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="hint">U.S. dollars = foreign amount divided by the rate. Each row is rounded to cents.</p>
+        <ul id="rs-sources" class="hint"></ul>
+      </div>
+      <div class="rs-actions">
+        <button type="button" class="btn small" id="rs-print">Print or save as PDF</button>
+        <button type="button" class="btn small" id="rs-copy">Copy for a spreadsheet</button>
+        <button type="button" class="link" id="rs-clear">Clear schedule</button>
+      </div>
+      <p class="hint">The schedule is not saved. It is gone when you leave the page, so print or copy it first. The total adds every row, whatever it is for. Form 5472 reports different kinds of transaction on different lines.</p>
+    </div>
+  </div>
+</div>
+<script>
+  import { RATES, YEARS } from '../data/exchange-rates';
+  import { money, parseAmount, parseLines, toUsd } from '../data/rate-schedule';
+
+  interface Row { description: string; currency: string; amount: number; year: string; rate: string; source: string; usd: number }
+  const IRS_SOURCE = 'IRS, yearly average currency exchange rates, https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates (copied and checked 12 December 2026)';
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const mode = el<HTMLSelectElement>('rs-mode');
+  const year = el<HTMLSelectElement>('rs-year');
+  const cur = el<HTMLSelectElement>('rs-cur');
+  const text = el<HTMLTextAreaElement>('rs-lines');
+  const llc = el<HTMLInputElement>('rs-llc');
+  const field = (id: string) => el<HTMLInputElement>(id).value.trim();
+  const rows: Row[] = [];
+  const amountText = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 20 });
+  const sources = () => [...new Set(rows.map((r) => r.source))];
+  const total = () => money(rows.reduce((sum, r) => sum + Math.round(r.usd * 100), 0) / 100);
+  const cells = (r: Row) => [r.description, r.currency, amountText(r.amount), r.year, r.rate, money(r.usd)];
+  const node = (tag: string, value = '') => { const n = document.createElement(tag); n.textContent = value; return n; };
+
+  function render() {
+    el('rs-body').replaceChildren(...rows.map((r, i) => {
+      const tr = node('tr');
+      tr.append(...cells(r).map((c) => node('td', c)));
+      const td = node('td');
+      td.className = 'rs-x';
+      const remove = node('button', 'Remove') as HTMLButtonElement;
+      remove.type = 'button';
+      remove.className = 'rs-remove';
+      remove.setAttribute('aria-label', `Remove row ${i + 1}`);
+      remove.onclick = () => { rows.splice(i, 1); render(); el('rs-msg').textContent = 'Row removed.'; };
+      td.append(remove);
+      tr.append(td);
+      return tr;
+    }));
+    el('rs-total').textContent = total();
+    el('rs-sources').replaceChildren(...sources().map((s) => node('li', `Rate source: ${s}`)));
+    el('rs-out').hidden = rows.length === 0;
+  }
+
+  // Also run on load: a browser can restore the last choice after a reload.
+  const showMode = () => {
+    for (const l of document.querySelectorAll<HTMLElement>('#rs [data-mode]')) l.hidden = l.dataset.mode !== mode.value;
+  };
+  mode.addEventListener('change', showMode);
+  showMode();
+
+  el('rs-add').addEventListener('click', () => {
+    const say = (m: string) => { el('rs-msg').textContent = m; };
+    const [country, name, ...rates] = RATES[Number(cur.value)];
+    let currency = `${country} ${name}`;
+    let rate: string = rates[YEARS.indexOf(year.value as (typeof YEARS)[number])];
+    let source = IRS_SOURCE;
+    if (mode.value === 'own') {
+      currency = field('rs-name');
+      rate = field('rs-rate');
+      source = field('rs-source');
+      if (!currency || !source || !(parseAmount(rate) > 0)) return say('Enter the currency name, a rate above zero and where the rate comes from.');
+    }
+    const { lines, bad } = parseLines(text.value);
+    if (bad.length) return say(`Nothing added. Put the amount at the end of each line, after a space. Check line ${bad.join(', ')}.`);
+    if (!lines.length) return say('Enter at least one amount.');
+    for (const l of lines) rows.push({ ...l, currency, year: year.value, rate, source, usd: toUsd(l.amount, parseAmount(rate)) });
+    text.value = '';
+    render();
+    say(`Added ${lines.length} ${lines.length === 1 ? 'row' : 'rows'}. Total: ${total()} U.S. dollars.`);
+  });
+
+  el('rs-clear').addEventListener('click', () => { rows.length = 0; render(); el('rs-msg').textContent = 'Schedule cleared.'; });
+
+  el('rs-copy').addEventListener('click', async () => {
+    const table = [
+      ['Schedule of exchange rates used'],
+      ...(llc.value.trim() ? [['LLC', llc.value.trim()]] : []),
+      ['Description', 'Currency', 'Foreign amount', 'Tax year', 'Rate per 1 USD', 'U.S. dollars'],
+      ...rows.map(cells),
+      ['Total of listed rows', '', '', '', '', total()],
+      ['U.S. dollars = foreign amount divided by the rate. Each row is rounded to cents.'],
+      ...sources().map((s) => [`Rate source: ${s}`]),
+    ];
+    try {
+      await navigator.clipboard.writeText(table.map((r) => r.join('\t')).join('\n'));
+      el('rs-msg').textContent = 'Schedule copied. Paste it into a spreadsheet or document.';
+    } catch {
+      el('rs-msg').textContent = 'Your browser did not allow copying. Use Print or save as PDF.';
+    }
+  });
+
+  // Print a copy of the schedule alone, so the rest of the page does not add blank sheets.
+  const unprint = () => { document.getElementById('rs-printout')?.remove(); document.body.classList.remove('rs-printing'); };
+  window.addEventListener('afterprint', unprint);
+  el('rs-print').addEventListener('click', () => {
+    unprint();
+    el('rs-llc-print').textContent = llc.value.trim() ? `LLC: ${llc.value.trim()}` : '';
+    const copy = el('rs-sheet').cloneNode(true) as HTMLElement;
+    for (const n of copy.querySelectorAll('.rs-x, .rs-llc')) n.remove();
+    copy.id = 'rs-printout';
+    document.body.append(copy);
+    document.body.classList.add('rs-printing');
+    window.print();
+  });
+
+  el('rs').hidden = false;
+</script>
+<style>
+  .sched{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:24px}
+  .rs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:15px}
+  label[hidden]{display:none}
+  .rs-wide{margin-top:16px}
+  select,input,textarea{width:100%;min-width:0;font:600 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #9aa6b8;border-radius:10px;padding:11px 12px}
+  textarea{resize:vertical}
+  #rs-add{margin-top:16px}
+  #rs-out{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+  #rs-llc-print{display:none}
+  .table{margin-top:12px}
+  .rs-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  .rs-actions .link{margin-top:0}
+  @media (max-width:560px){.sched{padding:18px 14px}.rs-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style is:global>
+  #rs-body td{font-variant-numeric:tabular-nums}
+  .rs-remove{background:none;border:0;padding:0;font:700 14px var(--sans);color:var(--slate);text-decoration:underline;cursor:pointer}
+  #rs-printout{display:none}
+  @media print{
+    body.rs-printing>*:not(#rs-printout){display:none!important}
+    body.rs-printing #rs-printout{display:block;padding:0;font-size:12px}
+    #rs-printout #rs-llc-print{display:block}
+    #rs-printout .table{overflow:visible}
+    #rs-printout table{min-width:0;font-size:12px}
+    #rs-printout th,#rs-printout td{padding:6px}
+    #rs-printout li{max-width:none}
+  }
+</style>

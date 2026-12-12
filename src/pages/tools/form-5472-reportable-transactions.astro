@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReportableChecker from '../../components/ReportableChecker.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PART_IV, F5472_PDF } from '../../data/f5472';
+
+const description = 'Tick what happened in your foreign-owned LLC. See which reportable transactions go on which Form 5472 line, and copy the list for your preparer.';
+const schema = [{
+  '@type': 'WebApplication', name: 'Form 5472 reportable transactions checker', url: new URL(Astro.url.pathname, Astro.site).href, description,
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
+}];
+---
+<Base title="Form 5472 reportable transactions: checker and lines" description={description} schema={schema} crumbs={[{ name: 'Reportable transactions checker', href: '/tools/form-5472-reportable-transactions/' }]}>
+  <div class="wrap page-head">
+    <h1>Form 5472 reportable transactions checker</h1>
+    <p class="sub">Tick what happened during the tax year and get a list, with form lines, to hand to a preparer. This is for a US LLC with one foreign owner that has not chosen to be taxed as a corporation. This is a first screen, not tax advice.</p>
+    <p class="micro">Nothing you tick or type is sent or saved. Do not enter ID numbers or bank account numbers.</p>
+    <ReportableChecker />
+
+    <div class="prose">
+      <h2>What types of transactions are reportable on Form 5472?</h2>
+      <p>A reportable transaction is one between the LLC and a related party, such as its foreign owner, that falls in Part IV, Part V or Part VI of the form.</p>
+      <h3>Part IV: money transactions with a foreign related party</h3>
+      <p>Line numbers from Form 5472, Rev. December 2026. "Received" and "paid" mean by the LLC.</p>
+    </div>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Type</th><th scope="col">Received, line</th><th scope="col">Paid, line</th></tr></thead>
+      <tbody>{PART_IV.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+    </table></div>
+    <div class="prose">
+      <p>Loans include balances already open when the year began. Amounts must be in US dollars, with a schedule of the <a href="/tools/irs-exchange-rates/">exchange rates</a> used.</p>
+
+      <h3>Part V: other transactions of a foreign-owned disregarded LLC</h3>
+      <p>Other transactions not already in Part IV, described on an attached statement. They include amounts paid or received to form, dissolve, buy or sell the LLC, money or property the owner contributes, and money or property the LLC distributes.</p>
+
+      <h3>Part VI: without money, or below full value</h3>
+      <p>Property or services that change hands with a foreign related party for free, for less than full value or for something other than money, described on a schedule with a reasonable estimate of value.</p>
+
+      <h2>Is a capital contribution or formation fee a reportable transaction?</h2>
+      <p>The IRS instructions for Part V name both: amounts paid or received in connection with formation of the entity, and contributions to it. So a formation fee you paid yourself, or money you put into the LLC, belongs on your list.</p>
+
+      <h2>Does an LLC with no income have reportable transactions?</h2>
+      <p>It can. The form turns on transactions with related parties, not on income. The regulation says the information must be given even if it does not change the tax due.</p>
+
+      <h2>Is there a minimum amount?</h2>
+      <p>The sources we read give no minimum for listing a transaction. The instructions let an actual amount that does not exceed $50,000 be reported as "$50,000 or less".</p>
+
+      <h2>Who is a related party?</h2>
+      <p>It includes a direct or indirect 25% foreign shareholder, so a single foreign owner counts. It also includes persons related to the LLC or to that owner under sections 267(b), 707(b)(1) or 482 of the tax rules. A separate Form 5472 is filed for each related party with a reportable transaction.</p>
+
+      <h2>What is the difference between Form 5471 and Form 5472?</h2>
+      <p>Form 5471 is an information return of US persons about certain foreign corporations. Form 5472 is filed by a 25% foreign-owned US corporation, including a foreign-owned disregarded LLC, or by a foreign corporation engaged in a US trade or business. A non-US owner of a US LLC is looking at Form 5472 for the LLC.</p>
+
+      <h2>What to do next</h2>
+      <ul>
+        <li><a href="/tools/do-i-need-to-file/">Do I need to file Form 5472?</a> Check the LLC itself first.</li>
+        <li><a href="/tools/deadlines/">US LLC filing deadlines 2027</a>, with a calendar file.</li>
+        <li><a href="/services/form-5472-filing/">Form 5472 filing service</a> for the 2026 tax year.</li>
+      </ul>
+    </div>
+
+    <SourceNote checked="12 December 2026" links={[
+      F5472_PDF,
+      ['IRS: Instructions for Form 5472 (Rev. December 2026)', 'https://www.irs.gov/instructions/i5472'],
+      ['26 CFR 1.6038A-2 (Cornell LII copy)', 'https://www.law.cornell.edu/cfr/text/26/1.6038A-2'],
+      ['26 CFR 1.6038A-1 (Cornell LII copy)', 'https://www.law.cornell.edu/cfr/text/26/1.6038A-1'],
+      ['26 CFR 1.482-1(i)(7), definition of transaction (Cornell LII copy)', 'https://www.law.cornell.edu/cfr/text/26/1.482-1'],
+    ]} />
+  </div>
+  <CtaBand />
+</Base>
