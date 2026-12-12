@@ -22,7 +22,9 @@ const { id, label = 'Not ready yet? Leave your email and we will keep you posted
       status.textContent = 'Saving...';
       fetch(f.dataset.url!, { method: 'POST', body: new URLSearchParams({ email: input.value.trim(), website: trap.value, source: f.dataset.source! }) })
         .then((r) => r.json())
-        .then((d) => { if (!d.ok) throw new Error(); input.value = ''; status.textContent = 'Thank you. You are on the list.'; })
+        .then((d) => { if (!d.ok) throw new Error(); input.value = ''; status.textContent = 'Thank you. You are on the list.';
+          if (!trap.value) (window as any).gtag?.('event', 'generate_lead', { method: f.dataset.source });
+        })
         .catch(() => { status.textContent = 'That did not go through. Please try again.'; })
         .finally(() => { btn.disabled = false; });
     });
