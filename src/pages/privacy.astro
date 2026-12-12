@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL } from '../config';
+import { EMAIL, GA_ID } from '../config';
 ---
 <Base title="Privacy | Your LLC Partner" description="What this website collects and why." crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
   <div class="wrap page-head prose">
@@ -21,7 +21,13 @@ import { EMAIL } from '../config';
     <h2>The free check</h2>
     <p>Your answers stay in your browser. We do not receive or store them.</p>
     <h2>Cookies and logs</h2>
-    <p>This site sets no cookies of its own and runs no analytics. Netlify may log technical data such as your IP address.</p>
+    {GA_ID ? (
+      <Fragment><p>If you select Accept, we use Google Analytics to count visits and see which pages help. It sets cookies and sends Google details such as the pages you view and your device type. Google may process this in the United States or other countries. If you select Decline, it does not load.</p>
+      <p><button type="button" class="linklike" data-cookie-settings>Change your cookie choice</button></p>
+      <p>Your choice is saved in your browser. Netlify may log technical data such as your IP address.</p></Fragment>
+    ) : (
+      <p>This site sets no cookies of its own and runs no analytics. Netlify may log technical data such as your IP address.</p>
+    )}
     <h2>Your rights</h2>
     <p>You can ask to see, correct, delete or move your data, or object to its use. You can also complain to your local data protection authority. To make a request, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     <h2>Age</h2>
