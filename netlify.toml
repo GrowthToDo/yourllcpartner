@@ -4,3 +4,13 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/tools/deadlines"
+  to = "/tools/llc-tax-deadlines/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/delaware-llc-tax-calculator"
+  to = "/tools/delaware-franchise-tax-calculator/"
+  status = 301
