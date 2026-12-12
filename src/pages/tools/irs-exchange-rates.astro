@@ -27,7 +27,7 @@ const faqs: [string, string][] = [
   ['Is there an official IRS exchange rate?', 'No. The IRS says it has no official exchange rate, and that it generally accepts any posted exchange rate that is used consistently.'],
   ['What is the current IRS exchange rate?', 'The latest yearly average in the IRS table we checked on 12 December 2026 is for 2025. For daily rates, the IRS "Foreign currency and currency exchange rates" page lists government resources (Treasury, Federal Reserve, Department of Agriculture) and outside sites such as Oanda.com and xe.com.'],
   ['Where are the 2026 rates?', 'The IRS table we checked on 12 December 2026 covers 2021 to 2025. It has no 2026 rates, so this converter has none either. Check the IRS page again before you file for 2026.'],
-  ['My currency is not in the table. What can I do?', 'Use a posted exchange rate from another source, and use it consistently. In the schedule builder, choose "My own posted rate" and record where the rate comes from.'],
+  ['My currency is not in the table. What can I do?', 'Use a posted exchange rate from another source, and use it consistently. In the schedule builder, keep the spot rate option, type the rate and record where it comes from.'],
   ['I am a US citizen living abroad. Can I use these rates?', 'The IRS page with these rates is about translating foreign currency for a U.S. tax return, so it is not limited to LLC owners. The schedule wording on this page is written for Form 5472. Other filings can set their own rate rules, so check the instructions for your form.'],
 ];
 ---
@@ -41,7 +41,7 @@ const faqs: [string, string][] = [
     <div class="prose">
       <h2 id="schedule">Exchange rate schedule for Form 5472</h2>
       <p>For Part IV of Form 5472, the instructions say: "State all amounts in U.S. dollars and attach a schedule showing the exchange rates used." They say the same for lines 41a to 41d. Paste your amounts, then print the schedule or copy it into a spreadsheet.</p>
-      <p>In the text we checked, the instructions do not set a layout for the schedule, name a rate source or choose between a spot rate and a yearly average. The IRS general rule is the spot rate (see below), so pick the rate that fits your facts.</p>
+      <p>In the text we checked, the instructions do not set a layout for the schedule, name a rate source or choose between a spot rate and a yearly average. The IRS general rule is the spot rate on the day you receive, pay or accrue the item (see below), so the schedule starts there. You can switch it to the IRS yearly average.</p>
     </div>
     <RateSchedule />
     <div class="prose">

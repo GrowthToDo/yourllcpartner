@@ -7,30 +7,30 @@ import { RATES, YEARS } from '../data/exchange-rates';
     <div class="rs-fields">
       <label>Rate to use
         <select id="rs-mode">
+          <option value="own">Spot rate on the transaction date (IRS general rule)</option>
           <option value="irs">IRS yearly average</option>
-          <option value="own">My own posted rate (for example a spot rate)</option>
         </select>
       </label>
       <label>Tax year
         <select id="rs-year">{YEARS.map((y) => <option value={y}>{y}</option>)}</select>
       </label>
-      <label data-mode="irs">Currency
+      <label data-mode="irs" hidden>Currency
         <select id="rs-cur">{RATES.map(([country, currency], i) => <option value={i} selected={country === 'India'}>{country} ({currency})</option>)}</select>
       </label>
-      <label data-mode="own" hidden>Currency name
+      <label data-mode="own">Currency name
         <input id="rs-name" type="text" autocomplete="off">
       </label>
-      <label data-mode="own" hidden>Rate (foreign currency per 1 U.S. dollar)
+      <label data-mode="own">Rate (foreign currency per 1 U.S. dollar)
         <input id="rs-rate" type="text" inputmode="decimal" autocomplete="off">
       </label>
-      <label data-mode="own" hidden>Where the rate comes from
+      <label data-mode="own">Where the rate comes from
         <input id="rs-source" type="text" autocomplete="off">
       </label>
     </div>
     <label class="rs-wide">Amounts in that currency, one per line, amount last
       <textarea id="rs-lines" rows="5" spellcheck="false" placeholder={'Capital contribution 250,000\nLoan from owner 100,000\n4 March, money taken out 45,500.50'}></textarea>
     </label>
-    <p class="hint">You can paste two spreadsheet columns (description, amount). To add another currency or year, change the choices and add again.</p>
+    <p class="hint">You can paste two spreadsheet columns (description, amount). A spot rate belongs to one date. For another date, currency or year, change the choices and add again. Money that moved in U.S. dollars needs no conversion.</p>
     <button type="button" class="btn small" id="rs-add">Add to schedule</button>
     <p class="hint" id="rs-msg" role="status"></p>
 
