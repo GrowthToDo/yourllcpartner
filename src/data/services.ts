@@ -14,7 +14,7 @@ export const services: Service[] = [
     description: 'Form 5472 and pro forma 1120 filing for non-US owners of single-member US LLCs. $249, or $149 for the first 27 LLCs. You approve before we send.',
     h1: 'Form 5472 filing for your foreign-owned LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
-    intro: 'For non-US owners of a single-member US LLC. No US income? You may still need to file.',
+    intro: 'Do not want to fill Form 5472 alone? We prepare it, you check it. For non-US owners of a single-member US LLC. No US income? You may still need to file.',
     price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.',
     forWho: ['You alone own a US LLC and live outside the US.', 'The LLC is not taxed as a corporation.', 'You need the 2026 filing.'],
     included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
@@ -25,6 +25,7 @@ export const services: Service[] = [
       ['How it is sent', 'By fax or mail. A foreign-owned single-member LLC cannot e-file it.'],
     ],
     faq: [
+      ['When will you reply?', 'Within two working days.'],
       ['I had no income. Do I still need to file?', 'You may. Form 5472 reports dealings between you and your LLC, whether or not the LLC made a profit. Money you paid to form or fund the LLC can be reportable.'],
       ['What is a pro forma 1120?', 'A mostly blank Form 1120 that carries Form 5472. The IRS asks for the LLC’s name and address and items B and E on page one.'],
       ['How do I know the IRS received it?', 'You get the fax transmission report, with the date and number it went to. It shows the fax went through. It is not an IRS acceptance.'],
