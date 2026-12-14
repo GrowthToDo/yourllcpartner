@@ -2,7 +2,7 @@ import { S } from './sources';
 
 export interface Service {
   slug: string; name: string; title: string; description: string; h1: string; summary: string; intro: string;
-  price: string; offer?: string; flat?: boolean; suffix?: string; priceNote: string;
+  price: string; offer?: string; flat?: boolean; suffix?: string; priceNote: string; cardNote?: string;
   forWho: string[]; included: string[]; notFor: string[];
   facts: [string, string][]; faq: [string, string][]; sources: [string, string][];
 }
@@ -16,6 +16,7 @@ export const services: Service[] = [
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
     intro: 'Do not want to fill Form 5472 alone? We prepare it, you check it. For non-US owners of a single-member US LLC. No US income? You may still need to file.',
     price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.',
+    cardNote: 'From $349 with loans, related companies or imports.',
     forWho: ['You alone own a US LLC and live outside the US.', 'The LLC is not taxed as a corporation.', 'You need the 2026 filing.'],
     included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
     notFor: ['Earlier years that were due and not filed', 'IRS letters or penalty notices', 'An LLC with a US office or US staff', 'Income tax advice'],
@@ -26,6 +27,9 @@ export const services: Service[] = [
     ],
     faq: [
       ['When will you reply?', 'Within two working days.'],
+      ['Why not do it myself?', 'You can. Our free tools help you check what may be reportable. Use us if you want your statements checked, and the filing prepared and sent for you.'],
+      ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also reads your bank statements for reportable items.'],
+      ['The forms look short. Why pay?', 'The work is finding what to report. We check your bank statements for reportable items, you review the forms, we fax them and you get the transmission report.'],
       ['I had no income. Do I still need to file?', 'You may. Form 5472 reports dealings between you and your LLC, whether or not the LLC made a profit. Money you paid to form or fund the LLC can be reportable.'],
       ['What is a pro forma 1120?', 'A mostly blank Form 1120 that carries Form 5472. The IRS asks for the LLC’s name and address and items B and E on page one.'],
       ['How do I know the IRS received it?', 'You get the fax transmission report, with the date and number it went to. It shows the fax went through. It is not an IRS acceptance.'],

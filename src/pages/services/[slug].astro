@@ -4,7 +4,7 @@ import Faq from '../../components/Faq.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Price from '../../components/Price.astro';
-import { OFFER_ON, OFFER_TERMS } from '../../config';
+import { OFFER_ON, OFFER_TERMS, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
 import { services, type Service } from '../../data/services';
 import { CHECKED } from '../../data/sources';
 
@@ -28,6 +28,10 @@ const schema = [
     <div>
       <h1>{s.h1}</h1>
       <p class="sub">{s.intro}</p>
+      {s.slug === 'form-5472-filing' && <Fragment>
+        {SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
+        <p class="micro">Your preparer is based in India, holds an IRS preparer number (PTIN) and is not a CA, CPA or EA.</p>
+      </Fragment>}
       <div class="actions"><a class="btn" href="/contact/">Contact us</a><a href="/pricing/">See pricing</a></div>
     </div>
     <div class="card">
