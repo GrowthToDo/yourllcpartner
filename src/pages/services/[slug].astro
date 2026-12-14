@@ -32,7 +32,7 @@ const schema = [
   { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Base title={s.title} description={s.description} schema={schema} crumbs={[{ name: 'Services', href: '/services/' }, { name: s.name, href: path }]}>
+<Base chat={false} title={s.title} description={s.description} schema={schema} crumbs={[{ name: 'Services', href: '/services/' }, { name: s.name, href: path }]}>
   <div class="wrap page-head two">
     <div>
       <h1>{s.h1}</h1>
