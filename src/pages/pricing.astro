@@ -6,13 +6,14 @@ import { services } from '../data/services';
 import { OFFER_ON, OFFER_HEADLINE, OFFER_TERMS } from '../config';
 const [main, ...others] = services;
 ---
-<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for Form 5472, 7004, Form 1065 and 1040-NR, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004, Form 1065 and 1040-NR, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
     <h1>Clear prices, in writing, before you pay</h1>
+    <p class="sub">For founders outside the US who own a US LLC.</p>
     {OFFER_ON && <p class="proof">{OFFER_HEADLINE}</p>}
     <ul class="grid">
-      <li class="card"><h3>Form 5472, standard</h3><Price s={main} /><p>Your only dealings with the LLC are money in and money out.</p><a class="more" href="/services/form-5472-filing/">What is included</a></li>
-      <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Loans, your family or other companies of yours, or imports from them.</p></li>
+      <li class="card"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><a class="more" href="/services/form-5472-filing/">What is included</a></li>
+      <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p></li>
       {others.map((s) => <li class="card"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><a class="more" href={`/services/${s.slug}/`}>What is included</a></li>)}
     </ul>
     <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR.</div>

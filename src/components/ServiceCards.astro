@@ -8,6 +8,7 @@ import Price from './Price.astro';
       <h3>{s.name}</h3>
       <p>{s.summary}</p>
       <Price s={s} />
+      {s.cardNote && <p class="micro">{s.cardNote}</p>}
       <a class="more" href={`/services/${s.slug}/`}>See {s.name}</a>
     </li>
   ))}

@@ -70,6 +70,8 @@ th{color:var(--navy)}
 .wait{margin-top:28px;max-width:520px}
 .wait label{display:block;font-weight:700;margin-bottom:8px}
 .wait .row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .wait .btn{background:#fff;color:var(--navy)}
+.hero .wait .btn:hover{background:var(--mist)}
 .wait input[type=email]{flex:1 1 220px;min-width:0;font:600 16px var(--sans);color:var(--ink);border:1px solid #9aa6b8;border-radius:10px;padding:12px 16px}
 .wait .status{margin-top:8px;font-size:13px;color:var(--slate)}
 .wait .hp{position:absolute;left:-9999px}
