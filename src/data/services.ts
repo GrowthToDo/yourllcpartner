@@ -28,7 +28,7 @@ export const services: Service[] = [
     h1: 'Form 5472 + pro forma 1120, prepared and filed for your US LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
     intro: 'No sales in 2026? Your LLC may still have to file. Do not want to fill Form 5472 alone? We prepare it, you check it, we fax it. For non-US owners of a single-member US LLC.',
-    price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. Loans, payments with other companies you own, or imports move it to from $349. We tell you the final price in writing before you agree.',
+    price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. Loans, payments with other companies you own, or imports start the price at $349. We tell you the final price in writing before you agree.',
     cardNote: 'From $349 with loans, related companies or imports.',
     waText: 'Hi Gautham, I own a US LLC and need my 2026 Form 5472 filed.',
     faxProof: true,
