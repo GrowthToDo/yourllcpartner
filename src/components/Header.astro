@@ -1,20 +1,28 @@
 ---
+import { WA_NUMBER, waLink } from '../config';
+
+// About and Resources stay in the footer.
 const links = [
   ['Services', '/services/'],
   ['Pricing', '/pricing/'],
   ['Free tools', '/tools/'],
   ['How we review', '/how-we-review/'],
-  ['Resources', '/resources/'],
-  ['About', '/about/'],
 ];
 const path = Astro.url.pathname;
+const current = (h: string) => (path.startsWith(h) ? 'page' : undefined);
 ---
 <header class="site-head">
   <div class="wrap nav">
     <a class="logo" href="/">Your LLC Partner<i>.</i></a>
-    <nav aria-label="Main">
-      <ul>{links.map(([n, h]) => <li><a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{n}</a></li>)}</ul>
+    <nav class="nav-wide" aria-label="Main">
+      <ul>{links.map(([n, h]) => <li><a href={h} aria-current={current(h)}>{n}</a></li>)}</ul>
     </nav>
-    <a class="btn small" href="/contact/">Contact us</a>
+    <a class="btn small nav-cta" href={waLink('I would like to ask about my LLC filing.')}>{WA_NUMBER ? <Fragment>WhatsApp<span class="nav-us"> us</span></Fragment> : 'Contact us'}</a>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></summary>
+      <nav aria-label="Main">
+        <ul>{links.map(([n, h]) => <li><a href={h} aria-current={current(h)}>{n}</a></li>)}</ul>
+      </nav>
+    </details>
   </div>
 </header>
