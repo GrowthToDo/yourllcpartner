@@ -1,11 +1,22 @@
 ---
-interface Props { title?: string; text?: string }
-const { title = 'Not sure what your LLC has to file?', text = 'Answer seven questions about Form 5472. Free, and your answers stay in your browser.' } = Astro.props;
+interface Props {
+  title?: string; text?: string;
+  /** Main button [label, href]. Default: the free filing check. */
+  primary?: [string, string];
+  /** Second link [label, href]. Default: the contact page. */
+  secondary?: [string, string];
+}
+const {
+  title = 'Not sure what your LLC has to file?',
+  text = 'Answer seven questions about Form 5472. Free, and your answers stay in your browser.',
+  primary = ['Check if I need to file', '/tools/do-i-need-to-file/'],
+  secondary = ['Contact us', '/contact/'],
+} = Astro.props;
 ---
 <section class="cta">
   <div class="wrap">
     <h2>{title}</h2>
     <p>{text}</p>
-    <div class="actions"><a class="btn" href="/tools/do-i-need-to-file/">Check if I need to file</a><a href="/contact/">Contact us</a></div>
+    <div class="actions"><a class="btn" href={primary[1]}>{primary[0]}</a><a href={secondary[1]}>{secondary[0]}</a></div>
   </div>
 </section>

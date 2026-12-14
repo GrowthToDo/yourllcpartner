@@ -14,8 +14,10 @@ interface Props {
   crumbs?: { name: string; href: string }[];
   schema?: object[];
   noindex?: boolean;
+  /** Show the chat widget (default on). Every chat answer ends in WhatsApp, so it feeds the one action. */
+  chat?: boolean;
 }
-const { title, description, crumbs, schema = [], noindex = false } = Astro.props;
+const { title, description, crumbs, schema = [], noindex = false, chat = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const trail = crumbs ? [{ name: 'Home', href: '/' }, ...crumbs] : null;
@@ -59,6 +61,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   </main>
   <Footer />
   <Consent />
-  <Chat />
+  {chat && <Chat />}
 </body>
 </html>
