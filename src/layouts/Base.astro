@@ -14,7 +14,7 @@ interface Props {
   crumbs?: { name: string; href: string }[];
   schema?: object[];
   noindex?: boolean;
-  /** Show the chat widget. Off on the service pages, where WhatsApp is the one action (owner, 2026-12-14). */
+  /** Show the chat widget (default on). Every chat answer ends in WhatsApp, so it feeds the one action. */
   chat?: boolean;
 }
 const { title, description, crumbs, schema = [], noindex = false, chat = true } = Astro.props;
