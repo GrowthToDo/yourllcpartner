@@ -98,6 +98,14 @@ th{color:var(--navy)}
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-bottom:36px}
 .cols strong{display:block;color:#fff;margin-bottom:10px}
 .cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.card-trust{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.card-trust li{padding:6px 0 6px 22px;position:relative;color:var(--slate)}
+.card-trust li::before{content:"\2713";position:absolute;left:0;color:var(--gold-text);font-weight:800}
+.card .btn{align-self:flex-start}
+.prose{max-width:760px}
+.prose>h2:first-child{margin-top:0}
+.related{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:12px 32px}
+.related a{font-weight:700}
 @media (max-width:860px){
 .hero.split,.two,.grid,.grid.four{grid-template-columns:minmax(0,1fr)}
 .two{gap:40px}

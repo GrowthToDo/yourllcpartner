@@ -3,66 +3,147 @@ import { S } from './sources';
 export interface Service {
   slug: string; name: string; title: string; description: string; h1: string; summary: string; intro: string;
   price: string; offer?: string; flat?: boolean; suffix?: string; priceNote: string; cardNote?: string;
+  /** Message typed into WhatsApp when the reader taps the button. */
+  waText: string;
+  /** The reader gets the fax transmission report (Form 5472 and Form 7004 only). */
+  faxProof?: boolean;
+  steps: [string, string][]; needs: string[];
   forWho: string[]; included: string[]; notFor: string[];
+  /** Explainer sections: heading, then paragraphs (our own HTML, may hold links). */
+  guide?: [string, string[]][];
+  /** Show the India, Canada and UK box. */
+  countries?: boolean;
+  factsTitle?: string;
   facts: [string, string][]; faq: [string, string][]; sources: [string, string][];
+  related: [string, string][];
+  /** Date the sources were last checked for this page, if later than the site-wide CHECKED. */
+  checked?: string;
 }
 
 export const services: Service[] = [
   {
-    slug: 'form-5472-filing', name: 'Form 5472 filing',
-    title: 'Form 5472 filing service for foreign-owned LLCs | Your LLC Partner',
-    description: 'Form 5472 and pro forma 1120 filing for non-US owners of single-member US LLCs. $249, or $149 for the first 27 LLCs. You approve before we send.',
-    h1: 'Form 5472 filing for your foreign-owned LLC',
+    slug: 'form-5472-filing', checked: '14 December 2026', name: 'Form 5472 filing',
+    title: 'Form 5472 Filing for Non-US LLC Owners: Prepared, Checked, Faxed',
+    description: 'Form 5472 and pro forma 1120 for non-US owners of a single-member US LLC. We prepare it, you approve it, we fax it and send you the transmission report.',
+    h1: 'Form 5472 + pro forma 1120, prepared and filed for your US LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
-    intro: 'Do not want to fill Form 5472 alone? We prepare it, you check it. For non-US owners of a single-member US LLC. No US income? You may still need to file.',
-    price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.',
+    intro: 'No sales in 2026? Your LLC may still have to file. Do not want to fill Form 5472 alone? We prepare it, you check it, we fax it. For non-US owners of a single-member US LLC.',
+    price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. Loans, payments with other companies you own, or imports move it to from $349. We tell you the final price in writing before you agree.',
     cardNote: 'From $349 with loans, related companies or imports.',
+    waText: 'Hi Gautham, I own a US LLC and need my 2026 Form 5472 filed.',
+    faxProof: true,
+    steps: [
+      ['Message us', 'Tell us about your LLC on WhatsApp or by email. Gautham replies within two working days and says whether your case fits.'],
+      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements. We tell you how to send them safely.'],
+      ['We prepare, you check', 'We find the reportable items and prepare Form 5472 and the pro forma 1120. You check and approve them.'],
+      ['We fax, you get proof', 'We fax the forms to the IRS and send you the fax transmission report.'],
+    ],
+    needs: [
+      'Your LLC’s name, US address and EIN',
+      'The state and date your LLC was formed',
+      'Your name, home address and country',
+      'The LLC’s bank statements for 2026',
+      'Any loans, or payments between the LLC and other companies you own',
+    ],
     forWho: ['You alone own a US LLC and live outside the US.', 'The LLC is not taxed as a corporation.', 'You need the 2026 filing.'],
     included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
     notFor: ['Earlier years that were due and not filed', 'IRS letters or penalty notices', 'An LLC with a US office or US staff', 'Income tax advice'],
+    guide: [
+      ['What is Form 5472?', [
+        'Form 5472 is an IRS information return. A US LLC that is wholly owned by one non-US person, and is not taxed as a corporation, files it with a pro forma Form 1120. Together they report the dealings between the LLC and its owner or other related parties.',
+        'It reports transactions, not profit. An LLC that made no money can still have something to report.',
+      ]],
+      ['Who must file, even with zero sales', [
+        'Your LLC files Form 5472 for a year in which it had a reportable transaction with you or another related party.',
+        'The IRS counts amounts paid or received to form, fund or close the LLC, including money you put in and money you take out. So if you paid the formation fees or put money into the LLC in 2026, it may have to file, even with no sales.',
+        'Not sure? Answer seven questions in our free <a href="/tools/do-i-need-to-file/">filing check</a>.',
+      ]],
+      ['What counts as a reportable transaction', [
+        'Money you put into the LLC or take out of it. Loans between you and the LLC, and interest on them. Payments between the LLC and another company you own. Amounts paid to form or close the LLC.',
+        'Our free <a href="/tools/form-5472-reportable-transactions/">reportable transactions checker</a> sorts your own items. When you use our service, we read your bank statements and find them for you.',
+      ]],
+    ],
+    countries: true,
+    factsTitle: 'Due date, penalty and how it is sent',
     facts: [
       ['Due date', '15 April 2027 for calendar tax year 2026. The LLC uses its owner’s US tax year if the owner has one.'],
-      ['Penalty', 'The IRS can charge $25,000 when Form 5472 is not filed when due.'],
+      ['Penalty', 'The IRS can charge $25,000 when Form 5472 is not filed when due and in the way the IRS prescribes.'],
       ['How it is sent', 'By fax or mail. A foreign-owned single-member LLC cannot e-file it.'],
+      ['More time', 'Form 7004, sent by 15 April 2027, generally gives 6 more months to file.'],
     ],
     faq: [
-      ['When will you reply?', 'Within two working days.'],
-      ['Why not do it myself?', 'You can. Our free tools help you check what may be reportable. Use us if you want your statements checked, and the filing prepared and sent for you.'],
+      ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
+      ['Can I file Form 5472 myself?', 'Yes. Our free tools help you check what may be reportable. Use us if you want your statements checked, and the filing prepared and sent for you.'],
+      ['Are you a CPA?', 'No. Your preparer holds an IRS preparer number (PTIN) and is not a CPA, EA or CA. If your case needs one, we tell you.'],
       ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also reads your bank statements for reportable items.'],
       ['The forms look short. Why pay?', 'The work is finding what to report. We check your bank statements for reportable items, you review the forms, we fax them and you get the transmission report.'],
       ['I had no income. Do I still need to file?', 'You may. Form 5472 reports dealings between you and your LLC, whether or not the LLC made a profit. Money you paid to form or fund the LLC can be reportable.'],
+      ['I formed my LLC in 2026. Is there a 2026 filing?', 'There may be. Money you paid to form or fund the LLC in 2026 can be reportable, so a new LLC can have a filing for its first year. Our free filing check helps you see.'],
+      ['Can Form 5472 be e-filed?', 'Not for an LLC like yours. The IRS says a foreign-owned single-member LLC cannot file Form 5472 electronically. It goes by fax or mail.'],
+      ['What moves the price to $349?', 'Loans between you and the LLC, payments between the LLC and other companies you own, or imports. We tell you the final price in writing before you agree.'],
       ['What is a pro forma 1120?', 'A mostly blank Form 1120 that carries Form 5472. The IRS asks for the LLC’s name and address and items B and E on page one.'],
       ['How do I know the IRS received it?', 'You get the fax transmission report, with the date and number it went to. It shows the fax went through. It is not an IRS acceptance.'],
     ],
-    sources: [S.i5472, S.i1120],
+    sources: [S.i5472, S.i1120, S.i7004],
+    related: [
+      ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
+      ['Do you also need a personal US return?', '/services/1040-nr-filing/'],
+      ['More than one owner? See Form 1065', '/services/form-1065-filing/'],
+    ],
   },
   {
-    slug: 'form-7004-extension', name: 'Form 7004 extension',
-    title: 'Form 7004 extension for your US LLC | Your LLC Partner',
-    description: 'Need more time for Form 5472 or Form 1065? We send Form 7004 before the deadline.',
-    h1: 'Get more time with Form 7004',
-    summary: 'An extension of time to file Form 5472 with pro forma 1120, or Form 1065.',
-    intro: 'If your documents will be late, ask for more time before the deadline passes.',
-    price: '$49', offer: '$19', flat: true, priceNote: 'As an add-on to our Form 5472 filing.',
-    forWho: ['Your books or statements will not be ready in time.', 'Your LLC files Form 5472 with a pro forma 1120, or Form 1065.'],
-    included: ['Form 7004 prepared for your LLC', 'Sent before the original due date', 'Proof of sending'],
-    notFor: ['Extending your personal Form 1040-NR, which uses a different form (4868)', 'Extending time to pay tax', 'A deadline that has already passed'],
-    facts: [
-      ['When to send it', 'By the original due date of the return.'],
-      ['Signature', 'No signature is required on Form 7004.'],
-      ['For Form 5472', 'A foreign-owned single-member LLC sends it by fax or mail to the address in the Form 5472 instructions.'],
+    slug: 'form-7004-extension', checked: '14 December 2026', name: 'Form 5472 extension (Form 7004)',
+    title: 'Form 5472 Extension (Form 7004) for Foreign-Owned LLCs | Your LLC Partner',
+    description: 'Not ready by 15 April? We send Form 7004 to extend the time to file your LLC’s Form 5472, generally by 6 months. With our Form 5472 filing.',
+    h1: 'Form 5472 extension: not ready by 15 April? Ask for more time first.',
+    summary: 'More time to file Form 5472 with pro forma 1120, sent with Form 7004. With our Form 5472 filing.',
+    intro: 'Form 7004 gives your LLC more time to file Form 5472 and the pro forma 1120, generally 6 months. It has to be sent by 15 April 2027. We send it as part of our Form 5472 filing.',
+    price: '$49', offer: '$19', flat: true, priceNote: 'Only with our Form 5472 filing. We do not file extensions on their own.',
+    waText: 'Hi Gautham, I need an extension (Form 7004) for my LLC’s Form 5472.',
+    faxProof: true,
+    steps: [
+      ['Message us before 15 April', 'Tell us your LLC is not ready. Gautham replies within two working days.'],
+      ['Send three details', 'Your LLC’s name, US address and EIN.'],
+      ['We send Form 7004', 'We prepare it and fax it to the IRS by the due date.'],
+      ['You get proof', 'You get the fax transmission report. Then we prepare your Form 5472 in the extra time.'],
     ],
-    faq: [['Does an extension give me more time to pay?', 'No. Form 7004 extends the time to file, not the time to pay any tax due.']],
+    needs: ['Your LLC’s name, US address and EIN', 'Your name and home address', 'Your go-ahead for our Form 5472 filing'],
+    forWho: ['Your 2026 statements or records will not be ready by 15 April 2027.', 'You want us to prepare your Form 5472 filing as well.'],
+    included: ['Form 7004 prepared for your LLC', 'Faxed to the IRS before the due date', 'The fax transmission report'],
+    notFor: ['An extension on its own, without our Form 5472 filing', 'Extending your personal Form 1040-NR, which uses a different form (4868)', 'Extending time to pay tax', 'A deadline that has already passed'],
+    factsTitle: 'Dates and rules',
+    facts: [
+      ['When to send it', 'By the original due date of the return: 15 April 2027 for a calendar-year 2026 Form 5472.'],
+      ['Extra time', 'Generally 6 months to file.'],
+      ['Confirmation', 'The IRS no longer sends an approval. It writes only if it refuses the extension.'],
+      ['How it is sent', 'A foreign-owned single-member LLC faxes or mails it to the fax number or address in the Form 5472 instructions.'],
+      ['Signature', 'No signature is required on Form 7004.'],
+    ],
+    faq: [
+      ['Does an extension give me more time to pay?', 'No. Form 7004 extends the time to file, not the time to pay any tax due.'],
+      ['Will the IRS confirm my extension?', 'No. The IRS writes only if it refuses an extension. Your proof is the fax transmission report we send you.'],
+      ['Can I buy only the extension?', 'No. We send extensions only for LLCs whose Form 5472 we are preparing.'],
+      ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
+    ],
     sources: [S.i7004, S.i5472],
+    related: [['See our Form 5472 filing', '/services/form-5472-filing/']],
   },
   {
     slug: 'form-1065-filing', name: 'Form 1065 for multi-member LLCs',
-    title: 'Form 1065 filing for multi-member LLCs | Your LLC Partner',
-    description: 'Form 1065 and Schedules K-1 for simple multi-member LLCs owned from outside the US.',
-    h1: 'Form 1065 for LLCs with more than one owner',
+    title: 'Form 1065 for US LLCs with Non-US Partners | Your LLC Partner',
+    description: 'Form 1065 and Schedules K-1 for simple multi-member US LLCs whose owners live outside the US.',
+    h1: 'Form 1065 for US LLCs with non-US partners',
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',
     price: '$499', priceNote: 'We confirm that your case fits and give you the final price in writing.',
+    waText: 'Hi Gautham, my US LLC has more than one owner. Can you file our Form 1065?',
+    steps: [
+      ['Message us', 'Tell us about your LLC and its partners. Gautham replies within two working days.'],
+      ['We check your case', 'We confirm that it is simple enough for us, and give you the price in writing.'],
+      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements.'],
+      ['We prepare, you approve', 'We prepare Form 1065 and a K-1 for each partner. You approve before we file.'],
+    ],
+    needs: ['Your LLC’s name, US address and EIN', 'Each partner’s name, home address and share', 'The LLC’s bank statements for 2026'],
     forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
     included: ['Form 1065 and a Schedule K-1 for each partner', 'Your review before filing'],
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
@@ -70,17 +151,29 @@ export const services: Service[] = [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
       ['Late filing', 'For returns due in 2027, $260 for each partner for each month or part of a month, up to 12 months.'],
     ],
-    faq: [['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.']],
-    sources: [S.i1065, S.rp2532, S.i7004],
+    faq: [
+      ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.'],
+      ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
+    ],
+    sources: [S.i1065, S.rp2532],
+    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/']],
   },
   {
     slug: '1040-nr-filing', name: 'Form 1040-NR for owners',
-    title: '1040-NR filing for non-resident LLC owners | Your LLC Partner',
+    title: 'Form 1040-NR for Non-Resident LLC Owners | Your LLC Partner',
     description: 'Form 1040-NR for non-resident LLC owners with simple cases. We tell you if you need a CPA or EA instead.',
-    h1: 'Form 1040-NR for non-resident owners',
+    h1: 'Form 1040-NR for non-resident LLC owners',
     summary: 'The personal US return, for owners whose case is simple.',
     intro: 'Some LLC owners must also file a personal US return. We check whether you do, and whether your case is one we can take.',
     price: '$349', offer: '$249', priceNote: 'We confirm that your case fits and give you the final price in writing.',
+    waText: 'Hi Gautham, I own a US LLC. Do I need to file a Form 1040-NR?',
+    steps: [
+      ['Message us', 'Tell us about your LLC and your US income. Gautham replies within two working days.'],
+      ['We check if you need to file', 'And whether your case is simple enough for us. You get the price in writing.'],
+      ['Send your documents', 'We tell you what we need for your case.'],
+      ['We prepare, you approve', 'Your preparer prepares and signs Form 1040-NR. You approve before we file.'],
+    ],
+    needs: ['Your name, home address and country', 'Your US tax number (SSN or ITIN), if you have one', 'Your US income for 2026 and any US tax withheld'],
     forWho: ['You are a non-resident with a simple US filing and no treaty position.'],
     included: ['A check of whether you need to file', 'Form 1040-NR prepared and signed by your preparer', 'Your review before filing'],
     notFor: ['Treaty-based positions (Form 8833)', 'Questions of whether your income is effectively connected, which need tax advice', 'Representation before the IRS'],
@@ -88,7 +181,11 @@ export const services: Service[] = [
       ['Due date', 'For tax year 2026: 15 April 2027 if you had wages subject to US withholding or have a US office or place of business, otherwise 15 June 2027.'],
       ['More time', 'Form 1040-NR is extended with Form 4868, not Form 7004.'],
     ],
-    faq: [['Does every LLC owner need a 1040-NR?', 'No. It depends on your US-source income and whether you are engaged in a US trade or business. That is what we check first.']],
+    faq: [
+      ['Does every LLC owner need a 1040-NR?', 'No. It depends on your US-source income and whether you are engaged in a US trade or business. That is what we check first.'],
+      ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
+    ],
     sources: [S.i1040nr, S.nra],
+    related: [['Your LLC’s own filing: see Form 5472', '/services/form-5472-filing/']],
   },
 ];
