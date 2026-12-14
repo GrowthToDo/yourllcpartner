@@ -354,7 +354,7 @@ export const chatData = {
   title: 'Your LLC Partner',
   disclosure: 'Answers by Gautham',
   // Gautham's photo: put a square photo (at least 128 px) at public/chat/gautham-128.jpg, then set this.
-  avatarSrc: '',
+  avatarSrc: '/chat/gautham-128.jpg',
   welcome: 'Hi. These are ready-made answers from our team. Pick a topic or type your question. For a person, use WhatsApp or email below.',
   inputPlaceholder: 'Type your question',
   nudge: 'Not sure which filing you need?',
