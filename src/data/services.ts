@@ -76,7 +76,6 @@ export const services: Service[] = [
     faq: [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
       ['Can I file Form 5472 myself?', 'Yes. Our free tools help you check what may be reportable. Use us if you want your statements checked, and the filing prepared and sent for you.'],
-      ['Are you a CPA?', 'No. Your preparer holds an IRS preparer number (PTIN) and is not a CPA, EA or CA. If your case needs one, we tell you.'],
       ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also checks your bank statements for reportable items, for every LLC that had transactions.'],
       ['The forms look short. Why pay?', 'The work is finding what to report. We check your bank statements for reportable items, you review the forms, we fax them and you get the transmission report.'],
       ['Do you check my bank statements?', 'Yes, for every Form 5472 client whose LLC had transactions. If the LLC had no money in or out in 2026, including owner contributions or loans, it skips this step. You confirm “no activity” in writing when you start.'],
@@ -140,17 +139,17 @@ export const services: Service[] = [
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',
     price: '$499', priceNote: 'We confirm that your case fits and give you the final price in writing.',
-    preparerLine: 'Prepared and signed by a US CPA in our partner network.',
+    preparerLine: 'Prepared and reviewed by our team. You approve before we file.',
     waText: 'Hi Gautham, my US LLC has more than one owner. Can you file our Form 1065?',
     steps: [
       ['Message us', 'Tell us about your LLC and its partners. Gautham replies within two working days.'],
       ['We check your case', 'We confirm that it is simple enough for us, and give you the price in writing.'],
       ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements.'],
-      ['We prepare, you approve', 'A US CPA in our partner network prepares Form 1065 and a K-1 for each partner. You approve before we file.'],
+      ['We prepare, you approve', 'Our team prepares Form 1065 and a K-1 for each partner. You approve before we file.'],
     ],
     needs: ['Your LLC’s name, US address and EIN', 'Each partner’s name, home address and share', 'The LLC’s bank statements for 2026'],
     forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
-    included: ['Form 1065 and a Schedule K-1 for each partner', 'Prepared and signed by a US CPA in our partner network', 'Your review before filing'],
+    included: ['Form 1065 and a Schedule K-1 for each partner', 'Prepared by our team', 'Your review before filing'],
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
     facts: [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
@@ -159,7 +158,7 @@ export const services: Service[] = [
       ['Late filing', 'For returns due in 2027, $260 for each partner for each month or part of a month, up to 12 months.'],
     ],
     faq: [
-      ['Who prepares Form 1065?', 'Prepared and signed by a US CPA in our partner network. You talk to Gautham.'],
+      ['Who prepares Form 1065?', 'Our team prepares it. You talk to Gautham.'],
       ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],

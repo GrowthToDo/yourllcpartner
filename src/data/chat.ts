@@ -99,7 +99,7 @@ A.M1065 = {
   service: true, title: 'LLC with two or more owners',
   text: `An LLC with two or more owners usually files a partnership return: **Form 1065**, with a Schedule K-1 for each partner. We take on simple cases and tell you early if yours is not one.
 **Price:** ${price('form-1065-filing')}. We confirm your case fits and give the final price in writing.
-Prepared and signed by a US CPA in our partner network. Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
+Prepared and reviewed by our team. You approve before we file. Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
 **Date promise and refund:** send complete documents by 15 February 2027 and we send your filing by 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
 For calendar tax year 2026, Form 1065 is due 15 March 2027.`,
@@ -268,7 +268,7 @@ If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. 
 A.WHO = {
   title: 'Who we are',
   text: `Your LLC Partner is a small, new service run by Gautham and Sathyanand.
-For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). The preparer is **not** a CA, CPA or EA, and we are not a law firm. For Form 1065, a US CPA in our partner network prepares and signs the return. When your case needs a CPA or EA, we say so.${SHOW_EXPERIENCE_LINE ? `\n${EXPERIENCE_LINE}` : ''}`,
+For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). For Form 1065, our team prepares the return. When your case needs a CPA or EA, we say so.${SHOW_EXPERIENCE_LINE ? `\n${EXPERIENCE_LINE}` : ''}`,
   keywords: ['who are you', 'who is this', 'who is behind', 'who run', 'about you', 'real people', 'you guys based', '~based', 'how many companies', 'how many client', 'how many llc', 'who prepare', 'who will prepare', 'who files', '!cpa', 'ca', 'chartered accountant', 'enrolled agent', 'ea', 'accountant', '!qualified', 'qualification', '!certified', '!licensed', 'license', 'credential', 'ptin', 'experience', 'experienced', 'trust', 'legit', 'genuine', 'scam', 'fraud', 'reliable', 'testimonial', 'where are you based', 'based in', 'located', 'location'],
   cta: [{ label: 'How we review a filing', href: '/how-we-review/' }, askWa],
   chips: [{ label: 'How it works', go: 'PROCESS' }, { label: 'Prices', go: 'PRICE' }],
