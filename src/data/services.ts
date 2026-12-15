@@ -159,7 +159,7 @@ export const services: Service[] = [
     ],
     faq: [
       ['Who prepares Form 1065?', 'Our team prepares it. You talk to Gautham.'],
-      ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.'],
+      ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules (Forms 8804 and 8805). That work costs extra, and we tell you before we quote.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
