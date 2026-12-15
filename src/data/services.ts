@@ -79,7 +79,7 @@ export const services: Service[] = [
       ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also checks your bank statements for reportable items, for every LLC that had transactions.'],
       ['The forms look short. Why pay?', 'The work is finding what to report. We check your bank statements for reportable items, you review the forms, we fax them and you get the transmission report.'],
       ['Do you check my bank statements?', 'Yes, for every Form 5472 client whose LLC had transactions. If the LLC had no money in or out in 2026, including owner contributions or loans, it skips this step. You confirm “no activity” in writing when you start.'],
-      ['What is your date promise?', 'Send complete documents by 15 March 2027 and we file by 1 April 2027. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.'],
+      ['What is your date promise?', 'Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.'],
       ['I had no income. Do I still need to file?', 'You may. Form 5472 reports dealings between you and your LLC, whether or not the LLC made a profit. Money you paid to form or fund the LLC can be reportable.'],
       ['I formed my LLC in 2026. Is there a 2026 filing?', 'There may be. Money you paid to form or fund the LLC in 2026 can be reportable, so a new LLC can have a filing for its first year. Our free filing check helps you see.'],
       ['Can Form 5472 be e-filed?', 'Not for an LLC like yours. The IRS says a foreign-owned single-member LLC cannot file Form 5472 electronically. It goes by fax or mail.'],
@@ -153,8 +153,8 @@ export const services: Service[] = [
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
     facts: [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
-      ['Our date promise', 'Send complete documents by 15 February 2027 and we file by 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.'],
-      ['If documents arrive late', 'If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.'],
+      ['Our date promise', 'Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.'],
+      ['If documents arrive late', 'If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.'],
       ['Late filing', 'For returns due in 2027, $260 for each partner for each month or part of a month, up to 12 months.'],
     ],
     faq: [

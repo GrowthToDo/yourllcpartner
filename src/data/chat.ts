@@ -100,8 +100,8 @@ A.M1065 = {
   text: `An LLC with two or more owners usually files a partnership return: **Form 1065**, with a Schedule K-1 for each partner. We take on simple cases and tell you early if yours is not one.
 **Price:** ${price('form-1065-filing')}. We confirm your case fits and give the final price in writing.
 Prepared and reviewed by our team. You approve before we file. Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
-**Date promise and refund:** send complete documents by 15 February 2027 and we send your filing by 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
-If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
+**Date promise and refund:** send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
 For calendar tax year 2026, Form 1065 is due 15 March 2027.`,
   keywords: ['!1065', 'k-1', 'k1', 'k 1', 'partnership', 'partner', 'multi member', 'multi-member', 'multimember', 'two owner', '2 owner', 'two member', '2 member', 'three owner', 'more than one owner', 'co-founder', 'cofounder', 'co founder', 'my friend and i', 'we are two', 'two of us', 'two partners', '2 partner', '3 partner', 'three partner', '3 owner', '3 member', 'co-owner', 'co owner', 'coowner', 'jointly owned', 'owned by two', '50/50', 'business partner', '8804', '8805'],
   cta: [wa('Ask on WhatsApp', "Hi, my LLC has more than one owner. Can you help with Form 1065?"), { label: 'About Form 1065', href: page('form-1065-filing') }],
@@ -148,10 +148,10 @@ A.PAY = {
   title: 'Payment and refund',
   text: `You get the price and terms in writing before you pay. For payment options, message us.
 **Date promise and refund:**
-- Single-member LLC (Form 5472 and related services): send complete documents by 15 March 2027 and we send your filing by 1 April 2027.
-- LLC with two or more owners (Form 1065): send complete documents by 15 February 2027 and we send your filing by 15 March 2027.
+- Single-member LLC (Form 5472 and related services): send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier.
+- LLC with two or more owners (Form 1065): send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier.
 If we miss that date, we refund our fee. The refund does not cover IRS penalties.
-If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
   keywords: ['pay', 'payment', 'paypal', 'card', 'credit card', 'bank transfer', 'wire', 'wise', 'upi', 'invoice', 'refund', 'money back', 'guarantee', 'guaranteed', 'advance', 'upfront'],
   cta: [wa('Ask on WhatsApp', 'Hi, I have a question about payment.'), { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'Prices', go: 'PRICE' }, { label: 'How it works', go: 'PROCESS' }],
@@ -257,10 +257,10 @@ Please do not send them yet. We ask for your written consent first, then send up
 A.TIME = {
   title: 'How long it takes',
   text: `We reply within two working days.
-Single-member LLC (Form 5472): send complete documents by 15 March 2027 and we send your filing by 1 April 2027.
-Two or more owners (Form 1065): send complete documents by 15 February 2027 and we send your filing by 15 March 2027.
+Single-member LLC (Form 5472): send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier.
+Two or more owners (Form 1065): send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier.
 If we miss that date, we refund our fee. The refund does not cover IRS penalties.
-If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
   keywords: ['how long', 'how fast', 'how quick', 'how soon', 'turnaround', 'time take', 'time does it take', 'how many day', 'reply time', 'response time', 'when will you reply', 'when will i hear', 'urgent', 'asap', 'this week', 'by tomorrow', 'by next week', 'quickly', 'fast', 'kitna time', 'kitne din'],
   cta: [askWa],
   chips: [{ label: 'How it works', go: 'PROCESS' }, { label: 'Prices', go: 'PRICE' }],
