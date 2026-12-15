@@ -15,7 +15,7 @@ const links: [string, string][] = [
   ['Division of Corporations, annual report and tax payments', 'https://corp.delaware.gov/paytaxes/'],
 ];
 const faq: [string, string][] = [
-  ['Is the Delaware LLC annual tax $300 or $400?', 'The law now says $400. House Bill 400 changed it from $300 with effect from 1 January 2026, so we show $400 for calendar year 2026, payable by 1 June 2027. The law does not name a tax year, so that part is our reading. On 12 December 2026 a Delaware FAQ page still showed $300.'],
+  ['Is the Delaware LLC annual tax $300 or $400?', 'The law now says $400. House Bill 400 changed it from $300 with effect from 1 January 2026, so we show $400 for calendar year 2026, payable by 1 June 2027. The law does not name a tax year, so that part is our reading. The Division\'s own LLC tax instructions page already states $400, due 1 June for the prior year. Its tax FAQ page still showed $300 on 15 December 2026.'],
   ['Do I owe the tax if my LLC made no money?', 'Yes. It is a flat yearly tax on the LLC being registered in Delaware. It does not depend on income.'],
   ['Why is my franchise tax notice so large?', 'Check which method it used. The authorized shares method counts every share your company may issue. A company with 10,000,000 authorized shares gets $85,165 this way. The assumed par value capital method uses your issued shares and gross assets, and is often far lower.'],
   ['Is this the same as my IRS filing?', 'No. These payments go to Delaware to keep your company in good standing. Federal forms such as Form 5472 or Form 1120 are filed with the IRS. You may need both.'],
@@ -51,10 +51,10 @@ const schema = [{
 
     <h3>What changed from $300 to $400</h3>
     <p>House Bill 400 became <a href="https://legis.delaware.gov/SessionLaws/Chapter?id=42436" rel="noopener">chapter 273 of volume 85 of the Laws of Delaware</a>, approved on 21 May 2026. Section 23 amends <a href="https://delcode.delaware.gov/title6/c018/sc11/index.html" rel="noopener">6 Del. C. §18-1107(b)</a>: it strikes $300 and inserts $400, and raises the charge for each registered series from $75 to $100. Section 45 gives section 23 an effective date of 1 January 2026.</p>
-    <p>The law does not name a tax year. We read it as $400 for calendar year 2026, paid by 1 June 2027. The Delaware <a href="https://corp.delaware.gov/faq/taxfaq/" rel="noopener">tax FAQ page</a> still showed $300 when we checked on 12 December 2026.</p>
+    <p>The law does not name a tax year. We read it as $400 for calendar year 2026, paid by 1 June 2027. The Delaware <a href="https://corp.delaware.gov/faq/taxfaq/" rel="noopener">tax FAQ page</a> still showed $300 when we checked on 15 December 2026. The Division's own <a href="https://corp.delaware.gov/alt-entitytaxinstructions/" rel="noopener">LLC tax instructions page</a> already states $400, due 1 June for the prior year.</p>
 
     <h2>How to calculate the Delaware franchise tax</h2>
-    <p>This applies to corporations formed in Delaware. There are two methods, and you owe the lower result, plus a $50 annual report fee.</p>
+    <p>This applies to corporations formed in Delaware. There are two methods, and you owe the lower result, plus a $50 annual report fee.</p> <!-- TODO verify $50 fee at corp.delaware.gov/frtax/ -->
     <h3>Method 1: authorized shares</h3>
     <ul>
       <li>5,000 shares or fewer: $175.</li>
@@ -98,7 +98,7 @@ const schema = [{
     <h2>What the calculator does not cover</h2>
     <ul>
       <li>A company formed or changed its authorized shares during the year. The tax is then split by days.</li>
-      <li>Large corporate filers. These are certain listed companies, which pay $250,000.</li>
+      <li>Large Corporate Filers are subject to a $250,000 maximum. These are certain listed companies.</li>
       <li>Companies claiming the half rate for not doing business, exempt and non-stock corporations.</li>
       <li>Companies formed outside Delaware that are only registered there.</li>
       <li>More than three share classes, penalties and interest.</li>

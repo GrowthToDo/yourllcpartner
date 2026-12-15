@@ -5,6 +5,8 @@ export interface Service {
   price: string; offer?: string; flat?: boolean; suffix?: string; priceNote: string; cardNote?: string;
   /** Message typed into WhatsApp when the reader taps the button. */
   waText: string;
+  /** Replaces the default preparer line in the trust list on the service page. */
+  preparerLine?: string;
   /** The reader gets the fax transmission report (Form 5472 and Form 7004 only). */
   faxProof?: boolean;
   steps: [string, string][]; needs: string[];
@@ -34,7 +36,7 @@ export const services: Service[] = [
     faxProof: true,
     steps: [
       ['Message us', 'Tell us about your LLC on WhatsApp or by email. Gautham replies within two working days and says whether your case fits.'],
-      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements. We tell you how to send them safely.'],
+      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements. We tell you how to send them safely. No money in or out in 2026? Confirm “no activity” in writing instead.'],
       ['We prepare, you check', 'We find the reportable items and prepare Form 5472 and the pro forma 1120. You check and approve them.'],
       ['We fax, you get proof', 'We fax the forms to the IRS and send you the fax transmission report.'],
     ],
@@ -42,11 +44,11 @@ export const services: Service[] = [
       'Your LLC’s name, US address and EIN',
       'The state and date your LLC was formed',
       'Your name, home address and country',
-      'The LLC’s bank statements for 2026',
+      'The LLC’s bank statements for 2026, or your written “no activity” confirmation if no money moved in or out',
       'Any loans, or payments between the LLC and other companies you own',
     ],
     forWho: ['You alone own a US LLC and live outside the US.', 'The LLC is not taxed as a corporation.', 'You need the 2026 filing.'],
-    included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
+    included: ['Pro forma Form 1120 and Form 5472', 'A check of your bank statements for reportable items, when the LLC had transactions', 'Your review and approval before anything is sent', 'Fax to the IRS and the transmission report', 'A reminder for next year'],
     notFor: ['Earlier years that were due and not filed', 'IRS letters or penalty notices', 'An LLC with a US office or US staff', 'Income tax advice'],
     guide: [
       ['What is Form 5472?', [
@@ -60,7 +62,7 @@ export const services: Service[] = [
       ]],
       ['What counts as a reportable transaction', [
         'Money you put into the LLC or take out of it. Loans between you and the LLC, and interest on them. Payments between the LLC and another company you own. Amounts paid to form or close the LLC.',
-        'Our free <a href="/tools/form-5472-reportable-transactions/">reportable transactions checker</a> sorts your own items. When you use our service, we read your bank statements and find them for you.',
+        'Our free <a href="/tools/form-5472-reportable-transactions/">reportable transactions checker</a> sorts your own items. When you use our service, we check your bank statements and find them for you. An LLC with no money in or out in 2026 skips this step.',
       ]],
     ],
     countries: true,
@@ -74,9 +76,10 @@ export const services: Service[] = [
     faq: [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
       ['Can I file Form 5472 myself?', 'Yes. Our free tools help you check what may be reportable. Use us if you want your statements checked, and the filing prepared and sent for you.'],
-      ['Are you a CPA?', 'No. Your preparer holds an IRS preparer number (PTIN) and is not a CPA, EA or CA. If your case needs one, we tell you.'],
-      ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also reads your bank statements for reportable items.'],
+      ['Why not use software?', 'You can, if you are sure what is reportable. With us, a person also checks your bank statements for reportable items, for every LLC that had transactions.'],
       ['The forms look short. Why pay?', 'The work is finding what to report. We check your bank statements for reportable items, you review the forms, we fax them and you get the transmission report.'],
+      ['Do you check my bank statements?', 'Yes, for every Form 5472 client whose LLC had transactions. If the LLC had no money in or out in 2026, including owner contributions or loans, it skips this step. You confirm “no activity” in writing when you start.'],
+      ['What is your date promise?', 'Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.'],
       ['I had no income. Do I still need to file?', 'You may. Form 5472 reports dealings between you and your LLC, whether or not the LLC made a profit. Money you paid to form or fund the LLC can be reportable.'],
       ['I formed my LLC in 2026. Is there a 2026 filing?', 'There may be. Money you paid to form or fund the LLC in 2026 can be reportable, so a new LLC can have a filing for its first year. Our free filing check helps you see.'],
       ['Can Form 5472 be e-filed?', 'Not for an LLC like yours. The IRS says a foreign-owned single-member LLC cannot file Form 5472 electronically. It goes by fax or mail.'],
@@ -136,26 +139,30 @@ export const services: Service[] = [
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',
     price: '$499', priceNote: 'We confirm that your case fits and give you the final price in writing.',
+    preparerLine: 'Prepared and reviewed by our team. You approve before we file.',
     waText: 'Hi Gautham, my US LLC has more than one owner. Can you file our Form 1065?',
     steps: [
       ['Message us', 'Tell us about your LLC and its partners. Gautham replies within two working days.'],
       ['We check your case', 'We confirm that it is simple enough for us, and give you the price in writing.'],
       ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements.'],
-      ['We prepare, you approve', 'We prepare Form 1065 and a K-1 for each partner. You approve before we file.'],
+      ['We prepare, you approve', 'Our team prepares Form 1065 and a K-1 for each partner. You approve before we file.'],
     ],
     needs: ['Your LLC’s name, US address and EIN', 'Each partner’s name, home address and share', 'The LLC’s bank statements for 2026'],
     forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
-    included: ['Form 1065 and a Schedule K-1 for each partner', 'Your review before filing'],
+    included: ['Form 1065 and a Schedule K-1 for each partner', 'Prepared by our team', 'Your review before filing'],
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
     facts: [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
+      ['Our date promise', 'Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.'],
+      ['If documents arrive late', 'If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.'],
       ['Late filing', 'For returns due in 2027, $260 for each partner for each month or part of a month, up to 12 months.'],
     ],
     faq: [
+      ['Who prepares Form 1065?', 'Our team prepares it. You talk to Gautham.'],
       ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
-    sources: [S.i1065, S.rp2532],
+    sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
     related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/']],
   },
   {
@@ -185,7 +192,7 @@ export const services: Service[] = [
       ['Does every LLC owner need a 1040-NR?', 'No. It depends on your US-source income and whether you are engaged in a US trade or business. That is what we check first.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
-    sources: [S.i1040nr, S.nra],
+    sources: [S.nra, S.i1040nr],
     related: [['Your LLC’s own filing: see Form 5472', '/services/form-5472-filing/']],
   },
 ];

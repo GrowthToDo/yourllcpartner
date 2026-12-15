@@ -80,7 +80,7 @@ We prepare Form 5472 with the pro forma Form 1120 for tax year 2026. You check a
 A.REL = {
   title: 'Loans and related companies',
   text: `If you lent money to the LLC, or the LLC paid your family or your other company, or bought from them, those are related dealings.
-**Form 5472 with related dealings** is from $349. We read your statements and confirm the price in writing before you pay.`,
+**Form 5472 with related dealings** is from $349. We read your bank statements and confirm the price in writing before you pay.`,
   keywords: ['!loan', '!lent', 'lend', 'owner draw', 'capital i put', 'capital contribution', 'money i put', 'put in money', 'borrow', 'related party', 'related parties', 'related company', 'related dealing', 'my other company', 'my indian company', 'my company in', 'parent company', 'family member', 'my family', 'my own company', 'own company', 'inventory from', 'bought inventory', 'lent money', 'loaned', 'loan to my llc', 'import', 'bought from', 'paid my', 'transfer pricing'],
   cta: [wa('Get a quote on WhatsApp', "Hi, I'd like a quote for Form 5472 with related dealings."), { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'Check my transactions', go: 'NEED' }, { label: 'Talk to a person', go: 'HUMAN' }],
@@ -99,7 +99,9 @@ A.M1065 = {
   service: true, title: 'LLC with two or more owners',
   text: `An LLC with two or more owners usually files a partnership return: **Form 1065**, with a Schedule K-1 for each partner. We take on simple cases and tell you early if yours is not one.
 **Price:** ${price('form-1065-filing')}. We confirm your case fits and give the final price in writing.
-Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
+Prepared and reviewed by our team. You approve before we file. Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
+**Date promise and refund:** send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
 For calendar tax year 2026, Form 1065 is due 15 March 2027.`,
   keywords: ['!1065', 'k-1', 'k1', 'k 1', 'partnership', 'partner', 'multi member', 'multi-member', 'multimember', 'two owner', '2 owner', 'two member', '2 member', 'three owner', 'more than one owner', 'co-founder', 'cofounder', 'co founder', 'my friend and i', 'we are two', 'two of us', 'two partners', '2 partner', '3 partner', 'three partner', '3 owner', '3 member', 'co-owner', 'co owner', 'coowner', 'jointly owned', 'owned by two', '50/50', 'business partner', '8804', '8805'],
   cta: [wa('Ask on WhatsApp', "Hi, my LLC has more than one owner. Can you help with Form 1065?"), { label: 'About Form 1065', href: page('form-1065-filing') }],
@@ -145,7 +147,11 @@ A.OFFER = {
 A.PAY = {
   title: 'Payment and refund',
   text: `You get the price and terms in writing before you pay. For payment options, message us.
-**Date promise and refund:** for Form 5472 filing, send complete documents by 15 March 2027 and we send your filing by 1 April 2027. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.`,
+**Date promise and refund:**
+- Single-member LLC (Form 5472 and related services): send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier.
+- LLC with two or more owners (Form 1065): send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier.
+If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
   keywords: ['pay', 'payment', 'paypal', 'card', 'credit card', 'bank transfer', 'wire', 'wise', 'upi', 'invoice', 'refund', 'money back', 'guarantee', 'guaranteed', 'advance', 'upfront'],
   cta: [wa('Ask on WhatsApp', 'Hi, I have a question about payment.'), { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'Prices', go: 'PRICE' }, { label: 'How it works', go: 'PROCESS' }],
@@ -230,6 +236,7 @@ A.PROCESS = {
 - **Agree:** you get the price and terms in writing, and consent to us handling your data.
 - **Send documents:** after your year closes, using the upload instructions we give you.
 - **Approve and file:** you review and sign. We fax it to the IRS and send you the fax report.
+For Form 5472, we check the bank statements of every LLC that had transactions in 2026. An LLC with no money in or out in 2026 (including owner contributions or loans) skips this step. You confirm "no activity" in writing when you start.
 A foreign-owned single-member LLC cannot e-file Form 5472. It goes by fax or mail. The fax report shows it went through; it is not an IRS acceptance.`,
   keywords: ['how does it work', 'how it work', 'how do you work', '!process', 'procedure', 'step', 'next step', 'how to start', 'get started', 'what happens next', 'what happen next', 'happens after', 'what will i get', 'what do i get', 'deliverable', 'copy of the filed', 'copy of the return', 'copy of filing', 'where to upload', 'have the quote', 'kya process', 'process kya', 'onboard', 'fax', 'by mail', 'post', 'e-file', 'efile', 'electronically', 'online', 'submit', 'proof', 'confirmation', 'acknowledgement', 'acknowledgment', 'received it', 'sign', 'signature', 'review', 'approve'],
   cta: [{ label: 'How we review a filing', href: '/how-we-review/' }, askWa],
@@ -239,7 +246,7 @@ A.DOCS = {
   title: 'Documents we need',
   text: `We ask for:
 - The LLC's formation and EIN documents
-- Statements for each account the LLC used
+- Statements for each account the LLC used (an LLC with no money in or out in 2026 skips this and confirms "no activity" in writing)
 - Your identity and address details
 - Copies of earlier filings, if any
 Please do not send them yet. We ask for your written consent first, then send upload instructions.`,
@@ -250,7 +257,10 @@ Please do not send them yet. We ask for your written consent first, then send up
 A.TIME = {
   title: 'How long it takes',
   text: `We reply within two working days.
-For Form 5472 filing: send complete documents by 15 March 2027 and we send your filing by 1 April 2027. If we miss that date, we refund our fee (not any IRS penalty).`,
+Single-member LLC (Form 5472): send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier.
+Two or more owners (Form 1065): send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier.
+If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.`,
   keywords: ['how long', 'how fast', 'how quick', 'how soon', 'turnaround', 'time take', 'time does it take', 'how many day', 'reply time', 'response time', 'when will you reply', 'when will i hear', 'urgent', 'asap', 'this week', 'by tomorrow', 'by next week', 'quickly', 'fast', 'kitna time', 'kitne din'],
   cta: [askWa],
   chips: [{ label: 'How it works', go: 'PROCESS' }, { label: 'Prices', go: 'PRICE' }],
@@ -258,7 +268,7 @@ For Form 5472 filing: send complete documents by 15 March 2027 and we send your 
 A.WHO = {
   title: 'Who we are',
   text: `Your LLC Partner is a small, new service run by Gautham and Sathyanand.
-Your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). The preparer is **not** a CA, CPA or EA, and we are not a law firm. When your case needs a CPA or EA, we say so.${SHOW_EXPERIENCE_LINE ? `\n${EXPERIENCE_LINE}` : ''}`,
+For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). For Form 1065, our team prepares the return. When your case needs a CPA or EA, we say so.${SHOW_EXPERIENCE_LINE ? `\n${EXPERIENCE_LINE}` : ''}`,
   keywords: ['who are you', 'who is this', 'who is behind', 'who run', 'about you', 'real people', 'you guys based', '~based', 'how many companies', 'how many client', 'how many llc', 'who prepare', 'who will prepare', 'who files', '!cpa', 'ca', 'chartered accountant', 'enrolled agent', 'ea', 'accountant', '!qualified', 'qualification', '!certified', '!licensed', 'license', 'credential', 'ptin', 'experience', 'experienced', 'trust', 'legit', 'genuine', 'scam', 'fraud', 'reliable', 'testimonial', 'where are you based', 'based in', 'located', 'location'],
   cta: [{ label: 'How we review a filing', href: '/how-we-review/' }, askWa],
   chips: [{ label: 'How it works', go: 'PROCESS' }, { label: 'Prices', go: 'PRICE' }],
