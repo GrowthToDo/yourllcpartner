@@ -1,0 +1,610 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
+import { services } from '../../data/services';
+
+const f5472 = services.find((s) => s.slug === 'form-5472-filing')!;
+const f7004 = services.find((s) => s.slug === 'form-7004-extension')!;
+const P = f5472.price; // standard price, for example $249
+const PO = f5472.offer ?? f5472.price; // offer price, for example $149
+const P7 = f7004.price;
+const P7O = f7004.offer ?? f7004.price;
+const gbp = (p: string) => Math.round(Number(p.replace('$', '')) / 1.25);
+
+const path = '/us-llc-tax/india/';
+const wa = waLink('Hi Gautham, I live in India and own a US LLC. It has __ owner(s) and was formed in __. Do I need Form 5472 for 2026?');
+const waTwo = waLink('Hi Gautham, I live in India and own a US LLC with __ other owner(s). I need help with Form 1065 for 2026.');
+
+const title = 'US LLC Annual Tax Filing for Owners Living in India';
+const description = 'Own a US LLC and live in India? We prepare and fax your yearly IRS forms. See the price, the 15 April 2027 date, and what your bank and CA may ask.';
+
+const questions = [
+  'Was my money reported to RBI as an investment? Do I have a UIN, and is any report late?',
+  'I paid set-up costs from my own card. How should I treat them, and does my bank need to report them?',
+  'Is any of my money recorded as a loan? Should it be?',
+  'Who prepares my yearly RBI report, and which accounts will the bank accept?',
+  'Which ITR form do I need, and is the LLC’s profit taxable in India this year, even if it stays in the US account? Does RBI’s 90-day rule on bringing money home apply to it?',
+  'Do RBI’s limits on what kind of company an individual can invest in affect me? (Ask this if your LLC is dormant, does financial services or owns another company.)',
+];
+
+const faq: [string, string][] = [
+  ['My LLC earned nothing in 2026. Do I still file?', 'Yes, if money moved between you and the LLC, if you paid to set it up in 2026, or if a loan between you was open. If none of that happened, with you or anyone related to you, there may be nothing to report. The <a href="/tools/do-i-need-to-file/">filing check</a> helps you see which one you are.'],
+  ['Do I need an ITIN or SSN for Form 5472?', 'Not for the form itself. It asks for your US tax number if you have one. If you do not, it takes a reference number that the LLC gives you. Use the same one every year. A personal return, Form 1040-NR, is different and needs its own check.'],
+  ['The forms are mostly blank. Why pay someone?', 'You can file them yourself, and our free tools help. The work is in finding what counts. Pay us if you want someone to read your bank statements, pick out those items, and send you the fax report.'],
+  ['My last accountant filed a 1040-NR. Isn’t that the same thing?', 'No. The 1040-NR is your personal US return. Form 5472 is for the LLC. You have to file a 1040-NR if you were engaged in a trade or business in the US, and other situations can require it too. <a href="/services/1040-nr-filing/">We can check that for you</a>.'],
+  ['My CA says they can do Form 5472. Should I let them?', 'If they have filed one before, that can work well, since they already know your Indian side. Ask them, or anyone else you are considering, us included: will you read my bank statements, and what will I get that shows the form was sent?'],
+  ['Doesn’t my formation company do this?', 'Look for the words “Form 5472” on the invoice. An annual report or a registered agent renewal is a state matter. It is not this filing.'],
+  ['You are in India too. Why should I trust you with a US filing?', 'You see every page before it goes out, and you get the fax report after. We never ask for bank logins. We are small and new, so we say so when a case needs a US tax professional. Filing it yourself, or want the form explained? See <a href="/services/form-5472-filing/">our Form 5472 page</a>.'],
+];
+
+const schema = [
+  {
+    '@type': 'WebPage', name: title, description, url: new URL(path, Astro.site).href,
+    dateModified: '2026-12-15', inLanguage: 'en-GB', isPartOf: { '@id': new URL('/#org', Astro.site).href },
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+];
+
+const timeline = [
+  { when: 'Jan to 31 Dec 2026', what: 'The year Form 5472 covers', note: 'Keep your record of every transfer.', tone: 'past' },
+  { when: '15 Mar 2027', what: 'Form 1065 due, for two or more owners', note: 'Message us early on WhatsApp.', tone: 'a' },
+  { when: '1 Apr 2027', what: 'Last day to send us complete documents', note: 'One-owner LLCs.', tone: 'a' },
+  { when: '15 Apr 2027', what: 'Form 5472 and pro forma 1120 due. We file by this day, or refund our fee.', note: 'Also the last day to send Form 7004.', tone: 'key' },
+  { when: '15 Oct 2027', what: 'New filing date, if Form 7004 was sent', note: 'More time to file, not to pay tax.', tone: 'a' },
+  { when: '31 Dec 2027', what: 'Yearly RBI report due', note: 'For an LLC whose year ends 31 December.', tone: 'in' },
+];
+---
+<Base
+  title={title}
+  description={description}
+  crumbs={[{ name: 'US LLC filing from India', href: path }]}
+  schema={schema}
+>
+  <!-- HERO -->
+  <div class="wrap cp-hero">
+    <div>
+      <h1>You run a US LLC from India. Here is its yearly US filing.</h1>
+      <p class="sub">If you alone own the LLC, that filing is usually <strong>Form 5472 with a pro forma Form 1120</strong>. For 2026 it is due by <strong>15 April 2027</strong>. You may have to file even with no sales, because the form looks at money between you and your LLC.</p>
+      <p class="cp-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>{PO}</strong> for the first 27 LLCs to accept our quote, until 15 March 2027 at the latest. After that, {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} With loans, imports or payments to your other companies, it starts at $349. You see the final price in writing before you agree.</p>
+      <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#price">See price and steps</a></div>
+      <p class="micro">Gautham replies within two working days.</p>
+      {SHOW_EXPERIENCE_LINE ? <p class="proof">{EXPERIENCE_LINE} <a href="/how-we-review/">See how we review a filing</a>.</p> : <p class="proof"><a href="/how-we-review/">See how we review a filing</a>.</p>}
+    </div>
+    <aside class="card cp-glance" aria-label="The filing at a glance">
+      <p class="tag">At a glance</p>
+      <dl>
+        <div><dt>Forms</dt><dd>Form 5472 + pro forma Form 1120</dd></div>
+        <div><dt>Due for 2026</dt><dd><strong>15 April 2027</strong></dd></div>
+        <div><dt>Sent by</dt><dd>Fax or mail. No e-filing for an LLC like yours.</dd></div>
+        <div><dt>Our price</dt><dd>{OFFER_ON ? <Fragment><strong>{PO}</strong> on the offer, then {P}</Fragment> : <strong>{P}</strong>}</dd></div>
+        <div><dt>You get</dt><dd>The forms to approve, then the fax report</dd></div>
+        <div><dt>If it is missed</dt><dd>IRS penalty starts at $25,000</dd></div>
+      </dl>
+      <p class="micro">For people who live in India, are not US citizens, green card holders or US residents, and own the LLC in their own name. Last checked against official sources: 15 December 2026.</p>
+    </aside>
+  </div>
+
+  <nav class="wrap cp-toc" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#transfer">One transfer</a>
+    <a href="#irs">What the IRS wants</a>
+    <a href="#price">Price and steps</a>
+    <a href="#two-owners">Two owners</a>
+    <a href="#india-side">The India side</a>
+    <a href="#who">Who does what</a>
+    <a href="#january">January list</a>
+    <a href="#faq">Questions</a>
+  </nav>
+
+  <!-- ONE TRANSFER -->
+  <section id="transfer" class="cp-sec">
+    <div class="wrap">
+      <h2>One transfer, three people asking about it</h2>
+      <p class="lead">Say you send ₹1,80,000 from your savings account in India to your LLC’s US account on 10 June 2026. It arrives as $2,000.</p>
+
+      <figure class="cp-fig" aria-labelledby="fig-trail">
+        <div class="cp-trail" role="img" aria-label="A transfer of ₹1,80,000 from your savings account in India on 10 June 2026 arrives as $2,000 in your LLC’s US account. Your bank for RBI, your CA for your Indian return, and the IRS on Form 5472 may each ask about it.">
+          <div class="cp-node"><span>Your savings account, India</span><strong>₹1,80,000</strong><em>10 June 2026</em></div>
+          <div class="cp-flow" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24"><path d="M2 12h104M96 4l12 8-12 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>arrives as</small></div>
+          <div class="cp-node cp-node-us"><span>Your LLC’s US account</span><strong>$2,000</strong><em>Same money, new figure</em></div>
+        </div>
+        <div class="cp-readers" aria-hidden="true">
+          <div class="cp-reader"><span class="cp-chip">1</span><h3>Your bank in India</h3><p class="cp-sub">for RBI</p><p>Is this an investment in your own company abroad? Is the paperwork done?</p><p class="cp-when">Before the money leaves</p></div>
+          <div class="cp-reader"><span class="cp-chip">2</span><h3>Your CA</h3><p class="cp-sub">for your Indian return</p><p>What do you own abroad, and what did you put in?</p><p class="cp-when">When your Indian return is prepared</p></div>
+          <div class="cp-reader"><span class="cp-chip">3</span><h3>The IRS</h3><p class="cp-sub">on Form 5472</p><p>What moved between you and your LLC in 2026, and is any loan still open?</p><p class="cp-when">By 15 April 2027</p></div>
+        </div>
+        <figcaption id="fig-trail">One transfer, three readers. We used ₹90 to a dollar to keep the sum easy. It is not a real rate, and we left out bank charges.</figcaption>
+      </figure>
+
+      <p>The three figures may not match, and that alone is not a mistake. Your bank uses its own rate on the day. The Indian return uses a State Bank of India rate. The IRS form is in US dollars, and our <a href="/tools/irs-exchange-rates/">exchange rate tool</a> helps with any item you paid in rupees.</p>
+    </div>
+  </section>
+
+  <!-- WHAT THE IRS WANTS -->
+  <section id="irs" class="cp-sec alt">
+    <div class="wrap">
+      <h2>What the IRS wants from you</h2>
+      <div class="cp-cols">
+        <div>
+          <p><strong>Form 5472</strong> reports money and other dealings between the LLC and you, or people and companies related to you. <strong>The pro forma Form 1120</strong> is a mostly blank cover for it. The two go together by fax or mail, because an LLC like yours cannot e-file them.</p>
+          <p class="cp-gap">A customer paying your LLC is not a dealing with you, unless that customer is related to you. When you move that money to yourself, it becomes one. You can sort your own items with our free <a href="/tools/form-5472-reportable-transactions/">transaction checker</a>.</p>
+        </div>
+        <div class="card cp-count">
+          <h3>These usually count</h3>
+          <ul>
+            <li><span class="cp-ico in" aria-hidden="true">↓</span>Money you put into the LLC, like the $2,000 above</li>
+            <li><span class="cp-ico out" aria-hidden="true">↑</span>Money you took out, including a transfer to your own account in India</li>
+            <li><span class="cp-ico set" aria-hidden="true">✎</span>What was paid in 2026 to set the LLC up</li>
+            <li><span class="cp-ico loan" aria-hidden="true">⇄</span>Loans between you and the LLC, including an old one that is still unpaid</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice cp-note"><strong>Look hard at the set-up cost.</strong> If you paid the formation agent from your own card, it will not show in the LLC’s bank statement. Keep the invoice.</div>
+
+      <h3 class="cp-h3">Which form, and do you have to file?</h3>
+      <figure class="cp-fig">
+        <div class="cp-decide" role="img" aria-label="Decision chart. If you alone own the LLC: if in 2026 money moved between you and the LLC, you paid to set it up, or a loan was open, you file Form 5472 with a pro forma Form 1120 by 15 April 2027; if none of that happened there may be nothing to report, so take the free filing check. If two or more people own it, the LLC usually files Form 1065 by 15 March 2027.">
+          <div class="cp-q">Who owns the LLC?</div>
+          <div class="cp-branches">
+            <div class="cp-branch">
+              <div class="cp-tag">You alone</div>
+              <div class="cp-q2">In 2026, did any of these happen? Money in, money out, set-up costs paid, a loan open, or dealings with family or your other companies</div>
+              <div class="cp-yn">
+                <div class="cp-yes"><b>Yes</b><span>File <strong>Form 5472 + pro forma 1120</strong> by 15 April 2027</span></div>
+                <div class="cp-no"><b>No</b><span>There may be nothing to report. <a href="/tools/do-i-need-to-file/">Take the free check</a></span></div>
+              </div>
+            </div>
+            <div class="cp-branch">
+              <div class="cp-tag">Two or more owners</div>
+              <div class="cp-yes cp-wide"><b>Usually</b><span><strong>Form 1065</strong> with a Schedule K-1 for each owner, by 15 March 2027. <a href="#two-owners">Read this part</a></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Not sure which side you are on? Message us and say how many owners the LLC has.</figcaption>
+      </figure>
+
+      <div class="cp-cols cp-gap2">
+        <div class="card">
+          <h3>Does this mean you owe US tax?</h3>
+          <p>Form 5472 does not work that out. It reports what moved between you and the LLC, and it is not a tax bill. Whether you owe US income tax is a separate question, and it can mean <a href="/services/1040-nr-filing/">a personal return, Form 1040-NR</a>.</p>
+        </div>
+        <div class="card cp-pen">
+          <h3>What if it is late or wrong?</h3>
+          <p class="cp-big">$25,000</p>
+          <p>The penalty starts there. It applies if the form is late, substantially incomplete or not sent the way the IRS asks. It also applies if you do not keep the records behind it, so keep your statements and invoices.</p>
+        </div>
+      </div>
+
+      <h3 class="cp-h3">Your dates for 2026 and 2027</h3>
+      <figure class="cp-fig">
+        <ol class="cp-tl">
+          {timeline.map((t) => (
+            <li class={`cp-tl-${t.tone}`}>
+              <span class="cp-dot" aria-hidden="true"></span>
+              <time>{t.when}</time>
+              <strong>{t.what}</strong>
+              <small>{t.note}</small>
+            </li>
+          ))}
+        </ol>
+        <figcaption>Dates for calendar-year 2026. The 15 October date applies only if Form 7004 is sent by 15 April 2027.</figcaption>
+      </figure>
+
+      <div class="cp-cols cp-gap2">
+        <div class="card">
+          <h3>Need more time?</h3>
+          <p><a href="/services/form-7004-extension/">Form 7004</a> must be sent by 15 April 2027. It generally moves the filing date to 15 October 2027. It does not give you more time to pay any tax.</p>
+        </div>
+        <div class="card">
+          <h3>Closed the LLC in 2026?</h3>
+          <p>Your due date may be earlier than 15 April 2027, and it may already have passed. Send us the closing date now and we will tell you if we can take it.</p>
+        </div>
+        <div class="card">
+          <h3>Think you missed an earlier year?</h3>
+          <p>We can still prepare your 2026 filing. We do not take on the earlier years, so ask a US tax professional about those.</p>
+        </div>
+      </div>
+
+      <div class="cp-ask">
+        <p><strong>Not sure you have to file?</strong> <a href="/tools/do-i-need-to-file/">Take the free filing check</a>. It has seven questions, and your answers stay in your browser. Or ask us:</p>
+        <a class="btn" href={wa}>Message us on WhatsApp</a>
+        <p class="micro">“Hi Gautham, I live in India and own a US LLC. It has __ owner(s) and was formed in __. Do I need Form 5472 for 2026?”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE AND STEPS -->
+  <section id="price" class="cp-sec">
+    <div class="wrap">
+      <h2>What you pay, and what happens after you message</h2>
+      <div class="cp-prices">
+        {OFFER_ON && (
+        <div class="card cp-p cp-p-hi">
+          <p class="tag">Offer</p>
+          <p class="price">{PO}</p>
+          <p>For the first 27 LLCs to accept our written quote, until 15 March 2027 at the latest.</p>
+        </div>
+        )}
+        <div class="card cp-p">
+          <p class="tag">{OFFER_ON ? 'After the offer' : 'Form 5472'}</p>
+          <p class="price">{P}</p>
+          <p>{OFFER_ON ? 'The same work, when' : 'When'} your only dealings with the LLC are money in and money out.</p>
+        </div>
+        <div class="card cp-p">
+          <p class="tag">More to report</p>
+          <p class="price">from $349</p>
+          <p>Loans, imports, or payments between the LLC and other companies you own.</p>
+        </div>
+      </div>
+      <p class="cp-incl">The price covers a check of your bank statements, both forms, your approval, the fax and the fax report. The IRS wants a separate Form 5472 for each related person or company the LLC dealt with, so tell us about all of them. You get the final price in writing before you agree. Form 7004, if you need it, is {P7}{OFFER_ON && ` (${P7O} on the offer)`} with your Form 5472.</p>
+
+      <ol class="cp-steps">
+        <li><span class="cp-n">1</span><h3>You message Gautham</h3><p>Tell him how many owners the LLC has, whether money moved in 2026, and whether any loan is open. No documents yet, please.</p></li>
+        <li><span class="cp-n">2</span><h3>He tells you if your case fits</h3><p>He sends the price.</p></li>
+        <li><span class="cp-n">3</span><h3>You send your documents</h3><p>Once you agree the work. He tells you how.</p></li>
+        <li><span class="cp-n">4</span><h3>You check the forms</h3><p>Nothing goes to the IRS before you approve it.</p></li>
+        <li><span class="cp-n">5</span><h3>We fax them</h3><p>You get the transmission report. It shows the fax went through. It is not an IRS acceptance.</p></li>
+      </ol>
+
+      <div class="notice cp-promise"><strong>One-owner LLCs:</strong> send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover an IRS penalty. We do not take on IRS letters, or RBI and Indian tax work.</div>
+      <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <!-- TWO OWNERS -->
+  <section id="two-owners" class="cp-sec alt">
+    <div class="wrap cp-cols">
+      <div>
+        <h2>Two or more owners? Your filing is Form 1065</h2>
+        <p class="lead">With two or more owners, the US generally treats the LLC as a partnership. It files <strong><a href="/services/form-1065-filing/">Form 1065</a></strong>, with a Schedule K-1 for each owner, normally by <strong>15 March 2027</strong>. That is a month earlier than Form 5472.</p>
+        <p class="cp-gap">Your Form 1065 is prepared and reviewed by our team, from $499. Tell Gautham how many owners there are, and whether each one has an SSN or ITIN. Message us early on WhatsApp, because the date is firm.</p>
+        <div class="actions"><a class="btn" href={waTwo}>Message us on WhatsApp</a></div>
+      </div>
+      <div class="card">
+        <h3>RBI has rules for this too</h3>
+        <ul class="ticks">
+          <li>When more than one Indian resident invests in the same company abroad, everyone uses the same bank for it.</li>
+          <li>The person with the highest stake submits the yearly report.</li>
+          <li>With equal shares, you may file it jointly.</li>
+          <li>Agree now which of you will handle it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE INDIA SIDE -->
+  <section id="india-side" class="cp-sec">
+    <div class="wrap">
+      <h2>The India side: what to ask your bank and your CA</h2>
+      <p class="lead">We do not do this part. But the same money is involved, so here is what to ask.</p>
+
+      <div class="cp-alert">
+        <h3>Already sent the money, and not sure what was filed?</h3>
+        <p>Start with your bank. Ask if it holds a Form FC and a UIN (RBI’s ID number) for your LLC, then take the answer to your CA.</p>
+        <p><strong>Ask before you send any more money.</strong> If a report is late, RBI’s regulations bar further investment in that company until the delay is regularised. Late reports can be filed with a fee, for up to three years from the due date.</p>
+        <p>Your US filing has its own deadline. Do not let one hold up the other.</p>
+      </div>
+
+      <h3 class="cp-h3">What RBI expects</h3>
+      <p>RBI’s directions name limited liability companies, so owning a US LLC will normally count as an overseas direct investment. You report it through one bank, in this order:</p>
+      <ol class="cp-rbi">
+        <li><span class="cp-n">1</span><h4>Form FC</h4><p>Goes to your bank on or before the first investment.</p></li>
+        <li><span class="cp-n">2</span><h4>The UIN</h4><p>Comes next. It is due before you send money or take your stake in the LLC, whichever is first. If you already own the LLC, ask your bank how to put this right.</p></li>
+        <li><span class="cp-n">3</span><h4>Proof of the investment</h4><p>Goes to the bank within six months.</p></li>
+        <li><span class="cp-n">4</span><h4>Yearly report</h4><p>The Annual Performance Report. For an LLC whose year ends on 31 December, the 2026 report is due by 31 December 2027.</p></li>
+      </ol>
+      <p>Ask early which accounts your bank will accept for the yearly report. RBI bases it on audited accounts, and the exception is only for people who do not control the company. A sole owner normally does. Form 5472 itself does not need an audit.</p>
+
+      <h3 class="cp-h3">“It was a loan to my LLC”</h3>
+      <p>Some owners call their own money a loan because they plan to take it back later. Form 5472 has lines for exactly that. RBI is stricter:</p>
+      <blockquote class="cp-quote">“a resident individual shall not make financial commitment by way of debt.”<cite>RBI Master Direction on Overseas Investment</cite></blockquote>
+      <p>So the same word can be routine on the US form and a problem at your bank. Ask your CA before we prepare the form. If you have already called it a loan somewhere, tell us both. The US form must show what happened.</p>
+
+      <h3 class="cp-h3">Your Indian return</h3>
+      <div class="cp-three">
+        <div class="card"><h4>Which form</h4><p>In the Income Tax Department’s current guide, ITR-1 and ITR-4 have no Schedule FA, the part where residents list what they own abroad. The guide says not to use those two if you have foreign assets or income. Forms for income from April 2026 may change, so check with your CA.</p></div>
+        <div class="card"><h4>Which months</h4><p>Schedule FA covers January to December, while the rest of your Indian return runs April to March. Your LLC’s US filing usually runs January to December too, so one list of transfers helps with both.</p></div>
+        <div class="card"><h4>Moved back to India recently?</h4><p>Ask whether Schedule FA applies to you yet. It does not apply to people who are “not ordinarily resident”.</p></div>
+      </div>
+
+      <div class="card cp-q-card" id="ca-questions">
+        <div class="cp-q-head">
+          <h3>Six questions for your CA</h3>
+          <button type="button" class="btn small" id="copy-q">Copy the questions</button>
+        </div>
+        <ol id="q-list">
+          {questions.map((q) => <li>{q}</li>)}
+        </ol>
+        <p class="micro" id="copy-status" role="status" aria-live="polite">Copy and send them as they are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO DOES WHAT -->
+  <section id="who" class="cp-sec alt">
+    <div class="wrap">
+      <h2>Who does what</h2>
+      <div class="cp-lanes">
+        <div class="cp-lane cp-lane-us">
+          <h3>Us</h3>
+          <ul>
+            <li>Form 5472 and pro forma 1120</li>
+            <li>Form 7004, the extension form, with your Form 5472 ({P7}{OFFER_ON && `, or ${P7O} on the offer`})</li>
+          </ul>
+        </div>
+        <div class="cp-lane cp-lane-you">
+          <h3>You, through your bank</h3>
+          <ul>
+            <li>Form FC, the UIN and the yearly RBI report</li>
+            <li>State filings and registered agent: you or your formation company</li>
+          </ul>
+        </div>
+        <div class="cp-lane cp-lane-ca">
+          <h3>Your CA</h3>
+          <ul>
+            <li>Certifying the yearly RBI report</li>
+            <li>Your Indian return and Schedule FA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice cp-both"><strong>You and your CA, before we file:</strong> confirm from your records if money was a loan.</div>
+      <p class="micro">We do not represent you before the IRS. Your preparer works in India. If your US filing needs a US tax professional, we tell you.</p>
+    </div>
+  </section>
+
+  <!-- JANUARY LIST -->
+  <section id="january" class="cp-sec">
+    <div class="wrap">
+      <h2>Your January list</h2>
+      <p class="lead">List every time money moved between you and the LLC in 2026. For each one, write the date, the dollars, the rupees on your bank advice, any bank charge, and what it was for. Add any loan still unpaid, and any dealings with family or other companies you own.</p>
+
+      <div class="cp-print-bar">
+        <p>Print this sheet and fill it in. Do not send it to us until we have agreed the work.</p>
+        <button type="button" class="btn small" id="print-sheet">Print the sheet</button>
+      </div>
+
+      <div class="cp-sheet" id="record-sheet">
+        <div class="cp-sheet-top">
+          <strong>My LLC money record, 2026</strong>
+          <span>LLC name: ______________________</span>
+        </div>
+        <table>
+          <thead><tr><th>Date</th><th>In or out</th><th>Dollars</th><th>Rupees (bank advice)</th><th>Bank charge</th><th>What it was for</th></tr></thead>
+          <tbody>
+            <tr><td>10 Jun 2026</td><td>In</td><td>$2,000</td><td>₹1,80,000</td><td>None</td><td>My own money into the LLC (example)</td></tr>
+            {Array.from({ length: 7 }).map(() => <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>)}
+          </tbody>
+        </table>
+        <p>Loan still unpaid, between me and the LLC: ____________________________________</p>
+        <p>Dealings with family or other companies I own: ____________________________________</p>
+        <p class="cp-sheet-foot">yourllcpartner.com. Keep with your bank statements and invoices.</p>
+      </div>
+
+      <h3 class="cp-h3">Then collect</h3>
+      <ul class="ticks cp-collect">
+        <li>The LLC’s bank statements for 2026, from January or from the month it opened</li>
+        <li>The formation invoice, even if you paid it yourself</li>
+        <li>The LLC’s EIN letter and formation document</li>
+        <li>Your home address, and your tax numbers: PAN, and SSN or ITIN if you have one</li>
+        <li>What the LLC does, in one line, and what it owned on 31 December 2026</li>
+        <li>Last year’s Form 5472, if there was one</li>
+      </ul>
+      <p class="micro">Keep these ready. Please do not send them until we have agreed the work.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="cp-sec alt">
+    <div class="wrap">
+      <h2>Questions founders in India ask</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => <div><h3>{q}</h3><p set:html={a} /></div>)}
+      </div>
+      <SourceNote
+        checked="15 December 2026"
+        links={[
+          ['IRS Instructions for Form 5472: what counts, tax numbers, how to send it, the penalty', 'https://www.irs.gov/instructions/i5472'],
+          ['IRS Instructions for Form 1120: the due date, including for a closed company', 'https://www.irs.gov/instructions/i1120'],
+          ['IRS Instructions for Form 7004: the extension', 'https://www.irs.gov/instructions/i7004'],
+          ['IRS Instructions for Form 1065: LLCs with more than one owner', 'https://www.irs.gov/instructions/i1065'],
+          ['IRS Instructions for Form 1040-NR: who must file a personal return', 'https://www.irs.gov/instructions/i1040nr'],
+          ['RBI Master Direction on Overseas Investment: LLCs, loans, Form FC', 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12710'],
+          ['RBI Overseas Investment Regulations, 2022: the UIN, proof, the yearly report, late reports, the 90-day rule', 'https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12380&Mode=0'],
+          ['Income Tax Department guide to Schedules FSI, TR and FA: ITR forms, the calendar year, the exchange rate', 'https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Step%20by%20Step%20Guide%20FA%20FSI.pdf'],
+        ]}
+      />
+      <p class="micro">This page explains the US filing and points to what India may ask. It is not Indian tax or RBI advice.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Own a US LLC from India? Message us early."
+    text="Tell Gautham how many owners the LLC has and whether money moved in 2026. He replies within two working days."
+    primary={['Message us on WhatsApp', wa]}
+    secondary={['Or take the free filing check', '/tools/do-i-need-to-file/']}
+  />
+
+  <script is:inline>
+    (function () {
+      var c = document.getElementById('copy-q'), s = document.getElementById('copy-status');
+      if (c) c.addEventListener('click', function () {
+        var t = Array.prototype.map.call(document.querySelectorAll('#q-list li'), function (li, i) { return (i + 1) + '. ' + li.textContent.trim(); }).join('\n');
+        var ok = function () { s.textContent = 'Copied. Paste it into a message to your CA.'; };
+        var no = function () { s.textContent = 'Could not copy. Select the questions and copy them by hand.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no();
+      });
+      var p = document.getElementById('print-sheet');
+      if (p) p.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  .cp-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:32px;padding-bottom:48px}
+  .cp-hero p{margin-top:16px}
+  .cp-hero .sub{margin-top:20px}
+  .cp-two{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
+  .cp-glance{position:sticky;top:96px}
+  .cp-glance dl{margin:6px 0 0;display:grid;gap:0}
+  .cp-glance dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .cp-glance dt{font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .cp-glance dd{margin:0;color:var(--ink);font-size:16px}
+  .cp-toc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px;border-block:1px solid var(--line);font-size:14px}
+  .cp-toc span{font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+  .cp-toc a{font-weight:700;text-decoration:none}
+  .cp-toc a:hover{text-decoration:underline}
+  .cp-sec{padding:72px 0}
+  .cp-sec .lead{max-width:62ch}
+  .cp-sec p+p{margin-top:14px}
+  .cp-h3{font-size:22px;margin-top:48px;margin-bottom:6px}
+  .cp-gap{margin-top:14px}
+  .cp-gap2{margin-top:28px}
+  .cp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start;margin-top:28px}
+  .cp-gap2.cp-cols{gap:20px}
+  .cp-fig{margin:32px 0 0}
+  .cp-fig figcaption{font-size:14px;color:var(--slate);margin-top:14px;max-width:72ch}
+  .cp-fig+p{margin-top:22px}
+
+  /* money trail */
+  .cp-trail{display:flex;align-items:stretch;justify-content:center;gap:18px;flex-wrap:wrap}
+  .cp-node{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:20px 26px;min-width:240px;display:flex;flex-direction:column;gap:2px;text-align:center}
+  .cp-node span{font-size:14px;font-weight:700;color:var(--slate)}
+  .cp-node strong{font:600 38px var(--serif);color:var(--navy);font-variant-numeric:tabular-nums}
+  .cp-node em{font-style:normal;font-size:14px;color:var(--slate)}
+  .cp-node-us{background:var(--navy)}
+  .cp-node-us span,.cp-node-us em{color:var(--on-navy)}
+  .cp-node-us strong{color:#fff}
+  .cp-flow{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold-text)}
+  .cp-flow small{font-size:13px;font-weight:700}
+  .cp-readers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;position:relative}
+  .cp-readers::before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:2px dashed var(--gold)}
+  .cp-reader{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+  .cp-reader p{font-size:15px;color:var(--ink)}
+  .cp-reader p.cp-sub{color:var(--slate);font-weight:600;margin-top:-2px}
+  .cp-chip{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font:800 14px var(--sans);display:grid;place-items:center}
+  .cp-when{margin-top:auto!important;padding-top:8px;font-weight:700;color:var(--gold-text)!important;font-size:14px}
+
+  /* counts */
+  .cp-count ul{list-style:none;margin:6px 0 0;padding:0}
+  .cp-count li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px}
+  .cp-count li:last-child{border:0}
+  .cp-ico{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:var(--navy);background:#fdf3dc}
+  .cp-ico.out{background:#e6eefb}
+  .cp-ico.set{background:#eef2f7}
+  .cp-ico.loan{background:#fbe7e3}
+  .cp-note{max-width:none;margin-top:20px}
+
+  /* decision chart */
+  .cp-decide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .cp-q{display:block;margin:0 auto;width:max-content;max-width:100%;background:var(--navy);color:#fff;font-weight:700;padding:10px 22px;border-radius:999px}
+  .cp-branches{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:26px;position:relative}
+  .cp-branch{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--mist);display:flex;flex-direction:column;gap:12px}
+  .cp-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)}
+  .cp-q2{font-weight:700;color:var(--navy);font-size:16px}
+  .cp-yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cp-yes,.cp-no{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:15px;background:#fff;border:1px solid var(--line)}
+  .cp-yes{border-left:5px solid var(--navy)}
+  .cp-no{border-left:5px solid var(--gold)}
+  .cp-yes b,.cp-no b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+  .cp-wide{height:100%}
+
+  /* penalty */
+  .card .cp-big{font:600 44px/1 var(--serif);color:var(--navy)}
+  .cp-rbi+p{margin-top:24px}
+  .cp-three .card h4{margin-bottom:2px}
+  .cp-pen{border-top:4px solid var(--gold)}
+
+  /* timeline */
+  .cp-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+  .cp-tl::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:3px solid var(--line)}
+  .cp-tl li{position:relative;padding:28px 10px 0 0;display:flex;flex-direction:column;gap:4px;max-width:none}
+  .cp-dot{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--navy-600)}
+  .cp-tl-key .cp-dot{background:var(--gold);border-color:var(--navy)}
+  .cp-tl-past .cp-dot{border-color:var(--slate)}
+  .cp-tl-in .cp-dot{border-style:dashed}
+  .cp-tl time{font:700 15px var(--sans);color:var(--navy)}
+  .cp-tl strong{font-size:14px;line-height:1.35;color:var(--ink)}
+  .cp-tl small{font-size:13px;color:var(--slate);line-height:1.4}
+  .cp-tl-key time{color:var(--gold-text)}
+
+  .cp-ask{margin-top:36px;padding:24px;border:1px dashed var(--gold);border-radius:12px;background:#fff}
+  .cp-ask .btn{margin-top:14px}
+
+  /* prices and steps */
+  .cp-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+  .cp-p .price{font-size:44px}
+  .cp-p-hi{border:2px solid var(--navy);background:#fffaf0}
+  .cp-incl{margin-top:22px;max-width:76ch;color:var(--ink)}
+  .cp-steps,.cp-rbi{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:none}
+  .cp-rbi{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+  .cp-steps li,.cp-rbi li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;max-width:none}
+  .cp-steps li:not(:last-child)::after,.cp-rbi li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:10px;height:10px;border-top:3px solid var(--gold);border-right:3px solid var(--gold);transform:rotate(45deg);z-index:1}
+  .cp-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px var(--sans);margin-bottom:10px}
+  .cp-steps h3,.cp-rbi h4{font-size:17px;margin-bottom:6px;color:var(--navy)}
+  .cp-steps p,.cp-rbi p{font-size:15px;color:var(--slate)}
+  .cp-promise{max-width:none;margin-top:28px;border-left:4px solid var(--gold)}
+
+  /* India side */
+  .cp-alert{margin-top:28px;border:2px solid var(--gold);background:#fffaf0;border-radius:14px;padding:24px 26px}
+  .cp-alert h3{margin-bottom:10px}
+  .cp-quote{margin:18px 0;padding:18px 24px;border-left:5px solid var(--navy);background:var(--mist);font:600 22px/1.4 var(--serif);color:var(--navy);border-radius:0 12px 12px 0}
+  .cp-quote cite{display:block;margin-top:8px;font:600 14px var(--sans);color:var(--slate)}
+  .cp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+  .cp-three h4{font-size:17px;color:var(--navy)}
+  .cp-q-card{margin-top:44px;border-top:4px solid var(--gold)}
+  .cp-q-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .cp-q-card ol{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}
+  .cp-q-card li{color:var(--ink);max-width:none}
+
+  /* lanes */
+  .cp-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+  .cp-lane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;border-top:6px solid var(--navy)}
+  .cp-lane-you{border-top-color:var(--gold)}
+  .cp-lane-ca{border-top-color:var(--slate)}
+  .cp-lane ul{margin:12px 0 0;padding-left:18px;display:grid;gap:10px}
+  .cp-lane li{color:var(--ink);font-size:16px}
+  .cp-both{max-width:none;margin-top:20px;text-align:center}
+
+  /* record sheet */
+  .cp-print-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:26px;padding:14px 18px;background:var(--mist);border:1px solid var(--line);border-radius:12px}
+  .cp-print-bar p{margin:0;font-size:15px}
+  .cp-sheet{margin-top:16px;background:#fff;border:1px solid #9aa6b8;border-radius:6px;padding:26px 28px;box-shadow:0 10px 30px rgba(10,25,48,.1);overflow-x:auto}
+  .cp-sheet-top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:17px;margin-bottom:12px}
+  .cp-sheet table{min-width:720px;font-size:14px}
+  .cp-sheet th{background:var(--mist);font-size:13px}
+  .cp-sheet td{height:36px;border:1px solid var(--line)}
+  .cp-sheet th{border:1px solid var(--line)}
+  .cp-sheet tbody tr:first-child td{color:var(--slate);font-style:italic}
+  .cp-sheet p{margin-top:16px;font-size:14px;max-width:none}
+  .cp-sheet-foot{color:var(--slate)}
+  .cp-collect{max-width:720px}
+
+  @media (max-width:980px){
+    .cp-tl{grid-template-columns:minmax(0,1fr);gap:18px}
+    .cp-tl::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:3px solid var(--line)}
+    .cp-tl li{padding:0 0 0 38px}
+    .cp-steps,.cp-rbi{grid-template-columns:minmax(0,1fr)}
+    .cp-steps li:not(:last-child)::after,.cp-rbi li:not(:last-child)::after{display:none}
+  }
+  @media (max-width:860px){
+    .cp-hero,.cp-cols,.cp-branches,.cp-prices,.cp-three,.cp-lanes,.cp-readers{grid-template-columns:minmax(0,1fr)}
+    .cp-hero{gap:28px}
+    .cp-glance{position:static}
+    .cp-sec{padding:52px 0}
+    .cp-yn{grid-template-columns:minmax(0,1fr)}
+    .cp-flow svg{width:60px;height:12px;margin:26px 0;transform:rotate(90deg)}
+    .cp-node{min-width:0;width:100%}
+    .cp-readers::before{display:none}
+    .cp-glance dl div{grid-template-columns:96px 1fr}
+  }
+
+  @media print{
+    body *{visibility:hidden}
+    #record-sheet,#record-sheet *{visibility:visible}
+    #record-sheet{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0;overflow:visible}
+    #record-sheet table{min-width:0}
+  }
+</style>
