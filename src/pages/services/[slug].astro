@@ -20,7 +20,7 @@ const trust = [
   'You talk to Gautham. He replies within two working days.',
   'You approve the forms before anything is sent.',
   ...(s.faxProof ? ['You get the fax transmission report as proof of sending.'] : []),
-  'Your preparer is based in India, holds an IRS preparer number (PTIN) and is not a CA, CPA or EA.',
+  s.preparerLine ?? 'Your preparer is based in India, holds an IRS preparer number (PTIN) and is not a CA, CPA or EA.',
   'We never ask for bank logins.',
 ];
 const schema = [

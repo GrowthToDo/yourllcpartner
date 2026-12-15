@@ -10,6 +10,7 @@ const checks = [
   'State and date of formation.',
   'Your name, address, citizenship and tax numbers.',
   'Every account the LLC used, for the whole year.',
+  'Bank statements, for every LLC that had transactions. No money in or out in 2026? You confirm “no activity” in writing instead.',
   'Money you put in, including fees you paid for the LLC.',
   'Money you took out.',
   'Loans between you and the LLC.',
@@ -22,7 +23,8 @@ const checks = [
   <div class="wrap page-head prose">
     <h1>How we review your filing</h1>
     <h2>Who prepares it</h2>
-    <p>Your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). The preparer is not a CA, CPA or EA.</p>
+    <p>For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN). The preparer is not a CA, CPA or EA.</p>
+    <p>For Form 1065, a US CPA in our partner network prepares and signs the return.</p>
     {SHOW_EXPERIENCE_LINE && <p>{EXPERIENCE_LINE}</p>}
     <h2>What we check on a Form 5472 filing</h2>
     <ol>{checks.map((c) => <li>{c}</li>)}</ol>
