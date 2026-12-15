@@ -1,0 +1,865 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
+import { services } from '../../data/services';
+
+const f5472 = services.find((s) => s.slug === 'form-5472-filing')!;
+const f7004 = services.find((s) => s.slug === 'form-7004-extension')!;
+const P = f5472.price; // standard price, for example $249
+const PO = f5472.offer ?? f5472.price; // offer price, for example $149
+const P7 = f7004.price;
+const P7O = f7004.offer ?? f7004.price;
+const gbp = (p: string) => Math.round(Number(p.replace('$', '')) / 1.25);
+
+// Source text: YourLLCPartner/marketing/country-pages/uk-draft-2026-12-15.md (v3, in review).
+// Keep every text block below easy to edit. Visuals are HTML/CSS only. Styles use the cpu- prefix.
+
+const path = '/us-llc-tax/uk/';
+const wa = waLink('Hi Gautham, I live in the UK and own a US LLC on my own. Money moved in 2026: yes / no / not sure. Do I need Form 5472?');
+const waTwo = waLink('Hi Gautham, I live in the UK and own a US LLC with __ other owner(s). I need help with Form 1065 for 2026.');
+const waEnd = waLink('Hi Gautham, I live in the UK and own a US LLC. It has __ owner(s). Do I need Form 5472 for 2026?');
+
+const title = 'US LLC Tax Filing for UK Residents: Form 5472 and HMRC';
+const description = 'UK resident with a US LLC? Form 5472 is due 15 April 2027 for single-owner LLCs. See what HMRC says today, what is only announced, and our price.';
+
+// Eleven accountant questions in three groups. Used on the page, the printable sheet and the copy button.
+const qGroups: { head: string; start: number; items: string[] }[] = [
+  {
+    head: 'Your LLC and HMRC', start: 1, items: [
+      `I run my one-person LLC from the UK. Could HMRC treat it as UK-resident for Corporation Tax because its central management and control is here? Do I need to register for anything, and would the announced credit still apply to me?`,
+      `How does HMRC treat my LLC today? Should I ask HMRC's Base Protection Policy Team (the team that gives views on how an overseas entity is classified, see <a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm180060" rel="noopener">INTM180060</a>) to confirm it?`,
+      `Which pages of my Self Assessment return does my LLC's income go on: the Foreign pages (form SA106), or the self-employment or partnership pages? What changes if I choose differently from HMRC's published view?`,
+    ],
+  },
+  {
+    head: 'Your payments', start: 4, items: [
+      `I will send you the date and amount of each payment I took out of the LLC. Which UK tax year does each one fall in? Which count as distributions, including card payments and any loan from the LLC?`,
+      `Are my payments taxed as dividends, and in which year? Does it matter if the money stays in the LLC's US account?`,
+      `Was I eligible for the remittance basis before 6 April 2025 (the old rule for people whose permanent home was abroad)? Am I eligible for Foreign Income and Gains relief now? Does that change how my LLC payments are taxed?`,
+    ],
+  },
+  {
+    head: 'Your records and returns', start: 7, items: [
+      `Has any US tax been paid on the LLC's profit? If I file a US return, can I claim relief in the UK, and what records do I need to keep?`,
+      `What are the late-filing and late-payment penalties on my Self Assessment return? gov.uk sets them out on its <a href="https://www.gov.uk/self-assessment-tax-returns/penalties" rel="noopener">penalties page</a>. What do I do about earlier years if I reported the LLC differently?`,
+      `I have never filed Self Assessment. Must I register? gov.uk gave 5 October 2026 as the date to tell HMRC for the 2025 to 2026 year.`,
+      `Which of my UK numbers is the tax identification number the IRS asks for on Form 5472?`,
+      `Should I wait for the "early 2028" credit, or do anything now to keep the records it may need?`,
+    ],
+  },
+];
+
+const faq: [string, string][] = [
+  ['My LLC made no profit, but I moved money to my UK account. Do I still file Form 5472?', 'Yes, usually. A transfer from the LLC to your own account is a dealing between you and the LLC, and the form reports dealings, not profit. Money you put in, set-up costs you paid in 2026, and an open loan also count. If none of that happened, with you or anyone related to you, you may have nothing to report. The <a href="/tools/do-i-need-to-file/">filing check</a> shows which case you are in.'],
+  ['Is it worth paying for help with a zero or low tax LLC?', 'One UK founder asked this in r/tax on 29 September 2026: is paid help worth it when the tax is zero or low, or is it overkill? You can file the forms yourself, and our free tools help. The hard part is finding which payments count. Pay us if you want someone to read your bank statements, pick out those items, and send you the fax report.'],
+  ["Will the UK government's new credit change my 2026 Form 5472?", 'No. The credit is a UK matter, it is not law, and the US filing is separate. If it becomes law, it is about UK tax on UK-resident members. Form 5472 reports dealings between you and the LLC whatever the UK decides.'],
+  ['Where does my UK tax number go on Form 5472, and do I need an SSN or ITIN?', 'The form asks for a US tax number for each individual owner, if you have one. For a foreign owner it asks for a foreign taxpayer identification number, and you enter "None" or "N/A" if you have none. Which UK number counts is a question for your accountant. We have not checked it.'],
+  ['Can my UK accountant file Form 5472?', 'Ask them. A fair question for any preparer, us included: will you read my bank statements, and what will I get that shows the form was sent?'],
+  ['Why trust you with a US filing?', 'We are small and new. You see every page before it goes out, and you get the fax report after. We ask for bank statements, not bank logins. If your case needs a US tax professional, we say so.'],
+];
+
+const schema = [
+  {
+    '@type': 'WebPage', name: title, description, url: new URL(path, Astro.site).href,
+    dateModified: '2026-12-15', inLanguage: 'en-GB', isPartOf: { '@id': new URL('/#org', Astro.site).href },
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+];
+
+// Two-lane timeline. Positions are computed from real dates so the bars stay true to scale.
+const D = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d);
+const T0 = D(2025, 4, 6), T1 = D(2027, 4, 22);
+const x = (t: number) => (((t - T0) / (T1 - T0)) * 100).toFixed(2);
+const w = (a: number, b: number) => (((b - a) / (T1 - T0)) * 100).toFixed(2);
+const bars = {
+  uk1: { left: x(D(2025, 4, 6)), width: w(D(2025, 4, 6), D(2026, 4, 6)) },
+  uk2: { left: x(D(2026, 4, 6)), width: w(D(2026, 4, 6), D(2027, 4, 6)) },
+  us: { left: x(D(2026, 1, 1)), width: w(D(2026, 1, 1), D(2027, 1, 1)) },
+};
+// lane: 1 = UK lane markers, 2 and 3 = US lane markers (two rows so close dates do not overlap)
+const marks = [
+  { k: 'A', t: D(2026, 2, 20), lane: 'm1', when: '20 Feb 2026', what: 'First example payment, £2,000', note: 'Falls in UK tax year 2025 to 2026.', tone: 'pay' },
+  { k: 'B', t: D(2026, 6, 12), lane: 'm1', when: '12 Jun 2026', what: 'Second example payment, £2,000', note: 'Falls in UK tax year 2026 to 2027.', tone: 'pay' },
+  { k: 'C', t: D(2027, 1, 31), lane: 'm1', when: '31 Jan 2027', what: 'UK Self Assessment return for 2025 to 2026, and any tax due', note: 'If you file online. This comes before the US filing.', tone: 'uk' },
+  { k: 'D', t: D(2027, 3, 15), lane: 'm3', when: '15 Mar 2027', what: 'US due date for Form 1065 (two or more owners)', note: 'The usual date for LLCs with more than one owner.', tone: 'us' },
+  { k: 'E', t: D(2027, 4, 1), lane: 'm2', when: '1 Apr 2027', what: 'Send us complete documents (one owner)', note: 'We file by the IRS due date, 15 April 2027, or refund our fee.', tone: 'us' },
+  { k: 'F', t: D(2027, 4, 15), lane: 'm3', when: '15 Apr 2027', what: 'US due date for Form 5472 and the pro forma 1120', note: 'Also the last day to send Form 7004.', tone: 'key' },
+];
+const offAxis = [
+  { k: 'G', when: '15 Oct 2027', what: 'New filing date, if Form 7004 was sent', note: 'Off the right edge of the chart. More time to file, not to pay tax.', tone: 'us' },
+  { k: 'H', when: '31 Jan 2028', what: 'UK return for 2026 to 2027, our reading', note: 'Off the right edge of the chart. Our reading, not gov.uk wording. Confirm it with your accountant.', tone: 'ours' },
+];
+---
+<Base
+  title={title}
+  description={description}
+  crumbs={[{ name: 'US LLC filing from the UK', href: path }]}
+  schema={schema}
+>
+  <!-- HERO -->
+  <div class="wrap cpu-hero">
+    <div>
+      <h1>UK resident with a US LLC: what to file with the IRS, and what HMRC says</h1>
+      <p class="sub">If you alone own a US LLC and live in the UK, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong> for 2026. That holds with no sales. It is due by <strong>15 April 2027</strong>. The IRS takes this form by fax or post only, not online. The form looks at money moving between you and your LLC, not at profit.</p>
+      <p class="cpu-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>From {PO}</strong> for the first 27 LLCs to accept our quote, then {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} <a href="#price">Full price and terms below</a>.</p>
+      <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#price">See price and steps</a></div>
+      <p class="micro">Gautham replies within two working days.</p>
+      {SHOW_EXPERIENCE_LINE ? <p class="proof">{EXPERIENCE_LINE} <a href="/how-we-review/">See how we review a filing</a>.</p> : <p class="proof"><a href="/how-we-review/">See how we review a filing</a>.</p>}
+      <p class="micro"><em>For people who live in the UK, are not US citizens, green card holders or US residents, and own the LLC in their own name. Last checked against official sources: 15 December 2026.</em></p>
+      <p>This page covers the US filing. For UK tax, ask a UK accountant. The questions to take are <a href="#accountant-questions">near the end</a>.</p>
+    </div>
+    <aside class="card cpu-glance" aria-label="The filing at a glance">
+      <p class="tag">At a glance</p>
+      <dl>
+        <div><dt>Forms</dt><dd>Form 5472 + pro forma Form 1120</dd></div>
+        <div><dt>Due for 2026</dt><dd><strong>15 April 2027</strong></dd></div>
+        <div><dt>Sent by</dt><dd>Fax or post only, not online</dd></div>
+        <div><dt>Our price</dt><dd>{OFFER_ON ? <Fragment><strong>From {PO}</strong> for the first 27 LLCs, then {P}</Fragment> : <strong>{P}</strong>}</dd></div>
+        <div><dt>You get</dt><dd>The forms to check, then the fax report</dd></div>
+        <div><dt>If it is missed</dt><dd>IRS penalty from $25,000</dd></div>
+      </dl>
+      <p class="micro">Last checked against official sources: 15 December 2026.</p>
+    </aside>
+  </div>
+
+  <nav class="wrap cpu-toc" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#hmrc">HMRC in short</a>
+    <a href="#board">Law or announced</a>
+    <a href="#irs">What the IRS wants</a>
+    <a href="#forms">1040-NR or 5472</a>
+    <a href="#years">US and UK years</a>
+    <a href="#hmrc-view">How HMRC sees it</a>
+    <a href="#corp-tax">Corporation Tax</a>
+    <a href="#formation">Check a filing</a>
+    <a href="#two-owners">Two owners</a>
+    <a href="#price">Price and steps</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#faq">Questions</a>
+  </nav>
+
+  <!-- HMRC IN ONE PARAGRAPH -->
+  <section id="hmrc" class="cpu-sec">
+    <div class="wrap">
+      <h2>How does HMRC tax a US LLC owned by a UK resident?</h2>
+      <p class="lead cpu-answer">HMRC's published view (International Manual INTM180050, as at 6 December 2023) is that a US LLC's profits generally belong to the LLC first. A UK-resident member is generally taxed on what the LLC pays out. The US ignores a single-owner LLC as a taxpayer. A UK credit announced for early 2028 is not law.</p>
+    </div>
+  </section>
+
+  <!-- STATUS BOARD -->
+  <section id="board" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>How the UK taxes a US LLC today: what is law and what is only announced</h2>
+      <p class="lead">You may hear different answers from different people, partly because people talk about a UK change as if it were already law. This board separates the two.</p>
+
+      <figure class="cpu-fig">
+        <div class="cpu-board">
+          <div class="cpu-col cpu-col-law">
+            <h3>US law in force</h3>
+            <p class="cpu-kick">Law (US)</p>
+            <div class="cpu-item">
+              <span class="cpu-date">Rev. 12/2026</span>
+              <p>The IRS filing for a single-owner US LLC owned from abroad: Form 5472 with a pro forma Form 1120, by fax or mail, penalty from $25,000</p>
+              <p class="cpu-src"><a href="https://www.irs.gov/instructions/i5472" rel="noopener">IRS Instructions for Form 5472</a>, Rev. 12/2026</p>
+            </div>
+          </div>
+          <div class="cpu-col cpu-col-view">
+            <h3>HMRC's published view, not law</h3>
+            <p class="cpu-kick">Not law</p>
+            <div class="cpu-item">
+              <span class="cpu-date">As at 06 December 2023</span>
+              <p>The LLC's profits generally belong to the LLC first. A member is generally taxed on what the LLC pays out, not on the LLC's profit as it arises</p>
+              <p class="cpu-src"><a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm180050" rel="noopener">HMRC manual INTM180050</a>, text "as at 06 December 2023". gov.uk dates its last change to the text as 12 December 2023 (the manual shows later updates for other pages), and it does not mention the October 2026 response</p>
+            </div>
+          </div>
+          <div class="cpu-col cpu-col-ann">
+            <h3>Announced, not law</h3>
+            <p class="cpu-kick">Not law</p>
+            <div class="cpu-item">
+              <span class="cpu-date">28 October 2026</span>
+              <p>A new UK credit for foreign tax paid by individual members of US LLCs. The government is "minded towards" a credit you can choose to claim, and says claims will be possible "from early 2028"</p>
+              <p class="cpu-src"><a href="https://www.gov.uk/government/consultations/uk-residentindividualmembers-of-llcs-and-otherreversehybrids/outcome/uk-resident-individual-members-of-llcs-and-other-reverse-hybrids-summary-of-responses" rel="noopener">Government response, 28 October 2026</a>, to a consultation first published 10 June 2026</p>
+            </div>
+            <div class="cpu-item">
+              <span class="cpu-date">Checked 15 December 2026</span>
+              <p class="cpu-sublabel">Announced, not published</p>
+              <p>The technical consultation and draft law. The government says "shortly". We found neither on gov.uk on 15 December 2026</p>
+              <p class="cpu-src">Same response; our search of gov.uk</p>
+            </div>
+          </div>
+          <div class="cpu-col cpu-col-und">
+            <h3>Undecided</h3>
+            <p class="cpu-kick">No decision yet</p>
+            <div class="cpu-item">
+              <span class="cpu-date">28 October 2026</span>
+              <p>Earlier tax years. The government says it "is considering practical options". It has not decided. Calculation details are also open</p>
+              <p class="cpu-src">Same response</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>Last checked against official sources on 15 December 2026.</figcaption>
+      </figure>
+
+      <p>"From early 2028" is the government's plan. It is not a law. The government has not said which UK tax years the credit would cover. No official page we read says it reaches back to earlier years. Ask your UK accountant what it means for the returns you file before then.</p>
+      <p>The response describes the credit in three parts:</p>
+      <ul class="ticks cpu-parts">
+        <li>The credit is <strong>elective</strong>, which means you choose whether to claim it.</li>
+        <li>The LLC would be treated as <strong>opaque</strong>, which means as a company in its own right.</li>
+        <li>A member would be taxed on <strong>distributions</strong>, the money the LLC pays out, at dividend rates. The member could claim credit for foreign tax they paid.</li>
+      </ul>
+      <p>Whether any credit helps you is a question for your UK accountant.</p>
+      <p>To check any page on this topic, look at its date, its source link, and who decides. If a page says the credit is already law, the government response says early 2028.</p>
+    </div>
+  </section>
+
+  <!-- WHAT THE IRS WANTS -->
+  <section id="irs" class="cpu-sec">
+    <div class="wrap">
+      <h2>What the IRS wants: Form 5472 and the pro forma 1120 for 2026</h2>
+      <div class="cpu-cols">
+        <div>
+          <p><strong>Form 5472</strong> reports money and other dealings between a foreign-owned US company and its owner, or people and companies related to the owner. <strong>The pro forma Form 1120</strong> is a cover for it. On the 1120, the IRS asks only for the LLC's name and address and two short items on the first page (items B and E). The two go together by fax or mail. An LLC like yours cannot e-file them.</p>
+          <p>A customer paying your LLC is not a dealing with you. When you move that money to yourself, it becomes one. Sort your items with our free <a href="/tools/form-5472-reportable-transactions/">transaction checker</a>. The <a href="/tools/irs-exchange-rates/">exchange rate tool</a> helps with anything paid in pounds.</p>
+        </div>
+        <div class="card cpu-count">
+          <h3>These usually count</h3>
+          <ul>
+            <li><span class="cpu-ico in" aria-hidden="true">&darr;</span>money you put into the LLC</li>
+            <li><span class="cpu-ico out" aria-hidden="true">&uarr;</span>money you took out, including a transfer to your UK account</li>
+            <li><span class="cpu-ico set" aria-hidden="true">&#9998;</span>what was paid in 2026 to set the LLC up, even if you paid it yourself</li>
+            <li><span class="cpu-ico loan" aria-hidden="true">&#8644;</span>loans between you and the LLC, including an old one that is still unpaid</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="cpu-h3">One owner or more than one?</h3>
+      <figure class="cpu-fig">
+        <div class="cpu-decide" role="img" aria-label="Decision chart. If you alone own the LLC: the IRS generally wants Form 5472 with a pro forma Form 1120 for 2026, due 15 April 2027, by fax or post. If money moved between you and the LLC, you put money in, you paid set-up costs in 2026, or a loan is open, you file; if none of that happened, you may have nothing to report. If two or more people own it: usually Form 1065, by 15 March 2027.">
+          <div class="cpu-q">Who owns the LLC?</div>
+          <div class="cpu-branches" aria-hidden="true">
+            <div class="cpu-branch">
+              <div class="cpu-tag">You alone</div>
+              <div class="cpu-q2">Did money move between you and the LLC, did you pay set-up costs in 2026, or is a loan open?</div>
+              <div class="cpu-yn">
+                <div class="cpu-yes"><b>Yes, usually</b><span><strong>Form 5472 with a pro forma Form 1120</strong>, due by 15 April 2027, by fax or post</span></div>
+                <div class="cpu-no"><b>None of that</b><span>You may have nothing to report. The <a href="/tools/do-i-need-to-file/">filing check</a> shows which case you are in</span></div>
+              </div>
+            </div>
+            <div class="cpu-branch">
+              <div class="cpu-tag">Two or more owners</div>
+              <div class="cpu-yes cpu-wide"><b>Usually</b><span><strong>Form 1065</strong>, by 15 March 2027. <a href="#two-owners">Go to your part</a></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Not sure which side you are on? Message us and say how many owners the LLC has.</figcaption>
+      </figure>
+
+      <h3 class="cpu-h3">What is the IRS penalty for a late or wrong Form 5472?</h3>
+      <div class="cpu-pen-row">
+        <div class="card cpu-pen"><p class="cpu-flag">The IRS, Form 5472</p><p class="cpu-big">$25,000</p><p>for a Form 5472 not filed when due and in the manner the IRS prescribes</p></div>
+        <div>
+          <p>The IRS instructions set a penalty of $25,000 for a Form 5472 not filed when due and in the manner the IRS prescribes. A substantially incomplete form counts as not filed. The same $25,000 applies if you do not keep the records behind the form.</p>
+          <p>The instructions add a further $25,000 for each 30 days the failure continues, once 90 days have passed since the IRS notified you. Keep your statements and invoices.</p>
+        </div>
+      </div>
+
+      <div class="cpu-cols cpu-gap2">
+        <div class="card">
+          <h3>Can I get more time? Form 7004</h3>
+          <p><a href="/services/form-7004-extension/">Form 7004</a> must be sent by 15 April 2027. It generally moves the filing date to 15 October 2027. It does not give you more time to pay any tax.</p>
+        </div>
+        <div class="card">
+          <h3>What if I missed an earlier year?</h3>
+          <p>We can still prepare your 2026 filing. We do not take on the earlier years. Ask a US tax professional about those, for example an EA (enrolled agent, a tax professional licensed by the IRS).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1040-NR VS 5472 -->
+  <section id="forms" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>Do I need a Form <span style="white-space:nowrap">1040-NR</span> as well as Form 5472?</h2>
+      <p class="lead">Not always, and neither form replaces the other. You may hear different answers here too. One UK founder wrote in r/tax on 29 September 2026 that they "filed the 1040-NR only". They added: "Pretty sure I never filed the Form 5472/1120 separately."</p>
+      <p>The two forms ask different questions.</p>
+
+      <figure class="cpu-fig">
+        <div class="table cpu-cmp">
+          <table class="cpu-stack">
+            <thead><tr><th scope="col"><span class="cpu-sr">Question</span></th><th scope="col" class="cpu-h-a">Form 5472 with pro forma 1120</th><th scope="col" class="cpu-h-b">Form 1040-NR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Whose return</th><td data-label="Form 5472 with pro forma 1120">The LLC's</td><td data-label="Form 1040-NR">Yours, as a person</td></tr>
+              <tr><th scope="row">What it does</th><td data-label="Form 5472 with pro forma 1120">Reports dealings between you and the LLC</td><td data-label="Form 1040-NR">Reports your US income, and any US tax on it</td></tr>
+              <tr><th scope="row">Who must file</th><td data-label="Form 5472 with pro forma 1120">The LLC, if it is wholly owned by a foreign person and had reportable dealings</td><td data-label="Form 1040-NR">You, if you were engaged in a US trade or business, or had US income not fully covered by withholding, and in other listed cases</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>The 1040-NR column follows the 2025 instructions, the latest edition on irs.gov on 15 December 2026.</figcaption>
+      </figure>
+
+      <p>Form 5472 is not a tax bill. The 1040-NR instructions say a person engaged in a US trade or business must file even if a tax treaty exempts the income. Whether your LLC's work counts as a US trade or business is a judgement for a US tax professional, for example an EA. Ask your UK accountant and us the same question in writing. If a 1040-NR is needed, <a href="/services/1040-nr-filing/">see our 1040-NR service</a>.</p>
+    </div>
+  </section>
+
+  <!-- US YEAR VS UK YEAR -->
+  <section id="years" class="cpu-sec">
+    <div class="wrap">
+      <h2>US tax year and UK tax year: why one LLC year falls in two UK years</h2>
+      <p class="lead">The US counts 1 January to 31 December. The UK counts 6 April to 5 April. So one US year for your LLC sits across two UK tax years.</p>
+
+      <figure class="cpu-fig">
+        <div class="cpu-tl" role="group" aria-label="Timeline of the US calendar year 2026 across two UK tax years, with the example payments and the due dates. The same dates are listed below the chart.">
+          <div class="cpu-axis">
+            <div class="cpu-row cpu-row-uk">
+              <span class="cpu-rl">UK tax years</span>
+              <div class="cpu-lane">
+                <div class="cpu-bar cpu-bar-uk" style={`left:${bars.uk1.left}%;width:${bars.uk1.width}%`}><strong>UK tax year 2025 to 2026</strong><small>6 Apr 2025 to 5 Apr 2026</small></div>
+                <div class="cpu-bar cpu-bar-uk cpu-bar-uk2" style={`left:${bars.uk2.left}%;width:${bars.uk2.width}%`}><strong>UK tax year 2026 to 2027</strong><small>6 Apr 2026 to 5 Apr 2027</small></div>
+              </div>
+            </div>
+            <div class="cpu-row cpu-row-m">
+              <span class="cpu-rl">Payments and UK date</span>
+              <div class="cpu-lane cpu-lane-m">
+                {marks.filter((m) => m.lane === 'm1').map((m) => <span class={`cpu-mk cpu-mk-${m.tone}`} style={`left:${x(m.t)}%`} aria-hidden="true">{m.k}</span>)}
+              </div>
+            </div>
+            <div class="cpu-row cpu-row-us">
+              <span class="cpu-rl">US tax year</span>
+              <div class="cpu-lane">
+                <div class="cpu-bar cpu-bar-us" style={`left:${bars.us.left}%;width:${bars.us.width}%`}><strong>US calendar year 2026</strong><small>1 Jan to 31 Dec 2026</small></div>
+              </div>
+            </div>
+            <div class="cpu-row cpu-row-m2">
+              <span class="cpu-rl">US dates</span>
+              <div class="cpu-lane cpu-lane-m2">
+                {marks.filter((m) => m.lane === 'm2' || m.lane === 'm3').map((m) => <span class={`cpu-mk cpu-mk-${m.tone} cpu-r-${m.lane}`} style={`left:${x(m.t)}%`} aria-hidden="true">{m.k}</span>)}
+                <span class="cpu-more" aria-hidden="true">G and H fall to the right of this chart: see the list</span>
+              </div>
+            </div>
+          </div>
+          <ol class="cpu-tl-list">
+            {marks.map((m) => (
+              <li class={`cpu-tone-${m.tone}`}><span class="cpu-key">{m.k}</span><time>{m.when}</time><strong>{m.what}</strong><small>{m.note}</small></li>
+            ))}
+            {offAxis.map((m) => (
+              <li class={`cpu-tone-${m.tone}`}><span class="cpu-key">{m.k}</span><time>{m.when}</time><strong>{m.what}</strong><small>{m.note}</small></li>
+            ))}
+          </ol>
+        </div>
+        <figcaption>Chart to scale from 6 April 2025 to 22 April 2027. The example payments use £1 to $1.25, an example rate and not a real one.</figcaption>
+      </figure>
+
+      <p>Say you take two payments out of your LLC. We used £1 to $1.25 to keep the sums easy. It is an example, not a real rate.</p>
+
+      <div class="table cpu-pay">
+        <table class="cpu-stack">
+          <thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">UK tax year it falls in</th><th scope="col">US year</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Payment">First</td><td data-label="Date">20 February 2026</td><td data-label="Amount">£2,000 ($2,500)</td><td data-label="UK tax year it falls in">2025 to 2026</td><td data-label="US year">2026</td></tr>
+            <tr><td data-label="Payment">Second</td><td data-label="Date">12 June 2026</td><td data-label="Amount">£2,000 ($2,500)</td><td data-label="UK tax year it falls in">2026 to 2027</td><td data-label="US year">2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="cpu-gap">Both payments are in the same US filing: your Form 5472 for 2026. They sit in different UK years.</p>
+      <p>HMRC's consultation document says it "usually expects" a UK-resident member to report "only the distributions that they have received from the LLC in the relevant UK tax year". This example rests on that.</p>
+      <p>Whether your payments count as distributions, and in which year, is for your UK accountant. Card payments and loans from the LLC are part of that question.</p>
+
+      <h3 class="cpu-h3">The dates</h3>
+      <ul class="ticks cpu-dates">
+        <li><strong>31 January 2027</strong>: UK Self Assessment return for 2025 to 2026, if you file online, and the payment of any tax due. This comes before the US filing. See <a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" rel="noopener">Self Assessment deadlines</a>.</li>
+        <li><strong>15 March 2027</strong>: usual US due date for Form 1065, if two or more people own the LLC.</li>
+        <li><strong>15 April 2027</strong>: US due date for Form 5472 and the pro forma 1120, and the last day to send Form 7004.</li>
+        <li><strong>31 January 2028</strong>: UK return for 2026 to 2027. gov.uk names only 2025 to 2026. By the same pattern, 2026 to 2027 should fall due on 31 January 2028. This is our reading. Confirm it with your accountant.</li>
+      </ul>
+      <p class="cpu-gap">More US dates are in our <a href="/tools/llc-tax-deadlines/">LLC tax deadlines tool</a>.</p>
+      <p class="cpu-gap">So the UK return that may hold your February payment is due before the US filing that reports it. Give your UK accountant the date of every payment.</p>
+    </div>
+  </section>
+
+  <!-- HOW HMRC SEES THE LLC -->
+  <section id="hmrc-view" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>How does HMRC see my US LLC?</h2>
+      <p class="lead">The US treats a single-owner LLC as "disregarded", which means it ignores the LLC as a separate taxpayer. You are the taxpayer. HMRC's manual says the opposite: the profits of an LLC will generally belong to the LLC "in the first instance". HMRC adds that members will generally be taxed only on "dividends or other distributions" from the LLC. The same LLC gets two labels.</p>
+
+      <figure class="cpu-fig">
+        <div class="cpu-hm" role="group" aria-label="How HMRC sees the LLC, in three steps">
+          <div class="cpu-labels" aria-hidden="true">
+            <span class="cpu-lab cpu-lab-us"><b>The US</b> disregarded</span>
+            <span class="cpu-lab cpu-lab-uk"><b>HMRC</b> the LLC first, the member on payouts</span>
+          </div>
+          <ol class="cpu-strip">
+            <li><span class="cpu-n">1</span><h3>Profits belong to the LLC first</h3><p>The profits of an LLC will generally belong to the LLC "in the first instance".</p></li>
+            <li><span class="cpu-n">2</span><h3>The LLC pays out: distributions</h3><p>Members will generally be taxed only on "dividends or other distributions" from the LLC.</p></li>
+            <li class="cpu-strip-key"><span class="cpu-n">3</span><h3>The member is taxed on the payout</h3><p>A UK-resident member is generally taxed on what the LLC pays out.</p></li>
+          </ol>
+        </div>
+        <figcaption>HMRC's published view (INTM180050, as at 06 December 2023). It is not law.</figcaption>
+      </figure>
+
+      <h3 class="cpu-h3">Anson v HMRC: the court case people quote</h3>
+      <ol class="cpu-anson">
+        <li>In <em>Anson v HMRC</em> [2015] UKSC 44, a UK-resident member of a Delaware LLC claimed UK relief for US tax on his share of the profits. The US taxed the LLC as a partnership. Mr Anson was UK resident but not domiciled in the UK.</li>
+        <li>The Supreme Court allowed his claim. The lower tribunal had found that the members had an interest in the profits as they arose. The court treated that as a finding about Delaware law.</li>
+        <li>HMRC says the decision turns on its own facts, and it still disagrees with that reading of Delaware law. It looks at each claim case by case. It may open an enquiry or a discovery assessment where a member claimed relief on LLC profits, or reported the profits as their own.</li>
+      </ol>
+      <p class="cpu-gap">Anyone relying on Anson should ask a UK accountant first.</p>
+    </div>
+  </section>
+
+  <!-- CORPORATION TAX -->
+  <section id="corp-tax" class="cpu-sec">
+    <div class="wrap">
+      <h2>Can my US LLC owe UK Corporation Tax? Central management and control</h2>
+      <p class="lead">HMRC's consultation document covers an LLC that is UK resident because its central management and control is in the UK. It says such an LLC "will itself be within the charge to Corporation Tax". Broadly, central management and control means where the key decisions about the business are made.</p>
+      <p class="cpu-gap">If you run your one-person LLC from your home in the UK, ask your UK accountant whether this applies to you. It is the first question in the list below. In the pages we read, the government has not said whether the announced credit would cover such an LLC.</p>
+    </div>
+  </section>
+
+  <!-- FORMATION COMPANY CHECK -->
+  <section id="formation" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>Already pay a formation company for your US taxes? How to check Form 5472 was filed</h2>
+      <p class="lead">One UK founder wrote in r/IRS on 19 March 2026 that a company handled their taxes. They planned to "check and see if they sorted that out". These facts help you check. We say nothing about any company.</p>
+      <ul class="ticks cpu-check">
+        <li>For a single-owner LLC owned from abroad, the IRS instructions say you <strong>cannot e-file</strong> Form 5472. They accept <strong>fax</strong> to 855-887-7737 or <strong>mail</strong> to the IRS PIN Unit in Ogden, Utah.</li>
+        <li>So ask for the pages as sent: the pro forma Form 1120 with Form 5472 attached, and the fax report or mailing proof. The report should show the date and number of pages.</li>
+        <li>If the answer is "it is in our portal" or "it was e-filed", ask which route that was.</li>
+        <li>A 7004 extension has no approval letter. The IRS says it no longer sends one and writes only if it disallows the request. So ask for the sent copy and fax report there too.</li>
+      </ul>
+      <p class="cpu-gap"><strong>No proof for 2026? Talk to us early.</strong></p>
+    </div>
+  </section>
+
+  <!-- TWO OWNERS -->
+  <section id="two-owners" class="cpu-sec">
+    <div class="wrap cpu-cols">
+      <div>
+        <h2>Own the LLC with a partner? Form 1065 instead of Form 5472</h2>
+        <p class="lead">With two or more owners, the US generally treats the LLC as a partnership. It files <strong><a href="/services/form-1065-filing/">Form 1065</a></strong>, with a Schedule K-1 for each owner (each owner's share of the LLC's profit and loss). The usual due date is <strong>15 March 2027</strong>, a month earlier than Form 5472.</p>
+        <p class="cpu-gap">Form 1065 is prepared and reviewed by our team, from $499.</p>
+        <p class="cpu-gap">Tell Gautham how many owners there are and which of you live in the UK. Tell him whether each owner has an SSN (a US social security number) or an ITIN. An ITIN is the IRS tax number for people who cannot get an SSN. Each UK-resident owner should ask their own UK accountant how HMRC treats their share.</p>
+        <div class="actions"><a class="btn" href={waTwo}>Message us on WhatsApp</a></div>
+        <p class="micro">Suggested message: "Hi Gautham, I live in the UK and own a US LLC with __ other owner(s). I need help with Form 1065 for 2026."</p>
+      </div>
+      <div class="card cpu-1065">
+        <p class="tag">Form 1065</p>
+        <p class="price">from $499</p>
+        <p>With a Schedule K-1 for each owner. Due 15 March 2027, usually.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE AND STEPS -->
+  <section id="price" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>How much does Form 5472 filing cost, and what happens after I message?</h2>
+      <p class="lead">One UK founder wrote in r/smallbusiness on 9 February 2026 that they want "something that looks like safe bet" but "don't want to pay through the nose". Here is the full price. You see it in writing before you agree.</p>
+      <div class="cpu-prices">
+        {OFFER_ON && (
+        <div class="card cpu-p cpu-p-hi">
+          <p class="tag">On the offer</p>
+          <p class="price">{PO}</p>
+          <p>for the first 27 LLCs to accept our quote, with the offer ending 15 March 2027 at the latest.</p>
+        </div>
+        )}
+        <div class="card cpu-p">
+          <p class="tag">{OFFER_ON ? 'After that' : 'Form 5472'}</p>
+          <p class="price">{P}</p>
+          <p>{OFFER_ON ? 'The same work, once the offer ends.' : 'When your only dealings with the LLC are money in and money out.'}</p>
+        </div>
+        <div class="card cpu-p">
+          <p class="tag">More to report</p>
+          <p class="price">from $349</p>
+          <p>If the LLC has loans, imports, or payments to a company you also own.</p>
+        </div>
+      </div>
+      <p class="cpu-incl">That covers a check of your bank statements, both forms, your approval, the fax and the fax report.</p>
+      <p class="cpu-incl">If the LLC has loans, imports, or payments to a company you also own, the price starts at $349. The IRS wants one Form 5472 for each related party, so list them all.</p>
+      <p class="cpu-incl">For scale only, at our example rate of £1 = $1.25, {OFFER_ON ? `${PO} is about £${gbp(PO)} and ${P} about £${gbp(P)}` : `${P} is about £${gbp(P)}`}. Your bank sets the real rate on the day.</p>
+
+      <h3 class="cpu-h3">What we do and do not do</h3>
+      <div class="cpu-lanes">
+        <div class="cpu-lane-c cpu-lane-us">
+          <h3>Us</h3>
+          <ul>
+            <li>We prepare the forms</li>
+            <li>We send them, and you get the fax report</li>
+            <li>Form 1065 is prepared and reviewed by our team, from $499</li>
+            <li>If your case needs a US tax professional, we tell you</li>
+          </ul>
+        </div>
+        <div class="cpu-lane-c cpu-lane-you">
+          <h3>You</h3>
+          <ul>
+            <li>You message Gautham</li>
+            <li>You send your documents once you agree the work</li>
+            <li>You check the forms. Nothing goes to the IRS before you approve it</li>
+          </ul>
+        </div>
+        <div class="cpu-lane-c cpu-lane-uk">
+          <h3>Your UK accountant</h3>
+          <ul>
+            <li>How HMRC treats your LLC today</li>
+            <li>Whether your payments count as distributions, and in which year</li>
+            <li>Whether any credit helps you</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cpu-gap">We do not represent you before the IRS. We do not give legal or tax advice. We do not take on IRS letters or UK tax work.</p>
+
+      <ol class="cpu-steps">
+        <li><span class="cpu-n">1</span><h3>You message Gautham.</h3><p>Tell him how many owners the LLC has, whether money moved in 2026 (including to your UK account), and whether a loan is open. No documents yet, please.</p></li>
+        <li><span class="cpu-n">2</span><h3>He tells you if your case fits,</h3><p>and sends the price.</p></li>
+        <li><span class="cpu-n">3</span><h3>You send your documents</h3><p>once you agree the work. He tells you how.</p></li>
+        <li><span class="cpu-n">4</span><h3>You check the forms.</h3><p>Nothing goes to the IRS before you approve it.</p></li>
+        <li><span class="cpu-n">5</span><h3>We fax them</h3><p>and send you the transmission report. It shows the fax went through. It is not an IRS acceptance.</p></li>
+      </ol>
+
+      <div class="notice cpu-promise"><strong>One-owner LLCs:</strong> send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover an IRS penalty.</div>
+      <div class="actions cpu-act"><a class="btn" href={wa}>Message us on WhatsApp</a></div>
+      <p class="micro">Suggested message: "Hi Gautham, I live in the UK and own a US LLC on my own. Money moved in 2026: yes / no / not sure. Do I need Form 5472?"</p>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist" class="cpu-sec">
+    <div class="wrap">
+      <h2>Checklist: what to give us, and what to ask your UK accountant</h2>
+      <div class="cpu-print-bar">
+        <p>Print the one-page sheet, or copy the eleven questions into a message. Most have short answers. Ask the ones that apply.</p>
+        <div class="cpu-btns">
+          <button type="button" class="btn small" id="cpu-print">Print the sheet</button>
+          <button type="button" class="btn small" id="cpu-copy">Copy the questions</button>
+        </div>
+      </div>
+      <p class="micro" id="cpu-status" role="status" aria-live="polite">Copy and send them as they are.</p>
+
+      <div class="cpu-sheet" id="cpu-sheet">
+        <div class="cpu-sheet-top"><strong>US LLC filing: what to give, what to ask</strong><span>My name: ______________________</span></div>
+        <div class="cpu-sheet-cols">
+          <div class="cpu-sheet-a">
+            <h3 id="irs-list">For the IRS filing: what you give us</h3>
+            <p>List every time money moved between you and the LLC in 2026. For each one, write the date, the dollars, the pounds on your bank statement, any bank charge, and what it was for. Add any loan still unpaid, and any dealings with family or other companies you own.</p>
+            <p class="cpu-then">Then collect:</p>
+            <ul class="cpu-box">
+              <li>the LLC's bank statements for 2026, from January or from the month it opened</li>
+              <li>the formation invoice, even if you paid it yourself</li>
+              <li>the LLC's EIN letter (the EIN is the LLC's US tax number) and formation document</li>
+              <li>your home address</li>
+              <li>your tax numbers: your UK taxpayer number if you have one (the IRS says foreign taxpayer identification number), and an SSN or ITIN if you have one</li>
+              <li>what the LLC does, in one line, and what it owned on 31 December 2026</li>
+              <li>last year's Form 5472, if there was one</li>
+            </ul>
+            <p class="cpu-keep">Keep these ready. Please do not send them until we have agreed the work.</p>
+          </div>
+          <div class="cpu-sheet-b" id="accountant-questions">
+            <h3>For your UK accountant: questions to copy and send</h3>
+            {qGroups.map((g) => (
+              <div class="cpu-qg">
+                <p class="cpu-qh">{g.head}</p>
+                <ol start={g.start} class="cpu-ql">
+                  {g.items.map((q) => <li set:html={q} />)}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="cpu-sheet-foot">yourllcpartner.com. This sheet is not UK or US tax advice.</p>
+      </div>
+
+      <div class="actions cpu-act"><a class="btn" href={wa}>Message us on WhatsApp</a></div>
+      <p class="micro">Gautham replies within two working days.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="cpu-sec alt">
+    <div class="wrap">
+      <h2>Questions UK founders ask about Form 5472 and HMRC</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => <div><h3>{q}</h3><p set:html={a} /></div>)}
+      </div>
+      <p class="cpu-gap">Not sure you have to file? <a href="/tools/do-i-need-to-file/">Take the free filing check</a>, or message Gautham on WhatsApp. To have the form explained, see <a href="/services/form-5472-filing/">our Form 5472 page</a>. More tools are in the <a href="/tools/">free tools hub</a>.</p>
+      <div class="actions cpu-act"><a class="btn" href={wa}>Message us on WhatsApp</a></div>
+      <p class="micro">Gautham replies within two working days.</p>
+      <SourceNote
+        checked="15 December 2026"
+        links={[
+          ['US: IRS Instructions for Form 5472: what counts, tax numbers, how to send it, the penalty', 'https://www.irs.gov/instructions/i5472'],
+          ['US: IRS Instructions for Form 1120: the due date', 'https://www.irs.gov/instructions/i1120'],
+          ['US: IRS Instructions for Form 7004: the extension', 'https://www.irs.gov/instructions/i7004'],
+          ['US: IRS Instructions for Form 1065: LLCs with more than one owner', 'https://www.irs.gov/instructions/i1065'],
+          ['US: IRS Instructions for Form 1040-NR: who must file a personal return', 'https://www.irs.gov/instructions/i1040nr'],
+          ['UK: HMRC International Manual INTM180050: HMRC\'s view of Delaware LLCs after Anson', 'https://www.gov.uk/hmrc-internal-manuals/international-manual/intm180050'],
+          ['UK: HMRC International Manual INTM180060: asking HMRC to confirm how it classifies an overseas entity', 'https://www.gov.uk/hmrc-internal-manuals/international-manual/intm180060'],
+          ['UK: HMRC consultation on reform to the taxation of UK resident members of US LLCs: "usually expects" distributions, and central management and control', 'https://www.gov.uk/government/consultations/uk-residentindividualmembers-of-llcs-and-otherreversehybrids/consultation-on-reform-to-taxation-of-uk-resident-members-of-us-llcs'],
+          ['UK: Government response, UK resident individual members of LLCs, 28 October 2026: the announced credit', 'https://www.gov.uk/government/consultations/uk-residentindividualmembers-of-llcs-and-otherreversehybrids/outcome/uk-resident-individual-members-of-llcs-and-other-reverse-hybrids-summary-of-responses'],
+          ['UK: Anson v HMRC [2015] UKSC 44: the judgment', 'https://supremecourt.uk/uploads/uksc_2013_0068_judgment_78640012bb.pdf'],
+          ['UK: Revenue and Customs Brief 15 (2015): HMRC\'s response, case by case', 'https://www.gov.uk/government/publications/revenue-and-customs-brief-15-2015-hmrc-response-to-the-supreme-court-decision-in-george-anson-v-hmrc-2015-uksc-44/revenue-and-customs-brief-15-2015-hmrc-response-to-the-supreme-court-decision-in-george-anson-v-hmrc-2015-uksc-44'],
+          ['UK: Self Assessment deadlines: the 6 April to 5 April year, 31 January 2027, registering by 5 October', 'https://www.gov.uk/self-assessment-tax-returns/deadlines'],
+          ['UK: Self Assessment penalties: late filing and late payment', 'https://www.gov.uk/self-assessment-tax-returns/penalties'],
+          ['UK: Self Assessment Foreign (SA106) notes, 2025 to 2026: which pages hold foreign income', 'https://assets.publishing.service.gov.uk/media/69bbd6144c478213a823ce14/SA106_Notes_2026.pdf'],
+        ]}
+      />
+      <p class="micro">This page explains the US filing and points to what the UK may ask. It is not UK or US tax advice. We do not say what you owe in either country.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Own a US LLC from the UK? Message Gautham."
+    text="Tell him how many owners the LLC has and whether money moved in 2026. He replies within two working days."
+    primary={['Message us on WhatsApp', waEnd]}
+    secondary={['Or take the free filing check', '/tools/do-i-need-to-file/']}
+  />
+
+  <script is:inline>
+    (function () {
+      var c = document.getElementById('cpu-copy'), s = document.getElementById('cpu-status');
+      if (c) c.addEventListener('click', function () {
+        var t = Array.prototype.map.call(document.querySelectorAll('#cpu-sheet .cpu-ql li'), function (li, i) { return (i + 1) + '. ' + li.textContent.replace(/\s+/g, ' ').trim(); }).join('\n');
+        var ok = function () { s.textContent = 'Copied. Paste it into a message to your accountant.'; };
+        var no = function () { s.textContent = 'Could not copy. Select the questions and copy them by hand.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no();
+      });
+      var p = document.getElementById('cpu-print');
+      if (p) p.addEventListener('click', function () {
+        document.body.setAttribute('data-cpu-print', '1');
+        window.print();
+      });
+      window.addEventListener('afterprint', function () { document.body.removeAttribute('data-cpu-print'); });
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  .cpu-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:32px;padding-bottom:48px}
+  .cpu-hero p{margin-top:16px}
+  .cpu-hero .sub{margin-top:20px}
+  .cpu-hero h1{font-size:clamp(30px,4vw,46px)}
+  .cpu-two{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
+  .cpu-glance{position:sticky;top:96px}
+  .cpu-glance dl{margin:6px 0 0;display:grid;gap:0}
+  .cpu-glance dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .cpu-glance dt{font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .cpu-glance dd{margin:0;color:var(--ink);font-size:16px}
+  .cpu-toc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px;border-block:1px solid var(--line);font-size:14px;max-width:none}
+  .cpu-toc span{font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+  .cpu-toc a{font-weight:700;text-decoration:none}
+  .cpu-toc a:hover{text-decoration:underline}
+  .cpu-sec{padding:72px 0}
+  .cpu-sec .lead{max-width:66ch}
+  .cpu-sec .lead.cpu-answer{max-width:70ch;color:var(--ink);font-size:20px;border-left:4px solid var(--gold);padding-left:18px;margin-top:20px}
+  .cpu-sec p+p{margin-top:14px}
+  .cpu-gap{margin-top:14px}
+  .cpu-gap2{margin-top:28px}
+  .cpu-h3{font-size:22px;margin-top:48px;margin-bottom:6px}
+  .cpu-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start;margin-top:28px}
+  .cpu-gap2.cpu-cols{gap:20px}
+  #two-owners .cpu-cols{margin-top:0}
+  .cpu-fig{margin:32px 0 0}
+  .cpu-fig figcaption{font-size:14px;color:var(--slate);margin-top:14px;max-width:72ch}
+  .cpu-fig+p{margin-top:24px}
+  .cpu-act{margin-top:28px}
+  .cpu-sr{position:absolute;left:-9999px}
+
+  /* status board */
+  .cpu-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+  .cpu-col{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .cpu-col h3{font-size:18px;line-height:1.25}
+  .cpu-col-view{border-top-color:var(--navy-600)}
+  .cpu-col-ann{border-top-color:var(--gold)}
+  .cpu-col-und{border-top-color:#b9c0cc;border-top-style:dashed}
+  .cpu-kick{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text);margin-top:-6px}
+  .cpu-item{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .cpu-item p{font-size:15px;color:var(--ink);max-width:none;margin:0!important}
+  .cpu-item p.cpu-src{font-size:13px;color:var(--slate)}
+  .cpu-item p.cpu-sublabel{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)}
+  .cpu-date{align-self:flex-start;background:var(--navy);color:#fff;font:700 12px var(--sans);padding:3px 10px;border-radius:999px}
+  .cpu-col-ann .cpu-date{background:var(--gold);color:var(--navy)}
+  .cpu-col-und .cpu-date{background:#fff;color:var(--slate);border:1px dashed #9aa6b8}
+  .cpu-parts{margin-top:10px;max-width:760px}
+  .cpu-parts+p{margin-top:16px}
+
+  /* counts */
+  .cpu-count ul{list-style:none;margin:6px 0 0;padding:0}
+  .cpu-count li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;max-width:none}
+  .cpu-count li:last-child{border:0}
+  .cpu-ico{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:var(--navy);background:#fdf3dc}
+  .cpu-ico.out{background:#e6eefb}
+  .cpu-ico.set{background:#eef2f7}
+  .cpu-ico.loan{background:#fbe7e3}
+
+  /* decision chart */
+  .cpu-decide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .cpu-q{display:block;margin:0 auto;width:max-content;max-width:100%;background:var(--navy);color:#fff;font-weight:700;padding:10px 22px;border-radius:999px}
+  .cpu-branches{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:26px}
+  .cpu-branch{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--mist);display:flex;flex-direction:column;gap:12px}
+  .cpu-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)}
+  .cpu-q2{font-weight:700;color:var(--navy);font-size:16px}
+  .cpu-yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cpu-yes,.cpu-no{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:15px;background:#fff;border:1px solid var(--line)}
+  .cpu-yes{border-left:5px solid var(--navy)}
+  .cpu-no{border-left:5px solid var(--gold)}
+  .cpu-yes b,.cpu-no b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+  .cpu-wide{align-self:start}
+
+  /* penalty */
+  .cpu-pen-row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+  .cpu-pen{border-top:4px solid var(--gold)}
+  .cpu-flag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)!important}
+  .card .cpu-big{font:600 44px/1 var(--serif);color:var(--navy)}
+
+  /* tables */
+  .cpu-cmp,.cpu-pay{margin-top:0}
+  .cpu-pay{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .cpu-cmp{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cpu-cmp table{min-width:0}
+  .cpu-cmp th,.cpu-cmp td{padding:14px 16px}
+  .cpu-cmp thead th{background:var(--navy);color:#fff;font-size:15px}
+  .cpu-cmp thead th.cpu-h-b{background:var(--navy-600)}
+  .cpu-cmp tbody th{background:var(--mist);width:18%;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--slate)}
+  .cpu-cmp td{width:41%}
+  .cpu-pay table{min-width:0}
+  .cpu-pay thead th{background:var(--mist)}
+
+  /* timeline */
+  .cpu-tl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .cpu-axis{display:grid;gap:8px}
+  .cpu-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+  .cpu-rl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--slate);line-height:1.25}
+  .cpu-lane{position:relative;height:56px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),var(--line) calc(100% - 1px));border-radius:8px}
+  .cpu-lane-m{height:34px;background:none;border-bottom:2px solid var(--line);border-radius:0}
+  .cpu-lane-m2{height:60px;background:none;border-bottom:2px solid var(--line);border-radius:0}
+  .cpu-bar{position:absolute;top:0;height:56px;border-radius:8px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--navy-600);color:#fff;border-right:2px solid #fff}
+  .cpu-bar strong{font-size:14px;line-height:1.25;white-space:nowrap}
+  .cpu-bar small{font-size:12px;color:var(--on-navy);white-space:nowrap}
+  .cpu-bar-uk2{background:var(--navy)}
+  .cpu-bar-us{background:var(--gold);color:var(--navy)}
+  .cpu-bar-us small{color:var(--navy)}
+  .cpu-mk{position:absolute;top:4px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--sans);background:#fff;color:var(--navy);border:3px solid var(--navy-600)}
+  .cpu-mk-pay{border-color:var(--gold)}
+  .cpu-mk-key{background:var(--gold);border-color:var(--navy)}
+  .cpu-mk-ours{border-style:dashed}
+  .cpu-r-m2{top:4px}
+  .cpu-r-m3{top:32px}
+  .cpu-more{position:absolute;left:0;top:4px;font-size:12px;color:var(--slate);font-weight:700}
+  .cpu-tl-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+  .cpu-tl-list li{align-content:start;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;max-width:none;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--mist)}
+  .cpu-tl-list time{grid-column:2;font:700 15px var(--sans);color:var(--navy)}
+  .cpu-tl-list strong{grid-column:2;font-size:15px;line-height:1.35;color:var(--ink)}
+  .cpu-tl-list small{grid-column:2;font-size:13px;color:var(--slate);line-height:1.4}
+  .cpu-key{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--sans);background:#fff;color:var(--navy);border:3px solid var(--navy-600)}
+  .cpu-tone-pay .cpu-key{border-color:var(--gold)}
+  .cpu-tone-key .cpu-key{background:var(--gold);border-color:var(--navy)}
+  .cpu-tone-ours .cpu-key{border-style:dashed}
+  .cpu-dates{max-width:760px}
+
+  /* HMRC three steps */
+  .cpu-hm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .cpu-labels{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .cpu-lab{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--mist);color:var(--ink)}
+  .cpu-lab b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text);margin-right:6px}
+  .cpu-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .cpu-strip li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;display:flex;flex-direction:column;gap:6px;max-width:none}
+  .cpu-strip li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:12px;height:12px;border-top:3px solid var(--gold);border-right:3px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+  .cpu-strip h3{font-size:18px;color:var(--navy)}
+  .cpu-strip p{font-size:15px;color:var(--slate)}
+  .cpu-strip-key{border:2px solid var(--navy)!important;background:#fffaf0!important}
+  .cpu-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px var(--sans);margin-bottom:6px}
+  .cpu-anson{max-width:760px;margin:16px 0 0;padding-left:22px;display:grid;gap:12px}
+  .cpu-anson li{max-width:none}
+  .cpu-check{max-width:760px;margin-top:20px}
+
+  /* two owners */
+  .cpu-1065{border-top:4px solid var(--gold);margin-top:6px}
+
+  /* prices and steps */
+  .cpu-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+  .card p.price{color:var(--navy)}
+  .cpu-p .price,.cpu-1065 .price{font-size:44px}
+  .cpu-p-hi{border:2px solid var(--navy);background:#fffaf0}
+  .cpu-incl{margin-top:18px!important;max-width:76ch;color:var(--ink)}
+  .cpu-steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .cpu-steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;max-width:none}
+  .cpu-steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:10px;height:10px;border-top:3px solid var(--gold);border-right:3px solid var(--gold);transform:rotate(45deg);z-index:1}
+  .cpu-steps h3{font-size:17px;margin-bottom:6px;color:var(--navy)}
+  .cpu-steps p{font-size:15px;color:var(--slate)}
+  .cpu-promise{max-width:none;margin-top:28px;border-left:4px solid var(--gold)}
+
+  /* lanes */
+  .cpu-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+  .cpu-lane-c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;border-top:6px solid var(--navy)}
+  .cpu-lane-you{border-top-color:var(--gold)}
+  .cpu-lane-uk{border-top-color:var(--slate)}
+  .cpu-lane-c ul{margin:12px 0 0;padding-left:18px;display:grid;gap:10px}
+  .cpu-lane-c li{color:var(--ink);font-size:16px}
+
+  /* sheet */
+  .cpu-print-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:26px;padding:14px 18px;background:var(--mist);border:1px solid var(--line);border-radius:12px}
+  .cpu-print-bar p{margin:0;font-size:15px}
+  .cpu-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .cpu-sheet{margin-top:16px;background:#fff;border:1px solid #9aa6b8;border-radius:6px;padding:26px 28px;box-shadow:0 10px 30px rgba(10,25,48,.1)}
+  .cpu-sheet-top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:17px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--navy)}
+  .cpu-sheet-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+  .cpu-sheet h3{font-size:18px;margin-bottom:10px}
+  .cpu-sheet p{font-size:15px;max-width:none}
+  .cpu-then{margin-top:12px!important;font-weight:700;color:var(--navy)}
+  .cpu-box{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .cpu-box li{position:relative;padding-left:28px;font-size:15px;max-width:none}
+  .cpu-box li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border:2px solid var(--navy);border-radius:3px}
+  .cpu-keep{margin-top:14px!important;color:var(--slate)}
+  .cpu-qg+.cpu-qg{margin-top:14px}
+  .cpu-qh{font-size:12px!important;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)}
+  .cpu-ql{margin:6px 0 0;padding-left:26px;display:grid;gap:10px}
+  .cpu-ql li{font-size:15px;color:var(--ink);max-width:none}
+  .cpu-sheet-foot{margin-top:18px!important;color:var(--slate)}
+
+  @media (max-width:1060px){
+    .cpu-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cpu-steps{grid-template-columns:minmax(0,1fr)}
+    .cpu-steps li:not(:last-child)::after{display:none}
+  }
+  @media (max-width:860px){
+    .cpu-hero,.cpu-cols,.cpu-branches,.cpu-prices,.cpu-lanes,.cpu-pen-row,.cpu-sheet-cols,.cpu-strip,.cpu-tl-list{grid-template-columns:minmax(0,1fr)}
+    .cpu-hero{gap:28px}
+    .cpu-glance{position:static}
+    .cpu-sec{padding:52px 0}
+    .cpu-yn{grid-template-columns:minmax(0,1fr)}
+    .cpu-glance dl div{grid-template-columns:96px 1fr}
+    .cpu-strip li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%) rotate(135deg)}
+    .cpu-sheet{padding:20px 16px}
+    /* timeline: the scaled axis would be too tight, so the bars stack and the dated list carries the markers */
+    .cpu-row{grid-template-columns:minmax(0,1fr);gap:4px}
+    .cpu-row-m,.cpu-row-m2{display:none}
+    .cpu-lane{height:auto;display:grid;gap:6px;background:none}
+    .cpu-bar{position:static;height:auto;width:auto!important;border-right:0}
+    .cpu-bar strong,.cpu-bar small{white-space:normal}
+    .cpu-tl{padding:18px 16px}
+  }
+  @media (max-width:640px){
+    .cpu-board{grid-template-columns:minmax(0,1fr)}
+    .cpu-big{font-size:38px}
+    table.cpu-stack,.cpu-stack tbody,.cpu-stack tr,.cpu-stack td,.cpu-stack tbody th{display:block;width:100%!important;min-width:0}
+    .cpu-stack thead{position:absolute;left:-9999px}
+    .cpu-stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+    .cpu-stack td,.cpu-stack tbody th{border:0;padding:6px 16px}
+    .cpu-stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-text)}
+    .cpu-cmp tbody th{background:var(--mist)}
+  }
+
+  @media print{
+    body[data-cpu-print] *{visibility:hidden}
+    body[data-cpu-print] #cpu-sheet,body[data-cpu-print] #cpu-sheet *{visibility:visible}
+    body[data-cpu-print] #cpu-sheet{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0;padding:0}
+    body[data-cpu-print] #cpu-sheet .cpu-sheet-cols{grid-template-columns:5fr 6fr;gap:18px}
+    body[data-cpu-print] #cpu-sheet p,body[data-cpu-print] #cpu-sheet li{font-size:11px;line-height:1.35}
+    body[data-cpu-print] #cpu-sheet h3{font-size:13px}
+    body[data-cpu-print] #cpu-sheet a{color:#000}
+    body:not([data-cpu-print]) #cpu-sheet{display:none}
+  }
+</style>
