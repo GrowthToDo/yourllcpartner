@@ -154,7 +154,8 @@ export const services: Service[] = [
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
     facts: [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
-      ['Our date promise', 'Send complete documents by 15 February 2027 and we file by 1 March 2027. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.'],
+      ['Our date promise', 'Send complete documents by 15 February 2027 and we file by 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.'],
+      ['If documents arrive late', 'If your documents arrive after 15 February, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.'],
       ['Late filing', 'For returns due in 2027, $260 for each partner for each month or part of a month, up to 12 months.'],
     ],
     faq: [
@@ -162,7 +163,7 @@ export const services: Service[] = [
       ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules. Those cases need a CPA or EA.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
-    sources: [S.i1065, S.rp2532],
+    sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
     related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/']],
   },
   {
@@ -192,7 +193,7 @@ export const services: Service[] = [
       ['Does every LLC owner need a 1040-NR?', 'No. It depends on your US-source income and whether you are engaged in a US trade or business. That is what we check first.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
-    sources: [S.i1040nr, S.nra],
+    sources: [S.nra, S.i1040nr],
     related: [['Your LLC’s own filing: see Form 5472', '/services/form-5472-filing/']],
   },
 ];
