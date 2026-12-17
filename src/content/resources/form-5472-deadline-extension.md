@@ -3,6 +3,7 @@ title: "Form 5472 deadline and how to extend it with Form 7004"
 description: "The 2027 due date for Form 5472 and how a foreign-owned LLC asks for more time."
 published: 2026-12-12
 updated: 2026-12-12
+author: "sathyanand"
 service: { name: "Form 7004 extension", href: "/services/form-7004-extension/" }
 sources:
   - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]

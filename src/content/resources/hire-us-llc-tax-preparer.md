@@ -3,7 +3,7 @@ title: "Read This Before You Hire Someone to File Your US LLC Taxes"
 description: "Five questions to ask before you hire a Form 5472 preparer for your US LLC, with good answers, warning signs and a message you can copy and send."
 published: 2026-12-17
 updated: 2026-12-17
-author: { name: "Gautham", bio: "Gautham answers founders' questions at Your LLC Partner. This post is general information, not tax advice." }
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 image: "/images/hire-us-llc-tax-preparer/share.png"
 ownEnding: true

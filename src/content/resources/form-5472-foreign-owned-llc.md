@@ -3,6 +3,7 @@ title: "Form 5472 for a foreign-owned single-member LLC"
 description: "Who must file Form 5472, what counts as a reportable transaction, when it is due and how to send it."
 published: 2026-12-12
 updated: 2026-12-12
+author: "sathyanand"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
   - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]
