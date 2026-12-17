@@ -63,6 +63,7 @@
       h += `<div class="res"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p>`;
       if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
       h += '<p><a href="/tools/form-5472-reportable-transactions/">List your reportable transactions</a> or <a href="/tools/llc-tax-deadlines/">add the deadline to your calendar</a>.</p>';
+      if (msg) h += '<p>Paying someone to file? Read <a href="/resources/hire-us-llc-tax-preparer/">five questions to ask first</a>.</p>';
       h += `<details><summary>Your answers and why we asked</summary><ol>${Q.map(([q], i) => `<li>${q} <strong>${WORD[ans[i]]}</strong>. ${WHY[i]}</li>`).join('')}</ol></details>`;
       h += '<button class="link" data-copy>Copy my answers and result</button><p role="status"></p></div><button class="link" data-back>Change my last answer</button>';
     }

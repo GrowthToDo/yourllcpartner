@@ -38,3 +38,7 @@ It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Ser
 ## The penalty
 
 The IRS can charge $25,000 when the form is not filed when due. A substantially incomplete form counts as not filed. Keep the records behind your figures.
+
+## Paying someone to file it
+
+Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/).
