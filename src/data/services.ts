@@ -89,6 +89,7 @@ export const services: Service[] = [
     ],
     sources: [S.i5472, S.i1120, S.i7004],
     related: [
+      ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
       ['Do you also need a personal US return?', '/services/1040-nr-filing/'],
       ['More than one owner? See Form 1065', '/services/form-1065-filing/'],
