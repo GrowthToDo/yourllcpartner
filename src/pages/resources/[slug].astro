@@ -21,7 +21,12 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
 <Base title={`${d.title} | Your LLC Partner`} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
-    {person && <p class="byline"><strong>Written by <a href={`/about/team/#${person.key}`}>{person.name}</a>.</strong></p>}
+    {person && (
+      <div class="byline">
+        <a href={`/about/team/#${person.key}`} class="byline-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></a>
+        <p>Written by <strong><a href={`/about/team/#${person.key}`}>{person.name}</a></strong><br><span>{person.role}, Your LLC Partner</span></p>
+      </div>
+    )}
     <Content />
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
     <SourceNote checked={fmt(d.updated)} links={d.sources} />
