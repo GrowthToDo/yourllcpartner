@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { byKey } from '../../data/team';
 
 export async function getStaticPaths() {
   return (await getCollection('resources')).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -13,14 +14,14 @@ const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const abs = (p: string) => new URL(p, Astro.site).href;
-const author = d.author ? { '@type': 'Person', name: d.author.name, worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
+const person = d.author ? byKey(d.author) : null;
+const author = person ? { '@type': 'Person', name: person.name, url: abs(`/about/team/#${person.key}`), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
 const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author, ...(d.image && { image: abs(d.image) }), publisher: { '@id': abs('/#org') } }];
 ---
 <Base title={`${d.title} | Your LLC Partner`} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
-    <p class="micro">Checked and updated {fmt(d.updated)}. General information, not tax advice.</p>
-    {d.author && <p class="byline"><strong>By {d.author.name}.</strong> {d.author.bio}</p>}
+    {person && <p class="byline"><strong>Written by <a href={`/about/team/#${person.key}`}>{person.name}</a>.</strong></p>}
     <Content />
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
     <SourceNote checked={fmt(d.updated)} links={d.sources} />

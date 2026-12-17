@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { people } from '../../data/team';
+
+
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, ...((p.linkedin || p.x) && { sameAs: [p.linkedin, p.x && `https://x.com/${p.x}`].filter(Boolean) }), worksFor: { '@id': new URL('/#org', Astro.site).href } }));
+---
+<Base title="Who prepares your filing | Your LLC Partner" description="The three people behind Your LLC Partner: who answers your questions, who prepares your forms and what each of them does." crumbs={[{ name: 'About', href: '/about/' }, { name: 'Team', href: '/about/team/' }]} schema={schema}>
+  <div class="wrap page-head prose">
+    <h1>Who prepares your filing</h1>
+    <p>Your LLC Partner is a small team. These are the three people you deal with.</p>
+  </div>
+  <div class="wrap">
+    <ul class="grid team">
+      {people.map((p) => (
+        <li class="card" id={p.key}>
+          {p.photo
+            ? <img class="avatar" src={p.photo} alt={`Photo of ${p.name}`} width="96" height="96" loading="lazy">
+            : <span class="avatar" aria-hidden="true">{initials(p.name)}</span>}
+          <h2>{p.name}</h2>
+          <p class="role">{p.role}</p>
+          <p>{p.bio}</p>
+          {(p.linkedin || p.x) && (
+            <div class="social">
+              {p.linkedin && (
+                <a href={p.linkedin} rel="me noopener" target="_blank" aria-label={`${p.name} on LinkedIn`}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
+              )}
+              {p.x && (
+                <a href={`https://x.com/${p.x}`} rel="me noopener" target="_blank" aria-label={`${p.name} on X`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+                </a>
+              )}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="prose">
+      <p>We give general information, not legal or tax advice. When your case needs a CPA or EA, we say so. <a href="/how-we-review/">See how we review a filing</a>.</p>
+    </div>
+  </div>
+  <CtaBand />
+</Base>
+<style>
+  .team h2 { font-size: 22px; }
+  .team .role { color: var(--gold-text); font-weight: 700; font-size: 15px; margin: 0; }
+  .social { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 6px; }
+  .social a { display: inline-flex; align-items: center; gap: 6px; color: var(--navy-600); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .social a:hover { color: var(--navy); }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--mist); color: var(--navy); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font: 700 22px var(--serif); }
+  @media (max-width: 800px) { .team { grid-template-columns: 1fr; } }
+</style>
