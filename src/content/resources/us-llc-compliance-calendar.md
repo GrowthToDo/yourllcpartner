@@ -35,12 +35,12 @@ We file the federal forms only. We do not file state reports, and we do not sell
 
 Two rules sit behind this table.
 
-- **Single-member or multi-member.** One owner usually files Form 5472. Two or more owners usually file Form 1065. Check your own case in the free [filing check](/tools/do-i-need-to-file/). Do not assume the form from the date alone.
+- **Single-member or multi-member.** One owner usually files Form 5472. Two or more owners usually file Form 1065. Check your own case in the free [filing check](/tools/do-i-need-to-file/). Do not assume the form from the date alone. The detail is in [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 - **Your own dates may move.** A single-member LLC uses its owner's US tax year if the owner has one, and the calendar year if not. The dates above are for the calendar year 2026.
 
 ## Federal dates
 
-**Form 5472 with the pro forma 1120: 15 April 2027.** The IRS says the corporation files Form 1120 "by the 15th day of the 4th month after the end of its tax year" (Form 1120 instructions, checked 2026-12-17). A foreign-owned single-member LLC attaches Form 5472 to a pro forma 1120 and cannot file it electronically. It goes by fax or mail (Form 5472 instructions, checked 2026-12-17). The IRS can assess a $25,000 penalty when the form is not filed when due. Read more in [what Form 5472 is and who files it](/resources/form-5472-foreign-owned-llc/).
+**Form 5472 with the pro forma 1120: 15 April 2027.** The IRS says the corporation files Form 1120 "by the 15th day of the 4th month after the end of its tax year" (Form 1120 instructions, checked 2026-12-17). A foreign-owned single-member LLC attaches Form 5472 to a pro forma 1120 and cannot file it electronically. It goes by fax or mail (Form 5472 instructions, checked 2026-12-17). The IRS can assess a $25,000 penalty when the form is not filed when due. Read more in [what Form 5472 is and who files it](/resources/form-5472-foreign-owned-llc/) and in [the Form 5472 penalty guide](/resources/form-5472-penalty/).
 
 **Form 1065: 15 March 2027.** The IRS says: "For calendar-year partnerships, the due date is March 15" (Form 1065 instructions, checked 2026-12-17). 15 March 2027 and 15 April 2027 both fall on weekdays. For returns due in 2027 the late-filing penalty is $260 per partner per month, for up to 12 months ([Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), section 4.55, per partner per month or part of a month).
 

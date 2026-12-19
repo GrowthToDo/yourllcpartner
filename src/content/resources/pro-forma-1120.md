@@ -25,7 +25,7 @@ Form 5472, one for each related party the LLC had reportable transactions with.
 
 ## Where it goes
 
-Send the pair by fax or mail to the address in the Form 5472 instructions. It is not e-filed, and it does not go to the usual Form 1120 address.
+Send the pair by fax or mail to the address in the Form 5472 instructions. It is not e-filed, and it does not go to the usual Form 1120 address. The steps, including the signature, are in [how to file Form 5472 yourself](/resources/file-form-5472-yourself/).
 
 ## Due date
 

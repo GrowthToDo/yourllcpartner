@@ -22,7 +22,7 @@ A US LLC with one foreign owner that is disregarded for tax is treated as a corp
 - Money you put into the LLC, and money it paid out to you.
 - Dealings for no payment, or for less than full value.
 
-Each related party needs its own Form 5472.
+Each related party needs its own Form 5472. The full list, with what is not reportable, is in [Form 5472 reportable transactions](/resources/form-5472-reportable-transactions/). If no money moved, read [Form 5472 with no income](/resources/form-5472-no-income/).
 
 ## What you file
 
@@ -38,8 +38,8 @@ It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Ser
 
 ## The penalty
 
-The IRS can charge $25,000 when the form is not filed when due. A substantially incomplete form counts as not filed. Keep the records behind your figures.
+The IRS can charge $25,000 when the form is not filed when due. A substantially incomplete form counts as not filed. Keep the records behind your figures. How the penalty grows is in [the Form 5472 penalty guide](/resources/form-5472-penalty/).
 
 ## Paying someone to file it
 
-Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/).
+Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/). To compare prices and options, see [Form 5472 filing cost](/resources/form-5472-filing-cost/) and [Form 5472 filing options](/resources/form-5472-filing-options/). To do it yourself, see [how to file Form 5472 yourself](/resources/file-form-5472-yourself/).

@@ -19,7 +19,7 @@ sources:
 
 **The short answer:** a US LLC with two or more owners files Form 1065, unless it chose another tax treatment. For tax year 2026 it is due 15 March 2027, with a Schedule K-1 for each partner. An LLC that keeps its books and records outside the US may have until 15 June 2027.
 
-This guide is for you if you own a US LLC with at least one other person, and some or all of you live outside the US. If you are the only owner, read our guide to [Form 5472](/resources/form-5472-foreign-owned-llc/) instead. This is general information, not tax advice. Your own facts can change the answer.
+This guide is for you if you own a US LLC with at least one other person, and some or all of you live outside the US. If you are the only owner, read our guide to [Form 5472](/resources/form-5472-foreign-owned-llc/) instead. Not sure which one fits? See [single vs multi-member LLC](/resources/single-vs-multi-member-llc/). This is general information, not tax advice. Your own facts can change the answer.
 
 | Date | What happens |
 |---|---|

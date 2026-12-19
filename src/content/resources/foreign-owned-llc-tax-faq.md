@@ -33,13 +33,13 @@ This page covers the coming filing season only (tax year 2026). It is general in
 ## Do I need to file?
 
 ### 1. My LLC made no money. Do I still file Form 5472?
-Often yes. The IRS exempts a foreign-owned LLC only if it had no reportable transactions. Money moving between you and the LLC counts, even when the LLC earned nothing. If truly nothing moved in or out in 2026, the IRS does not require Form 5472 for that year. You can still file one to keep a clean record. Talk to us.
+Often yes. The IRS exempts a foreign-owned LLC only if it had no reportable transactions. Money moving between you and the LLC counts, even when the LLC earned nothing. If truly nothing moved in or out in 2026, the IRS does not require Form 5472 for that year. You can still file one to keep a clean record. Talk to us. More in [Form 5472 with no income](/resources/form-5472-no-income/).
 
 ### 2. I only paid the formation fee. Does that count as a transaction?
 It can. The IRS instructions say reportable transactions include amounts paid or received in connection with the formation of the entity, and contributions to or distributions from it. So a fee you paid to form the LLC, or money you put into its account, can make the filing necessary. Our free [transaction checker](/tools/form-5472-reportable-transactions/) walks through this.
 
 ### 3. Single-member or multi-member: which form do I use?
-A single-member LLC owned by a foreign person files Form 5472 with a pro forma Form 1120. An LLC with two or more owners is usually taxed as a partnership and files Form 1065 with a K-1 for each partner. The IRS treats a wholly foreign-owned single-member LLC as a corporation for the limited purpose of Form 5472 reporting. We prepare both: Form 5472 for single-member LLCs and Form 1065 for multi-member LLCs.
+A single-member LLC owned by a foreign person files Form 5472 with a pro forma Form 1120. An LLC with two or more owners is usually taxed as a partnership and files Form 1065 with a K-1 for each partner. The IRS treats a wholly foreign-owned single-member LLC as a corporation for the limited purpose of Form 5472 reporting. We prepare both: Form 5472 for single-member LLCs and Form 1065 for multi-member LLCs. The comparison is in [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 
 ### 4. I live outside the US and the LLC has no US office. Does that matter?
 No. What matters is who owns the LLC. The IRS defines a foreign-owned US LLC as a domestic disregarded entity wholly owned by a foreign person. Having no US office, staff or customers does not remove the filing.
