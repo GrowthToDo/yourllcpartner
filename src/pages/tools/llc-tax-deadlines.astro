@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import DeadlineCalendar from '../../components/DeadlineCalendar.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { S, CHECKED } from '../../data/sources';
+import Faq from '../../components/Faq.astro';
+import { S } from '../../data/sources';
+const CHECKED = '19 December 2026';
 const rows = [
   ['Form 1065 (multi-member LLC)', '15 March 2027', 'Form 7004'],
   ['Form 5472 with pro forma 1120', '15 April 2027', 'Form 7004, by fax or mail'],
@@ -13,17 +15,22 @@ const rows = [
   ['Delaware LLC annual tax ($400)', '1 June 2027', 'Not covered here'],
   ['Wyoming LLC annual report', 'First day of your anniversary month', 'Not covered here'],
 ];
-const description = '2027 due dates for non-resident LLC owners: Form 5472, 1065, 1040-NR, Delaware and Wyoming. Download the dates you need as a calendar file.';
+const description = 'LLC tax filing deadlines for 2027: Form 1065 on 15 March, Form 5472 and 1040-NR on 15 April, plus Delaware and Wyoming dates. Calendar file included.';
+const faqs: [string, string][] = [
+  ['What is the extended deadline for an LLC tax return?', 'Form 7004 generally gives six months. For calendar year 2026 that is 15 September 2027 for Form 1065 and 15 October 2027 for Form 5472 with the pro forma 1120. File Form 7004 by the regular due date. The extension is for filing, not for paying any tax due.'],
+  ['Do Delaware and Wyoming have their own LLC dates?', 'Yes. A Delaware LLC pays its $400 annual tax by 1 June, for the prior year. A Wyoming LLC files its annual report by the first day of its anniversary month. Neither date changes the federal dates above.'],
+  ['What happens if I miss the Form 5472 date?', 'The IRS can charge a penalty for a late or incomplete Form 5472. Amounts differ by year; the penalty guide linked below has the figures.'],
+];
 const schema = [{
   '@type': 'WebApplication', name: 'US LLC deadline calendar 2027', url: new URL(Astro.url.pathname, Astro.site).href, description,
   applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="US LLC tax deadlines 2027 for non-residents + calendar" description={description} schema={schema} crumbs={[{ name: 'LLC tax deadlines', href: '/tools/llc-tax-deadlines/' }]}>
+<Base title="LLC Tax Filing Deadlines for 2027" description={description} schema={schema} crumbs={[{ name: 'LLC tax deadlines', href: '/tools/llc-tax-deadlines/' }]}>
   <div class="wrap page-head">
-    <h1>US LLC tax deadlines 2027 for non-residents</h1>
-    <p class="sub">Federal dates are for tax year 2026 on a calendar year. Pick the ones that apply and add them to your calendar.</p>
+    <h1>LLC tax filing deadlines 2027 for non-US owners</h1>
+    <p class="sub"><strong>A foreign-owned single-member LLC files Form 5472 with a pro forma 1120 by 15 April 2027. A multi-member LLC files Form 1065 by 15 March 2027.</strong> Federal dates are for tax year 2026 on a calendar year. Pick the ones that apply and add them to your calendar.</p>
     <div class="table"><table>
       <thead><tr><th scope="col">Filing</th><th scope="col">Due</th><th scope="col">For more time</th></tr></thead>
       <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
@@ -54,11 +61,16 @@ const schema = [{
 
       <h2>Not sure which of these apply?</h2>
       <ul>
+        <li><a href="/resources/form-5472-penalty/">Form 5472 penalty guide</a>: what a missed date costs.</li>
+        <li><a href="/resources/us-llc-compliance-calendar/">US LLC compliance calendar</a> with federal and state dates side by side.</li>
+        <li><a href="/tools/delaware-franchise-tax-calculator/">Delaware franchise tax calculator</a> for the 1 March and 1 June payments.</li>
         <li><a href="/tools/do-i-need-to-file/">Do I need to file Form 5472?</a> Seven questions.</li>
         <li><a href="/tools/form-5472-reportable-transactions/">Reportable transaction checker</a> with a list you can copy.</li>
         <li><a href="/services/form-5472-filing/">Form 5472 filing service</a> for the 2026 tax year.</li>
       </ul>
+      <h2>Common questions</h2>
     </div>
+    <Faq items={faqs} />
     <SourceNote checked={CHECKED} links={[S.i1065, S.i5472, S.i1120, S.i7004, S.i1040nr, S.nra, ['26 U.S.C. 7503, weekends and holidays (Cornell LII copy)', 'https://www.law.cornell.edu/uscode/text/26/7503'], S.de, ['Delaware Division of Corporations, annual report and tax payments', 'https://corp.delaware.gov/paytaxes/'], S.wy]} />
   </div>
   <CtaBand />
