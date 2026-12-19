@@ -13,12 +13,14 @@ const { Content } = await render(post);
 const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Brand suffix only when the whole title fits in 60 characters (Google cuts longer ones).
+const fullTitle = d.title.length + 20 <= 60 ? `${d.title} | Your LLC Partner` : d.title;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const person = d.author ? byKey(d.author) : null;
 const author = person ? { '@type': 'Person', name: person.name, url: abs(`/about/team/#${person.key}`), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
 const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author, ...(d.image && { image: abs(d.image) }), publisher: { '@id': abs('/#org') } }];
 ---
-<Base title={`${d.title} | Your LLC Partner`} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
+<Base title={fullTitle} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
     {person && (
