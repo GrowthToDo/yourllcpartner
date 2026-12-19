@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { people } from '../data/team';
-import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, EMAIL, WA_DISPLAY, BRAND } from '../config';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, EMAIL, WA_DISPLAY, BRAND, waLink } from '../config';
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -83,7 +83,7 @@ const schema = [
           <dt>Founded</dt><dd>Late 2026, by Gautham, Sushma Teja and Sathyanand S.</dd>
           <dt>Based in</dt><dd>India. For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</dd>
           <dt>Filing season</dt><dd>Tax year 2026, due April 2027.</dd>
-          <dt>Who you talk to</dt><dd>Gautham, on WhatsApp ({WA_DISPLAY}) or by email at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reply within two working days.</dd>
+          <dt>Who you talk to</dt><dd>Gautham, on WhatsApp (<a href={waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')}>{WA_DISPLAY}</a>) or by email at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reply within two working days.</dd>
           {SHOW_EXPERIENCE_LINE && <Fragment><dt>Experience</dt><dd>{EXPERIENCE_LINE}</dd></Fragment>}
           <dt>What we do not do</dt><dd>We do not give legal or tax advice, and we cannot represent you before the IRS.</dd>
         </dl>

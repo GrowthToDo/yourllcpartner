@@ -1,17 +1,20 @@
 ---
+// One card order on every page: title, price, summary, action (design review D-18).
 import { services } from '../data/services';
 import Price from './Price.astro';
 const { level = 3 } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
 ---
-<ul class="grid cols-2">
+<ul class="grid cols-2 rows-4">
   {services.map((s) => (
     <li class="card">
       <H class={level === 2 ? 'h3' : undefined}>{s.name}</H>
+      <div class="sc-price"><Price s={s} />{s.cardNote && <p class="micro">{s.cardNote}</p>}</div>
       <p>{s.summary}</p>
-      <Price s={s} />
-      {s.cardNote && <p class="micro">{s.cardNote}</p>}
-      <a class="more" href={`/services/${s.slug}/`}>See {s.name}</a>
+      <a class="more" href={`/services/${s.slug}/`} aria-label={`See what is included in ${s.name}`}>See what is included</a>
     </li>
   ))}
 </ul>
+<style>
+  .sc-price .micro { margin-top: 6px; }
+</style>

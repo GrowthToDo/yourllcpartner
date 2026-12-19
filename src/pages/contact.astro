@@ -1,16 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
+import TalkTo from '../components/TalkTo.astro';
 import { EMAIL, WA_DISPLAY, waLink } from '../config';
+// Steps copied from the home page "Four steps" section. Design review D-33.
+const steps: [string, string][] = [
+  ['Check', 'Tell us about your LLC. We reply within two working days and say whether your case fits.'],
+  ['Agree', 'You get the price and terms in writing, and give consent for us to handle your data.'],
+  ['Send documents', 'Send statements after your year closes. We give you upload instructions when you book.'],
+  ['Approve and file', 'You review and sign. We send it and give you the proof.'],
+];
 ---
 <Base title="Contact Your LLC Partner" description="Get in touch about your US LLC tax filing." crumbs={[{ name: 'Contact', href: '/contact/' }]}>
-  <div class="wrap page-head">
-    <h1>Contact us</h1>
-    <p class="sub">Ask us about your filing on WhatsApp or by email.</p>
-    <div class="actions"><a class="btn" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
-    <p class="micro">WhatsApp: {WA_DISPLAY}</p>
-    <p>Not ready to talk? Leave your email and we will write to you.</p>
-    <WaitlistForm id="email-contact" label="Your email" />
-    <div class="notice">Do not send documents, passport details or ID numbers in a message.</div>
+  <div class="wrap page-head contact">
+    <div>
+      <h1>Contact us</h1>
+      <p class="sub">Ask us about your filing on WhatsApp or by email.</p>
+      <div class="actions"><a class="btn" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a></div>
+      <dl class="ways">
+        <dt>WhatsApp</dt><dd><a href={waLink('I would like to ask about my LLC filing.')}>{WA_DISPLAY}</a></dd>
+        <dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+      </dl>
+      <div class="notice warn">Do not send documents, passport details or ID numbers in a message.</div>
+    </div>
+    <div class="card raised side">
+      <TalkTo />
+      <h2 class="h3">What happens next</h2>
+      <ol class="next">{steps.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
+    </div>
+  </div>
+  <div class="wrap later">
+    <div class="later-in">
+      <p>Not ready to talk? Leave your email and we will write to you.</p>
+      <WaitlistForm id="email-contact" label="Your email" />
+    </div>
   </div>
 </Base>
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
+  .contact .actions { margin-top: 28px; }
+  .ways { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 24px 0 0; font-size: 15px; }
+  .ways dt { font-weight: 700; color: var(--navy); }
+  .ways dd { margin: 0; color: var(--slate); }
+  .ways dd a { color: var(--slate); font-weight: 500; }
+  .contact .notice { margin-top: 28px; }
+  .side { gap: 0; }
+  .side :global(.talkto) { margin-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .side h2 { margin-top: 20px; }
+  .next { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: n; }
+  .next li { counter-increment: n; position: relative; padding: 10px 0 10px 40px; display: grid; gap: 2px; max-width: none; }
+  .next li::before { content: counter(n); position: absolute; left: 0; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/26px var(--sans); text-align: center; }
+  .next strong { color: var(--navy); font-size: 16px; }
+  .next span { color: var(--slate); font-size: 15px; line-height: 1.5; }
+  .later { padding-bottom: 72px; }
+  .later-in { border-top: 1px solid var(--line); padding-top: 40px; }
+  .later p { font-weight: 700; color: var(--navy); }
+  .later :global(.wait) { margin-top: 12px; }
+  @media (max-width: 860px) {
+    .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 360px) { .ways { grid-template-columns: minmax(0, 1fr); gap: 0; } .ways dd + dt { margin-top: 10px; } }
+</style>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { people } from '../../data/team';
+import { waLink } from '../../config';
 
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
@@ -22,6 +23,7 @@ const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p
           <h2>{p.name}</h2>
           <p class="role">{p.role}</p>
           <p>{p.bio}</p>
+          {p.key === 'gautham' && <a class="btn small wa" href={waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')}>Message us on WhatsApp</a>}
           {(p.linkedin || p.x) && (
             <div class="social">
               {p.linkedin && (
@@ -39,7 +41,7 @@ const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p
         </li>
       ))}
     </ul>
-    <div class="prose">
+    <div class="prose team-note">
       <p>We give general information, not legal or tax advice. When your case needs a CPA or EA, we say so. <a href="/how-we-review/">See how we review a filing</a>.</p>
     </div>
   </div>
@@ -51,6 +53,8 @@ const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p
   .social { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 6px; }
   .social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -10px -4px; gap: 6px; color: var(--navy-600); font-weight: 700; font-size: 15px; text-decoration: none; }
   .social a:hover { color: var(--navy); }
+  .wa { margin-top: 6px; }
+  .team-note { padding-bottom: 72px; }
   .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--mist); color: var(--navy); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font: 700 22px var(--serif); }
   @media (max-width: 800px) { .team { grid-template-columns: 1fr; } }
 </style>

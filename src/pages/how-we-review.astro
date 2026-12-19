@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, waLink } from '../config';
+import { people } from '../data/team';
 const checks = [
   'You are the only owner, and whether you are a US person.',
   'Whether the LLC chose to be taxed as a corporation.',
@@ -18,18 +19,37 @@ const checks = [
   'Total assets at year end.',
   'You read and approve the finished forms before they are sent.',
 ];
+// Three groups of the same 14 checks, numbering kept. Design review D-34.
+const groups: [string, number, number][] = [['You and the LLC', 0, 6], ['Money and accounts', 6, 13], ['Your approval', 13, 14]];
 ---
 <Base title="How we review your LLC filing | Your LLC Partner" description="Who prepares your filing, what gets checked before it is sent, and what we do not do." crumbs={[{ name: 'How we review', href: '/how-we-review/' }]}>
   <div class="wrap page-head prose">
     <h1>How we review your filing</h1>
+    <a class="team-strip" href="/about/team/">
+      <span class="faces">{people.map((p) => <img src={p.photo} alt="" width="44" height="44" loading="lazy">)}</span>
+      <span>Gautham, Sushma and Sathyanand run it. <u>Meet&nbsp;the&nbsp;team</u></span>
+    </a>
     <h2>Who prepares it</h2>
     <p>For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</p>
     <p>For Form 1065, our team prepares the return.</p>
     {SHOW_EXPERIENCE_LINE && <p>{EXPERIENCE_LINE}</p>}
-    <h2>What we check on a Form 5472 filing</h2>
-    <ol>{checks.map((c) => <li>{c}</li>)}</ol>
+  </div>
+  <section class="alt checks-sec">
+    <div class="wrap">
+      <h2>What we check on a Form 5472 filing</h2>
+      <div class="check-groups">
+        {groups.map(([title, a, b]) => (
+          <div class="card">
+            <h3>{title} <span class="range">{a + 1 === b ? `Check ${b}` : `Checks ${a + 1} to ${b}`}</span></h3>
+            <ol start={a + 1}>{checks.slice(a, b).map((c) => <li>{c}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="wrap prose dont">
     <h2>What we do not do</h2>
-    <ul>
+    <ul class="cross">
       <li>We do not represent you before the IRS.</li>
       <li>We do not handle penalty notices or missed years.</li>
       <li>We do not give legal or income tax advice.</li>
@@ -44,3 +64,22 @@ const checks = [
     secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
   />
 </Base>
+<style>
+  .team-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; color: var(--ink); text-decoration: none; font-size: 16px; }
+  .team-strip u { color: var(--navy); font-weight: 600; }
+  .team-strip:hover u { text-decoration-thickness: 2px; }
+  .faces { display: flex; }
+  .faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .faces img + img { margin-left: -10px; }
+  .checks-sec { padding: 72px 0; }
+  .check-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
+  .check-groups h3 { display: flex; flex-direction: column; gap: 2px; }
+  .range { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-text); order: -1; }
+  .check-groups ol { margin: 4px 0 0; padding-left: 26px; }
+  .check-groups li { color: var(--ink); font-size: 16px; }
+  .check-groups li + li { margin-top: 8px; }
+  .check-groups li::marker { color: var(--gold-text); font-weight: 700; }
+  .dont { padding-top: 64px; padding-bottom: 80px; }
+  .dont > h2:first-child { margin-top: 0; }
+  @media (max-width: 960px) { .check-groups { grid-template-columns: minmax(0, 1fr); } }
+</style>
