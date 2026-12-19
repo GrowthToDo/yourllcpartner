@@ -3,12 +3,91 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 const posts = await getCollection('resources');
+const byId = new Map(posts.map((p) => [p.id, p]));
+
+// Guides grouped by the job a founder has in mind. Every guide must sit in one group.
+const GROUPS: [string, string[]][] = [
+  ['Start here', ['foreign-owned-llc-tax-faq', 'single-vs-multi-member-llc', 'form-5472-foreign-owned-llc', 'us-llc-tax-documents', 'ein-foreign-owned-llc']],
+  ['Form 5472 filing', ['form-5472-no-income', 'form-5472-reportable-transactions', 'pro-forma-1120', 'form-5472-deadline-extension', 'form-5472-penalty', 'file-form-5472-yourself']],
+  ['Two or more owners, and your own return', ['form-1065-foreign-partners', 'forms-8804-8805', 'form-1040-nr-llc-owner']],
+  ['Dates and state fees', ['us-llc-compliance-calendar', 'delaware-llc-annual-tax']],
+  ['Choosing help', ['hire-us-llc-tax-preparer', 'form-5472-filing-cost', 'form-5472-filing-options']],
+];
+const placed = new Set(GROUPS.flatMap(([, ids]) => ids));
+const rest = posts.filter((p) => !placed.has(p.id)).map((p) => p.id);
+if (rest.length) GROUPS.push(['More guides', rest]);
+
+const QUICK = 500; // words; shorter guides are labelled "Quick answer"
+const words = (s = '') => s.split(/\s+/).filter(Boolean).length;
+const cards = (ids: string[]) =>
+  ids.filter((id) => byId.has(id)).map((id) => {
+    const p = byId.get(id)!;
+    const w = words(p.body);
+    return { href: `/resources/${p.id}/`, title: p.data.title, text: p.data.description, quick: w < QUICK, min: Math.max(1, Math.round(w / 220)) };
+  });
+
+const COUNTRIES = [
+  ['Canada', '/us-llc-tax/canada/'],
+  ['India', '/us-llc-tax/india/'],
+  ['United Kingdom', '/us-llc-tax/uk/'],
+  ['Spain', '/us-llc-tax/spain/'],
+  ['United Arab Emirates', '/us-llc-tax/uae/'],
+];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Base title="Guides for non-US owners of US LLCs | Your LLC Partner" description="Plain guides to Form 5472, the pro forma 1120, deadlines and extensions, with official sources." crumbs={[{ name: 'Resources', href: '/resources/' }]}>
   <div class="wrap page-head">
     <h1>Resources</h1>
     <p class="sub">Plain guides, with the official source for every rule.</p>
-    <ul class="grid">{posts.map((p) => <li class="card"><h2 class="h3">{p.data.title}</h2><p>{p.data.description}</p><a class="more" href={`/resources/${p.id}/`}>Read the guide</a></li>)}</ul>
+    <nav class="jump" aria-label="Guide groups">
+      {GROUPS.map(([g]) => <a href={`#${slug(g)}`}>{g}</a>)}
+      <a href="#by-country">By country</a>
+    </nav>
+    {GROUPS.map(([g, ids]) => (
+      <section class="group" id={slug(g)}>
+        <h2 class="group-title">{g}</h2>
+        <ul class="hub">
+          {cards(ids).map((c) => (
+            <li class="card hub-card">
+              <h3 class="h3"><a href={c.href}>{c.title}</a></h3>
+              <p>{c.text}</p>
+              <p class="meta">{c.quick ? <span class="quick">Quick answer</span> : null}{c.min} min read</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="group" id="by-country">
+      <h2 class="group-title">By country</h2>
+      <p class="group-sub">US LLC tax for owners living in:</p>
+      <ul class="hub countries">
+        {COUNTRIES.map(([n, h]) => <li class="card hub-card"><h3 class="h3"><a href={h} aria-label={`US LLC tax for owners in ${n}`}>{n}</a></h3></li>)}
+      </ul>
+    </section>
   </div>
   <CtaBand />
 </Base>
+<style>
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px}
+  .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--navy);background:#fff}
+  .jump a:hover{border-color:var(--navy)}
+  .group{margin-top:48px;padding:0;scroll-margin-top:90px}
+  .jump + .group{margin-top:32px}
+  .group-title{font-size:24px;margin:0 0 16px}
+  .hub{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .hub-card{position:relative;display:flex;flex-direction:column;gap:8px}
+  .hub-card h3{margin:0}
+  .hub-card h3 a{color:var(--navy);text-decoration:none}
+  .hub-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .hub-card:hover{border-color:var(--navy)}
+  .hub-card:hover h3 a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+  .hub-card:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+  .hub-card h3 a:focus-visible{outline:none}
+  .hub-card p{margin:0}
+  .meta{margin-top:auto!important;font-size:14px;color:var(--slate)}
+  .quick{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#fbefd6;color:var(--navy);font-weight:600;font-size:13px}
+  .countries{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .countries .hub-card{padding:20px 24px}
+  .group-sub{margin:-8px 0 16px;color:var(--slate)}
+  @media (max-width:600px){.group{margin-top:36px}.hub{grid-template-columns:1fr}}
+</style>
