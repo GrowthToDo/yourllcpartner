@@ -160,7 +160,7 @@ Keep your papers too. The IRS can charge $25,000 for failing to keep the records
 
 ## When you do not need us
 
-You can file Form 5472 yourself. The IRS publishes the form and its instructions. Use this list to gather your papers either way. If you are choosing a preparer, read [five questions to ask first](/resources/hire-us-llc-tax-preparer/).
+You can file Form 5472 yourself. The IRS publishes the form and its instructions. Use this list to gather your papers either way. If you are choosing a preparer, read [five questions to ask first](/resources/hire-us-llc-tax-preparer/). For quick answers on dates, penalties and costs, see the [foreign-owned LLC tax FAQ](/resources/foreign-owned-llc-tax-faq/).
 
 ## Common questions about LLC tax documents
 
