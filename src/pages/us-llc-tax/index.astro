@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { countries, COUNTRY_INDEX } from '../../data/countries';
+
+const title = 'US LLC Tax by Country: Form 5472 From Where You Live';
+const description = 'Own a US LLC and live outside the US? Pick your country: India, Canada, the UK, Spain or the UAE. Each page covers the US filing and what to check at home.';
+---
+<Base title={title} description={description} crumbs={[COUNTRY_INDEX]}>
+  <div class="wrap page-head">
+    <h1>US LLC tax by country</h1>
+    <p class="sub">Pick the country you live in. Each page covers the US filing for your LLC and what to check at home.</p>
+    <ul class="grid cols-2">
+      {countries.map((c) => (
+        <li class="card">
+          <p class="tag">{c.name}</p>
+          <h2 class="card-title">{c.title}</h2>
+          <p>{c.description}</p>
+          <a class="more" href={`/us-llc-tax/${c.slug}/`} aria-label={`Read the page for ${c.name}`}>Read the page</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <CtaBand />
+</Base>
+<style>
+  .card-title { font: 700 19px/1.3 var(--sans); }
+</style>

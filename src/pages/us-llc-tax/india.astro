@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import SourceNote from '../../components/SourceNote.astro';
+import CountryToc from '../../components/CountryToc.astro';
 import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
 import { services } from '../../data/services';
+import { country } from '../../data/countries';
 
 const f5472 = services.find((s) => s.slug === 'form-5472-filing')!;
 const f7004 = services.find((s) => s.slug === 'form-7004-extension')!;
@@ -13,12 +15,13 @@ const P7 = f7004.price;
 const P7O = f7004.offer ?? f7004.price;
 const gbp = (p: string) => Math.round(Number(p.replace('$', '')) / 1.25);
 
-const path = '/us-llc-tax/india/';
+const C = country('india');
+const path = C.path;
 const wa = waLink('Hi Gautham, I live in India and own a US LLC. It has __ owner(s) and was formed in __. Do I need Form 5472 for 2026?');
 const waTwo = waLink('Hi Gautham, I live in India and own a US LLC with __ other owner(s). I need help with Form 1065 for 2026.');
 
-const title = 'US LLC Annual Tax Filing for Owners Living in India';
-const description = 'Own a US LLC and live in India? We prepare and fax your yearly IRS forms. See the price, the 15 April 2027 date, and what your bank and CA may ask.';
+const title = C.title;
+const description = C.description;
 
 const questions = [
   'Was my money reported to RBI as an investment? Do I have a UIN, and is any report late?',
@@ -59,21 +62,23 @@ const timeline = [
 <Base
   title={title}
   description={description}
-  crumbs={[{ name: 'US LLC filing from India', href: path }]}
+  crumbs={C.crumbs}
   schema={schema}
 >
   <!-- HERO -->
-  <div class="wrap cp-hero">
+  <div class="wrap ctry-hero">
     <div>
       <h1>You run a US LLC from India. Here is its yearly US filing.</h1>
-      <p class="sub">If you alone own the LLC, that filing is usually <strong>Form 5472 with a pro forma Form 1120</strong>. For 2026 it is due by <strong>15 April 2027</strong>. You may have to file even with no sales, because the form looks at money between you and your LLC.</p>
-      <p class="cp-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      <div class="ctry-answer">
+        <p class="sub">If you alone own the LLC, that filing is usually <strong>Form 5472 with a pro forma Form 1120</strong>. For 2026 it is due by <strong>15 April 2027</strong>. You may have to file even with no sales, because the form looks at money between you and your LLC.</p>
+        <p class="ctry-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      </div>
       <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>{PO}</strong> for the first 27 LLCs to accept our quote, until 15 March 2027 at the latest. After that, {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} With loans, imports or payments to your other companies, it starts at $349. You see the final price in writing before you agree.</p>
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#price">See price and steps</a></div>
       <p class="micro">Gautham replies within two working days.</p>
       {SHOW_EXPERIENCE_LINE ? <p class="proof">{EXPERIENCE_LINE} <a href="/how-we-review/">See how we review a filing</a>.</p> : <p class="proof"><a href="/how-we-review/">See how we review a filing</a>.</p>}
     </div>
-    <aside class="card cp-glance" aria-label="The filing at a glance">
+    <aside class="card ctry-glance" aria-label="The filing at a glance">
       <p class="tag">At a glance</p>
       <dl>
         <div><dt>Forms</dt><dd>Form 5472 + pro forma Form 1120</dd></div>
@@ -87,17 +92,16 @@ const timeline = [
     </aside>
   </div>
 
-  <nav class="wrap cp-toc" aria-label="On this page">
-    <span>On this page</span>
-    <a href="#transfer">One transfer</a>
-    <a href="#irs">What the IRS wants</a>
-    <a href="#price">Price and steps</a>
-    <a href="#two-owners">Two owners</a>
-    <a href="#india-side">The India side</a>
-    <a href="#who">Who does what</a>
-    <a href="#january">January list</a>
-    <a href="#faq">Questions</a>
-  </nav>
+  <CountryToc items={[
+    ['#transfer', 'One transfer'],
+    ['#irs', 'What the IRS wants'],
+    ['#price', 'Price and steps'],
+    ['#two-owners', 'Two owners'],
+    ['#india-side', 'The India side'],
+    ['#who', 'Who does what'],
+    ['#january', 'January list'],
+    ['#faq', 'Questions'],
+  ]} />
 
   <!-- ONE TRANSFER -->
   <section id="transfer" class="cp-sec">
@@ -135,10 +139,10 @@ const timeline = [
         <div class="card cp-count">
           <h3>These usually count</h3>
           <ul>
-            <li><span class="cp-ico in" aria-hidden="true">↓</span>Money you put into the LLC, like the $2,000 above</li>
-            <li><span class="cp-ico out" aria-hidden="true">↑</span>Money you took out, including a transfer to your own account in India</li>
-            <li><span class="cp-ico set" aria-hidden="true">✎</span>What was paid in 2026 to set the LLC up</li>
-            <li><span class="cp-ico loan" aria-hidden="true">⇄</span>Loans between you and the LLC, including an old one that is still unpaid</li>
+            <li><span class="cp-ico in" aria-hidden="true" data-i="↓"></span>Money you put into the LLC, like the $2,000 above</li>
+            <li><span class="cp-ico out" aria-hidden="true" data-i="↑"></span>Money you took out, including a transfer to your own account in India</li>
+            <li><span class="cp-ico set" aria-hidden="true" data-i="✎"></span>What was paid in 2026 to set the LLC up</li>
+            <li><span class="cp-ico loan" aria-hidden="true" data-i="⇄"></span>Loans between you and the LLC, including an old one that is still unpaid</li>
           </ul>
         </div>
       </div>
@@ -146,7 +150,7 @@ const timeline = [
 
       <h3 class="cp-h3">Which form, and do you have to file?</h3>
       <figure class="cp-fig">
-        <div class="cp-decide" role="img" aria-label="Decision chart. If you alone own the LLC: if in 2026 money moved between you and the LLC, you paid to set it up, or a loan was open, you file Form 5472 with a pro forma Form 1120 by 15 April 2027; if none of that happened there may be nothing to report, so take the free filing check. If two or more people own it, the LLC usually files Form 1065 by 15 March 2027.">
+        <div class="cp-decide ctry-flat" role="img" aria-label="Decision chart. If you alone own the LLC: if in 2026 money moved between you and the LLC, you paid to set it up, or a loan was open, you file Form 5472 with a pro forma Form 1120 by 15 April 2027; if none of that happened there may be nothing to report, so take the free filing check. If two or more people own it, the LLC usually files Form 1065 by 15 March 2027.">
           <div class="cp-q">Who owns the LLC?</div>
           <div class="cp-branches">
             <div class="cp-branch">
@@ -444,19 +448,6 @@ const timeline = [
 </Base>
 
 <style is:global>
-  .cp-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:32px;padding-bottom:48px}
-  .cp-hero p{margin-top:16px}
-  .cp-hero .sub{margin-top:20px}
-  .cp-two{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
-  .cp-glance{position:sticky;top:96px}
-  .cp-glance dl{margin:6px 0 0;display:grid;gap:0}
-  .cp-glance dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .cp-glance dt{font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-  .cp-glance dd{margin:0;color:var(--ink);font-size:16px}
-  .cp-toc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px;border-block:1px solid var(--line);font-size:14px}
-  .cp-toc span{font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
-  .cp-toc a{font-weight:700;text-decoration:none}
-  .cp-toc a:hover{text-decoration:underline}
   .cp-sec{padding:72px 0}
   .cp-sec .lead{max-width:62ch}
   .cp-sec p+p{margin-top:14px}
@@ -591,15 +582,12 @@ const timeline = [
     .cp-steps li:not(:last-child)::after,.cp-rbi li:not(:last-child)::after{display:none}
   }
   @media (max-width:860px){
-    .cp-hero,.cp-cols,.cp-branches,.cp-prices,.cp-three,.cp-lanes,.cp-readers{grid-template-columns:minmax(0,1fr)}
-    .cp-hero{gap:28px}
-    .cp-glance{position:static}
+    .cp-cols,.cp-branches,.cp-prices,.cp-three,.cp-lanes,.cp-readers{grid-template-columns:minmax(0,1fr)}
     .cp-sec{padding:52px 0}
     .cp-yn{grid-template-columns:minmax(0,1fr)}
     .cp-flow svg{width:60px;height:12px;margin:26px 0;transform:rotate(90deg)}
     .cp-node{min-width:0;width:100%}
     .cp-readers::before{display:none}
-    .cp-glance dl div{grid-template-columns:96px 1fr}
   }
 
   @media print{

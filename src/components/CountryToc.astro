@@ -1,0 +1,74 @@
+---
+// "On this page" wayfinding for the country pages (design review D-14).
+// Desktop: sticky strip, the section in view is underlined. Phone: sticky one-line
+// "On this page: [section]" that opens a list with 44 px rows. Without JavaScript the
+// plain list of links shows, as before. Also renders the bottom-left back-to-top link.
+import '../styles/country.css';
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<nav class="ctry-toc" aria-label="On this page" data-ctry-toc>
+  <div class="wrap ctry-toc-in">
+    <span class="ctry-toc-label" id="ctry-toc-label">On this page</span>
+    <button type="button" class="ctry-toc-btn" aria-expanded="false" aria-controls="ctry-toc-list" aria-describedby="ctry-toc-label" hidden>
+      <span class="ctry-toc-cur" data-cur></span>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="ctry-toc-list" id="ctry-toc-list">
+      {items.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </div>
+</nav>
+<a class="ctry-top" href="#main" data-ctry-top><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</a>
+
+<script is:inline>
+  (function () {
+    // The sections come after this script in the page, so wait for the whole document.
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+    function init() {
+    var nav = document.querySelector('[data-ctry-toc]');
+    if (!nav) return;
+    var root = document.documentElement;
+    var head = document.querySelector('.site-head');
+    var row = nav.querySelector('.ctry-toc-in');
+    var btn = nav.querySelector('.ctry-toc-btn');
+    var cur = nav.querySelector('[data-cur]');
+    var top = document.querySelector('[data-ctry-top]');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('.ctry-toc-list a'));
+    var secs = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+    nav.classList.add('js');
+    btn.hidden = false;
+    var pad = 150;
+
+    function measure() {
+      var h = head ? head.getBoundingClientRect().height : 0;
+      root.style.setProperty('--ctry-head', h + 'px');
+      pad = Math.round(h + row.getBoundingClientRect().height + 12);
+      root.style.scrollPaddingTop = pad + 'px';
+    }
+    function update() {
+      var idx = -1;
+      for (var i = 0; i < secs.length; i++) if (secs[i] && secs[i].getBoundingClientRect().top <= pad + 8) idx = i;
+      links.forEach(function (a, i) { if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      cur.textContent = links[idx < 0 ? 0 : idx].textContent;
+      if (top) top.classList.toggle('show', nav.getBoundingClientRect().top <= (head ? head.getBoundingClientRect().height : 0) + 1 && window.scrollY > 400);
+    }
+    function close() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function () {
+      var open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    links.forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
+
+    var ticking = false;
+    function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); update(); });
+    measure();
+    update();
+    }
+  })();
+</script>
