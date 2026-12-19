@@ -1,9 +1,13 @@
 ---
 import { RATES, YEARS } from '../data/exchange-rates';
 ---
-<div class="conv">
+<div class="conv tool">
   <noscript><p>Turn on JavaScript to use the converter. The full rate table is below, and you can do the division by hand.</p></noscript>
   <div id="fx" hidden>
+    <label class="fx-amount"><span id="fx-label">Amount</span>
+      <input id="fx-amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fx-hint">
+    </label>
+    <p class="hint" id="fx-hint">Use a dot or a comma for decimals: 2,500.75 or 2.500,75.</p>
     <div class="fields">
       <label>Currency
         <select id="fx-cur">{RATES.map(([country, currency], i) => <option value={i} selected={country === 'India'}>{country} ({currency})</option>)}</select>
@@ -11,59 +15,94 @@ import { RATES, YEARS } from '../data/exchange-rates';
       <label>Tax year
         <select id="fx-year">{YEARS.map((y, i) => <option value={i}>{y}</option>)}</select>
       </label>
-      <label>Direction
-        <select id="fx-dir">
-          <option value="to">Foreign currency to U.S. dollars</option>
-          <option value="from">U.S. dollars to foreign currency</option>
-        </select>
-      </label>
-      <label><span id="fx-label">Amount</span>
-        <input id="fx-amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fx-hint">
-      </label>
     </div>
-    <p class="hint" id="fx-hint">Use a dot for decimals. Commas as thousands separators are fine.</p>
-    <div class="out" role="status"><p class="q" id="fx-result"></p><p class="hint" id="fx-math"></p></div>
+    <div class="dir">
+      <p id="fx-dir-text"></p>
+      <button type="button" class="btn small secondary" id="fx-swap" aria-describedby="fx-dir-text"><span aria-hidden="true">⇄</span> Swap direction</button>
+    </div>
+    <div class="out tool-result">
+      <p class="tool-total" id="fx-result" role="status"></p>
+      <p class="hint" id="fx-math"></p>
+      <div class="tool-actions" id="fx-actions" hidden>
+        <button type="button" class="btn small secondary" id="fx-copy">Copy result</button>
+        <button type="button" class="btn small secondary" id="fx-add" hidden>Add to schedule</button>
+        <p class="hint" id="fx-said" role="status"></p>
+      </div>
+    </div>
   </div>
 </div>
 <script>
   import { RATES, YEARS } from '../data/exchange-rates';
   import { parseAmount } from '../data/rate-schedule';
+  import { setFieldError, clearFieldErrors } from '../scripts/field-error';
   const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const root = el('fx');
   const cur = el<HTMLSelectElement>('fx-cur');
   const year = el<HTMLSelectElement>('fx-year');
-  const dir = el<HTMLSelectElement>('fx-dir');
   const amount = el<HTMLInputElement>('fx-amount');
+  // Foreign currency to U.S. dollars unless swapped.
+  let toUsd = true;
+  // The schedule builder on the same page, if there is one, takes a converted row ("Add to schedule").
+  const hasSchedule = !!document.getElementById('rs');
   const money = (n: number) => (n > 0 && n < 0.005 ? 'less than 0.01' : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  let copyText = '';
   function update() {
     const [country, currency, ...rates] = RATES[Number(cur.value)];
     const rate = rates[Number(year.value)];
-    const toUsd = dir.value === 'to';
     const name = `${country} ${currency}`;
     el('fx-label').textContent = `Amount in ${toUsd ? name : 'U.S. dollars'}`;
+    el('fx-dir-text').textContent = toUsd ? `${name} to U.S. dollars` : `U.S. dollars to ${name}`;
     const raw = amount.value.trim();
     const n = parseAmount(raw);
-    const ok = !Number.isNaN(n);
-    amount.setAttribute('aria-invalid', String(raw !== '' && !ok));
-    let result = 'Enter an amount to convert.';
+    const ok = raw !== '' && !Number.isNaN(n);
+    clearFieldErrors(root);
+    if (raw && !ok) setFieldError(amount, 'Enter a number such as 2500, 2,500.75 or 2.500,75.');
     let math = `IRS ${YEARS[Number(year.value)]} rate for ${name}: ${rate} per 1 U.S. dollar.`;
-    if (raw && !ok) result = 'Enter a number such as 2500 or 2,500.75.';
-    else if (raw) {
+    const result = el('fx-result');
+    if (ok) {
       const value = money(toUsd ? n / Number(rate) : n * Number(rate));
-      result = toUsd ? `${value} U.S. dollars` : `${value} (${name})`;
+      result.textContent = toUsd ? `${value} U.S. dollars` : `${value} (${name})`;
       math = `${n.toLocaleString('en-US', { maximumFractionDigits: 20 })} ${toUsd ? 'divided' : 'multiplied'} by ${rate}. ${math}`;
+      copyText = `${n.toLocaleString('en-US', { maximumFractionDigits: 20 })} ${toUsd ? name : 'U.S. dollars'} = ${result.textContent}\n${math}`;
+    } else {
+      // Empty state: a grey dash, not a result.
+      result.innerHTML = '<span aria-hidden="true">–</span><span class="sr-only">No amount yet.</span>';
     }
-    el('fx-result').textContent = result;
+    result.classList.toggle('empty', !ok);
     el('fx-math').textContent = math;
+    el('fx-actions').hidden = !ok;
+    el('fx-add').hidden = !(ok && toUsd && hasSchedule);
+    el('fx-said').textContent = '';
   }
-  for (const c of [cur, year, dir, amount]) c.addEventListener('input', update);
+  for (const c of [cur, year, amount]) c.addEventListener('input', update);
+  el('fx-swap').addEventListener('click', () => { toUsd = !toUsd; update(); });
+  el('fx-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      el('fx-said').textContent = 'Copied.';
+    } catch {
+      el('fx-said').textContent = 'Your browser blocked copying. Select the result and copy it by hand.';
+    }
+  });
+  el('fx-add').addEventListener('click', () => {
+    const amountValue = parseAmount(amount.value);
+    if (Number.isNaN(amountValue)) return;
+    document.dispatchEvent(new CustomEvent('fx:add', { detail: { amount: amountValue, cur: Number(cur.value), year: YEARS[Number(year.value)] } }));
+  });
   el('fx').hidden = false;
   update();
 </script>
 <style>
-  .conv{max-width:640px;margin-top:32px;border:1px solid var(--line);border-radius:12px;padding:24px}
-  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .conv{max-width:640px}
+  .fx-amount{margin:0}
+  .fx-amount input{font-size:22px;padding:12px 14px}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
   label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:15px}
   select,input{width:100%;min-width:0;font:600 16px var(--sans);color:var(--ink);background:#fff;border:1px solid #9aa6b8;border-radius:10px;padding:11px 12px}
-  .out{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-  @media (max-width:560px){.conv{padding:18px 14px}.fields{grid-template-columns:minmax(0,1fr)}}
+  .dir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:16px}
+  .dir p{font-weight:700;color:var(--navy);font-size:15px}
+  .out p.tool-total{margin-top:0}
+  #fx-result.empty{color:#8b95a6}
+  #fx-said{flex-basis:100%;margin:0}
+  #fx-swap{gap:6px}
 </style>

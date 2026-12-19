@@ -62,7 +62,8 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   },
 ];
 ---
-<div class="rc" id="rc">
+<div class="rc" id="rc" data-print-tool>
+  <div class="rc-ticks">
   {groups.map((g) => (
     <fieldset>
       <legend>{g.title}</legend>
@@ -76,6 +77,7 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
     </fieldset>
   ))}
   <noscript><p class="notice">Turn on JavaScript to see results for your ticks. You can still read the list of transaction types below.</p></noscript>
+  </div>
   <div class="rc-res" id="rc-res" hidden>
     <h2 class="q" aria-live="polite"></h2>
     <p class="lead-line"></p>
@@ -92,7 +94,7 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
       <button type="button" class="btn secondary">Copy list and notes</button>
       <p class="status micro" role="status"></p>
     </div>
-    <a class="btn" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a>
+    <a class="btn" id="rc-wa" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a>
     <p class="micro">Do not send documents or ID numbers in a message.</p>
   </div>
   <a class="rc-jump" href="#rc-res" hidden>See my result (<span>0</span> ticked) <span aria-hidden="true">↓</span></a>
@@ -100,6 +102,7 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
 
 <script>
   import { preparerSummary } from '../data/f5472';
+  import { waLink } from '../config';
   const root = document.getElementById('rc')!;
   const res = root.querySelector<HTMLElement>('.rc-res')!;
   const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
@@ -135,11 +138,13 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
       group.hidden = !rows.length;
       if (kind === 'likely') likely = rows.length;
     }
+    // Before any tick: a neutral empty state, not a verdict (D-10).
     const [title, text] = likely
       ? ['You likely have reportable transactions', 'A foreign-owned disregarded LLC with a reportable transaction with a related party generally files Form 5472. Have a preparer confirm the list.']
       : ticked.length
         ? ['Your answers need a closer look', 'Ask a tax professional about the items below before you decide anything.']
-        : ['This needs a closer look', 'Nothing is ticked, so this check cannot give you an answer. It does not mean you have nothing to file. Think about formation costs and bills you paid yourself, then ask a tax professional.'];
+        : ['Tick what happened. Your list appears here.', 'Nothing is ticked, so this check cannot give you an answer. It does not mean you have nothing to file. Think about formation costs and bills you paid yourself, then ask a tax professional.'];
+    res.classList.toggle('empty', !ticked.length);
     const h = res.querySelector('h2')!;
     if (h.textContent !== title) h.textContent = title;
     res.querySelector('.lead-line')!.textContent = text;
@@ -148,6 +153,11 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
       label: b.nextElementSibling!.textContent!, where: b.dataset.where, rule: b.dataset.rule!,
     }));
     handoff.hidden = !ticked.length;
+    // O-7 (owner, 2026-12-19): the WhatsApp message lists the ticked item names only. Never amounts or notes.
+    const wa = res.querySelector<HTMLAnchorElement>('#rc-wa')!;
+    wa.href = waLink(ticked.length
+      ? `Hi Gautham, my checker list: ${ticked.map((b) => b.nextElementSibling!.textContent!.trim()).join('; ')}`
+      : 'I used the Form 5472 transaction checker. Can you help me review my LLC?');
     list.value = preparerSummary(pick('likely'), pick('ask'));
     status.textContent = '';
   }
@@ -183,6 +193,12 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
 
 <style>
   .rc { max-width: 760px; margin-top: 32px; }
+  /* Desktop (D-10): ticks on the left, the result panel sticky on the right. */
+  @media (min-width: 861px) {
+    .rc { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 32px; align-items: start; }
+    .rc-res { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; }
+    #rc-list { height: 200px; }
+  }
   fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 12px; margin: 0 0 20px; min-width: 0; }
   legend { font-weight: 700; color: var(--navy); padding: 0 6px; }
   .hint { margin: 4px 0; font-size: 14px; }
@@ -195,6 +211,9 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   .rc-res :global(li p) { color: var(--slate); margin-top: 4px; font-size: 16px; }
   .rc-res :global(li p.micro) { font-size: 13px; }
   .rc-res .btn { margin-top: 24px; }
+  .rc-res.empty { border: 2px dashed #9aa6b8; }
+  .rc-res.empty h2 { font: 700 19px/1.35 var(--sans); color: var(--navy); }
+  .rc-res.empty .lead-line { color: var(--slate); font-size: 15px; margin-top: 8px; }
   .handoff p { margin-top: 8px; }
   .handoff label { padding: 12px 0 4px; font-weight: 700; }
   #rc-list { background: var(--mist); }

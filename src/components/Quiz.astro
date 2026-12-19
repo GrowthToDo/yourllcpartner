@@ -1,4 +1,4 @@
-<div class="quiz" id="quiz" aria-live="polite"><noscript>Turn on JavaScript to use the check.</noscript></div>
+<div class="quiz tool" id="quiz" aria-live="polite" data-print-tool><noscript>Turn on JavaScript to use the check.</noscript></div>
 <script>
   import { waLink, WA_NUMBER } from '../config';
   const Q: [string, string?, number?][] = [
@@ -11,15 +11,17 @@
     ['Has the IRS sent you a letter or penalty notice about this LLC?'],
   ];
   const R: Record<string, string[]> = {
-    owners: ['This check covers single-owner LLCs only', 'An LLC with more than one owner usually files a partnership return (Form 1065). Ask a tax professional whether anything else applies. <a href="/services/form-1065-filing/">See Form 1065 filing</a>.'],
+    owners: ['This check covers single-owner LLCs only', 'An LLC with more than one owner usually files a partnership return (Form 1065). Ask a tax professional whether anything else applies. <a href="/services/form-1065-filing/">See Form 1065 filing</a>.', 'Hi Gautham, I did the Form 5472 check. My LLC has more than one owner. Can I get a written quote for Form 1065 and the K-1s?', 'We prepare Form 1065 and the K-1s for multi-member LLCs. Message us for a written quote.'],
     usperson: ['This service is not the right fit', 'US citizens and residents follow different rules. Ask a CPA or EA.'],
     notice: ['See a CPA or EA about the letter', 'We do not handle IRS letters or penalties. Do not wait: letters can carry deadlines.'],
-    late: ['See a CPA or EA about the earlier year', 'We file the coming season only and do not handle missed years.'],
+    late: ['See a CPA or EA about the earlier year', 'We file the coming season only and do not handle missed years.', 'Hi Gautham, I did the Form 5472 check. I missed an earlier year. Can I book my 2026 filing with you?', 'We file for tax year 2026 only. You can still book your 2026 filing with us; a US CPA or EA handles the earlier years.'],
     corp: ['This service is not the right fit', 'An LLC taxed as a corporation files a full return. Ask a CPA or EA.'],
     usoffice: ['Your case needs a CPA or EA', 'A US office or staff can change what you must file.'],
     ask: ['Ask us before you decide', 'One of your answers needs a closer look. Formation costs and payments made for the LLC are easy to miss.', 'I did the Form 5472 check and my result needs a closer look. Can you help?'],
     likely: ['Your LLC likely needs Form 5472 for 2026', 'For a calendar year it is due 15 April 2027. Contact us to get your price and reserve your place.', 'I did the Form 5472 check. My LLC likely needs the 2026 filing. What is the next step?'],
   };
+  // Tone band per outcome (D-49): go = likely needs the filing, ask = needs a closer look, refer = outside this check.
+  const TONE: Record<string, string> = { likely: 'go', ask: 'ask' };
   const screen = (a: string[]) => {
     if (a[0] === 'n') return 'owners';
     if (a[1] === 'y') return 'usperson';
@@ -50,26 +52,34 @@
   };
   const box = document.getElementById('quiz')!;
   const ans: string[] = [];
+  // The answer taken back with Back, marked when its question shows again (D-64).
+  let prev: string | undefined;
   let counted = false;
+  const opt = (v: string) =>
+    `<button class="opt${prev === v ? ' chosen' : ''}" data-v="${v}">${WORD[v]}${prev === v ? '<span class="sr-only">, your earlier answer</span>' : ''}</button>`;
   function render(focus = false) {
     const n = ans.length, done = n === Q.length || settled(ans);
     let h = `<div class="meta">${done ? 'Your result' : `Question ${n + 1} of ${Q.length}`}</div><div class="bar"><i style="width:${done ? 100 : (n / Q.length) * 100}%"></i></div>`;
     if (!done) {
       const [q, hint, unsure] = Q[n];
-      h += `<p class="q" id="qt" tabindex="-1">${q}</p>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts"><button class="opt" data-v="y">Yes</button><button class="opt" data-v="n">No</button>${unsure ? '<button class="opt" data-v="u">Not sure</button>' : ''}</div>`;
+      h += `<p class="q" id="qt" tabindex="-1">${q}</p>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts">${opt('y')}${opt('n')}${unsure ? opt('u') : ''}</div>`;
+      if (prev) h += '<p class="hint prev-note">Your earlier answer is marked.</p>';
       if (n) h += '<button class="link" data-back>Back</button>';
     } else {
       // Count the finish only. Answers and result stay in the browser.
       if (!counted) { counted = true; (window as any).gtag?.('event', 'check_complete'); }
-      const [title, text, msg] = R[screen(ans)];
-      h += `<div class="res"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p>`;
-      if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
-      h += '<p><a href="/tools/form-5472-reportable-transactions/">List your reportable transactions</a> or <a href="/tools/llc-tax-deadlines/">add the deadline to your calendar</a>.</p>';
+      const key = screen(ans);
+      // O-5 (owner, 2026-12-19): owners and late results also get WhatsApp, with their own sentence.
+      const [title, text, msg, lead] = R[key];
+      h += `<div class="res" data-tone="${TONE[key] ?? 'refer'}"><div class="res-band"><h2 class="q" id="qt" tabindex="-1">${title}</h2><p>${text}</p></div>`;
+      if (msg) h += `<div class="res-cta">${lead ? `<p class="res-lead">${lead}</p>` : ''}<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Gautham replies within two working days. Do not send documents or ID numbers in a message.</p></div>`;
+      h += '<div class="res-more"><p><a href="/tools/form-5472-reportable-transactions/">List your reportable transactions</a> or <a href="/tools/llc-tax-deadlines/">add the deadline to your calendar</a>.</p>';
       if (msg) h += '<p>Paying someone to file? Read <a href="/resources/hire-us-llc-tax-preparer/">five questions to ask first</a>.</p>';
       h += `<details><summary>Your answers and why we asked</summary><ol>${Q.slice(0, ans.length).map(([q], i) => `<li>${q} <strong>${WORD[ans[i]]}</strong>. ${WHY[i]}</li>`).join('')}</ol></details>`;
-      h += '<button class="link" data-copy>Copy my answers and result</button><p role="status"></p></div><button class="link" data-back>Change my last answer</button>';
+      h += '<button class="link" data-copy>Copy my answers and result</button><p role="status"></p></div></div><button class="link" data-back>Change my last answer</button>';
     }
     box.innerHTML = h;
+    box.classList.toggle('done', done);
     if (focus) document.getElementById('qt')!.focus({ preventScroll: true });
   }
   box.addEventListener('click', (e) => {
@@ -83,8 +93,36 @@
       );
       return;
     }
-    if (b.hasAttribute('data-back')) ans.pop(); else ans.push(b.dataset.v!);
+    if (b.hasAttribute('data-back')) prev = ans.pop();
+    else { ans.push(b.dataset.v!); prev = undefined; }
     render(true);
   });
+  // Printing the result shows the answers too (D-67).
+  addEventListener('beforeprint', () => box.querySelectorAll('details').forEach((d) => (d.open = true)));
   render();
 </script>
+<style is:global>
+  #quiz .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  #quiz .opt { min-height: 52px; }
+  #quiz .opt.chosen { border-color: var(--navy); background: var(--mist); }
+  #quiz .prev-note { font-size: 14px; margin-top: 10px; }
+  #quiz .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #quiz .res-band { margin: 0 -28px; padding: 18px 28px 20px; border-left: 6px solid var(--slate); background: var(--mist); }
+  #quiz .res[data-tone='go'] .res-band { border-left-color: var(--gold); background: #fdf5e3; }
+  #quiz .res[data-tone='ask'] .res-band { border-left-color: var(--navy-600); background: #eef2f8; }
+  #quiz .res-band p { color: var(--ink); }
+  #quiz .res-cta p { font-size: 15px; }
+  #quiz .res-cta p.res-lead { font-size: 16px; color: var(--ink); margin-top: 16px; }
+  #quiz .res-more { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  #quiz .res-more p:first-child { margin-top: 0; }
+  #quiz .res-more details { margin-top: 12px; color: var(--slate); }
+  #quiz .res-more summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  #quiz .res-more ol { padding-left: 20px; }
+  #quiz .res-more li { margin-top: 8px; }
+  #quiz .res-more .link { margin-top: 14px; }
+  @media (max-width: 860px) {
+    #quiz .res-band { margin: 0 -18px; padding: 16px 18px 18px; }
+    /* Room under "Change my last answer" so the chat launcher does not sit on it. */
+    #quiz.done { padding-bottom: 88px; }
+  }
+</style>

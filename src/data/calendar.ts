@@ -21,6 +21,18 @@ const esc = (s: string) => s.replace(/([\;,])/g, '\\$1');
 // RFC 5545 asks for lines of at most 75 octets; all text here is ASCII.
 const fold = (line: string) => line.replace(/(.{74})(?=.)/g, '$1\r\n ');
 
+const NOTE_END = 'Check the official source before you rely on this date.';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "2027-04-15" as "15 April 2027". */
+export const longDate = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+
+/** A Google Calendar "add event" link for one all-day date. Same title and note as the calendar file. */
+export const googleLink = (d: Deadline) =>
+  'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE', text: `Due: ${d.name}`, dates: `${day(d.date)}/${day(next(d.date))}`, details: `${d.note} ${NOTE_END}`,
+  }).toString();
+
 /** All-day events with a reminder 14 days ahead. */
 export function toIcs(items: Deadline[], withExtended = false): string {
   const events = items.flatMap((d) => [
@@ -34,7 +46,7 @@ export function toIcs(items: Deadline[], withExtended = false): string {
     ...events.flatMap((e) => [
       'BEGIN:VEVENT', `UID:${e.uid}-2027@yourllcpartner.com`, 'DTSTAMP:20261212T000000Z',
       `DTSTART;VALUE=DATE:${day(e.date)}`, `DTEND;VALUE=DATE:${day(next(e.date))}`,
-      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(`${e.note} Check the official source before you rely on this date.`)}`,
+      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(`${e.note} ${NOTE_END}`)}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'TRIGGER:-P14D', 'END:VALARM',
       'END:VEVENT',
     ]),

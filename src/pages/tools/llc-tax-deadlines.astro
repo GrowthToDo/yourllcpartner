@@ -8,15 +8,6 @@ import MidCta from '../../components/MidCta.astro';
 import Faq from '../../components/Faq.astro';
 import { S } from '../../data/sources';
 const CHECKED = '19 December 2026';
-const rows = [
-  ['Form 1065 (multi-member LLC)', '15 March 2027', 'Form 7004'],
-  ['Form 5472 with pro forma 1120', '15 April 2027', 'Form 7004, by fax or mail'],
-  ['Form 1040-NR, with wages subject to US withholding or a US office', '15 April 2027', 'Form 4868'],
-  ['Form 1040-NR, all other cases', '15 June 2027', 'Form 4868'],
-  ['Delaware corporation annual report and franchise tax', '1 March 2027', 'Not covered here'],
-  ['Delaware LLC annual tax ($400)', '1 June 2027', 'Not covered here'],
-  ['Wyoming LLC annual report', 'First day of your anniversary month', 'Not covered here'],
-];
 const description = 'LLC tax filing deadlines for 2027: Form 1065 on 15 March, Form 5472 and 1040-NR on 15 April, plus Delaware and Wyoming dates. Calendar file included.';
 const faqs: [string, string][] = [
   ['What is the extended deadline for an LLC tax return?', 'Form 7004 generally gives six months. For calendar year 2026 that is 15 September 2027 for Form 1065 and 15 October 2027 for Form 5472 with the pro forma 1120. File Form 7004 by the regular due date. The extension is for filing, not for paying any tax due.'],
@@ -29,19 +20,10 @@ const schema = [{
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="LLC Tax Filing Deadlines for 2027" description={description} schema={schema} crumbs={[{ name: 'LLC tax deadlines', href: '/tools/llc-tax-deadlines/' }]}>
+<Base title="LLC Tax Filing Deadlines for 2027" description={description} schema={schema} crumbs={[{ name: 'LLC tax filing deadlines 2027', href: '/tools/llc-tax-deadlines/' }]}>
   <div class="wrap page-head">
     <h1>LLC tax filing deadlines 2027 for non-US owners</h1>
     <p class="sub"><strong>A foreign-owned single-member LLC files Form 5472 with a pro forma 1120 by 15 April 2027. A multi-member LLC files Form 1065 by 15 March 2027.</strong> Federal dates are for tax year 2026 on a calendar year. Pick the ones that apply and add them to your calendar.</p>
-    <div class="table dl-table"><table role="table">
-      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Filing</th><th scope="col" role="columnheader">Due</th><th scope="col" role="columnheader">For more time</th></tr></thead>
-      <tbody role="rowgroup">{rows.map((r) => <tr role="row"><th scope="row" role="rowheader">{r[0]}</th><td role="cell" class="dl-due" data-label="Due">{r[1]}</td><td role="cell" data-label="For more time">{r[2]}</td></tr>)}</tbody>
-    </table></div>
-
-    <div class="prose">
-      <h2>Add your deadlines to your calendar</h2>
-      <p>The file is made in your browser. Each date is an all-day event with a reminder 14 days before. Nothing is sent or saved.</p>
-    </div>
     <DeadlineCalendar />
     <MidCta label="Next step" title="Next step: get your filing done before the date" text="Tell us your LLC type and we tell you what we file and by when. Gautham replies on WhatsApp within two working days." wa={waLink('Hi Gautham, I used your LLC tax deadlines tool. My US LLC has __ owner(s). What do you file for 2026, and by when?')} link={['See prices', '/pricing/']} />
 
@@ -60,7 +42,7 @@ const schema = [{
       <p>It depends on how the LLC is taxed. One foreign owner and no corporation election: Form 5472 with pro forma 1120, 15 April 2027. Two or more owners taxed as a partnership: Form 1065, 15 March 2027. State fees and reports have their own dates.</p>
 
       <h2>What if a date falls on a weekend or holiday?</h2>
-      <p>A federal filing due on a Saturday, Sunday or legal holiday is on time on the next day that is none of these. The federal dates in the table all fall on weekdays.</p>
+      <p>A federal filing due on a Saturday, Sunday or legal holiday is on time on the next day that is none of these. The federal dates in the list all fall on weekdays.</p>
 
       <h2>Not sure which of these apply?</h2>
       <ul>
@@ -78,19 +60,3 @@ const schema = [{
   </div>
   <CtaBand />
 </Base>
-<style>
-  /* Phones: each filing becomes a stacked card with the due date easy to find; no sideways scroll. */
-  @media screen and (max-width:600px){
-    .dl-table{overflow:visible}
-    .dl-table table,.dl-table tbody,.dl-table tr,.dl-table th,.dl-table td{display:block;width:100%;min-width:0;box-sizing:border-box}
-    .dl-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-    .dl-table tr{border:1px solid var(--line);border-radius:10px;padding:4px 14px}
-    .dl-table tr+tr{margin-top:12px}
-    .dl-table tbody th,.dl-table td{padding:10px 0;border:0;border-bottom:1px solid var(--line)}
-    .dl-table tr>:last-child{border-bottom:0}
-    .dl-table tbody th{font-weight:700;color:var(--navy)}
-    .dl-table td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--slate)}
-    .dl-table td.dl-due{font-size:18px;font-weight:700;color:var(--navy)}
-    .dl-table td.dl-due::before{font-size:12px}
-  }
-</style>

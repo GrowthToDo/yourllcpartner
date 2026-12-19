@@ -1,10 +1,24 @@
 // Pure logic for the exchange rate converter and the schedule builder. No DOM.
 
-/** Plain digits or grouped digits (1,000,000 or 1,00,000). A decimal comma is rejected, not guessed. */
-export function parseAmount(raw: string): number {
+/**
+ * A typed amount as a plain decimal string ("1234.56"), or null.
+ * Dot decimals first: 2500, 2,500.75, 1,00,000 (a comma group never starts with a lone 0).
+ * Then comma decimals (D-66): 1234,56 and 1.234,56. "1,234" stays one thousand two hundred and thirty-four.
+ */
+export function normalizeAmount(raw: string): string | null {
   const s = raw.trim();
-  if (!/^((\d+|\d{1,3}(,\d{2,3})*,\d{3})(\.\d*)?|\.\d+)$/.test(s)) return NaN;
-  return Number(s.replace(/,/g, ''));
+  if (/^((\d+|[1-9]\d{0,2}(,\d{2,3})*,\d{3})(\.\d*)?|\.\d+)$/.test(s)) {
+    const t = s.replace(/,/g, '');
+    return t.startsWith('.') ? '0' + t : t.replace(/\.$/, '');
+  }
+  if (/^(\d+|[1-9]\d{0,2}(\.\d{3})+),\d+$/.test(s)) return s.replace(/\./g, '').replace(',', '.');
+  return null;
+}
+
+/** The typed amount as a number, NaN when it is not a number we accept (see normalizeAmount). */
+export function parseAmount(raw: string): number {
+  const t = normalizeAmount(raw);
+  return t === null ? NaN : Number(t);
 }
 
 export interface Line { description: string; amount: number }
