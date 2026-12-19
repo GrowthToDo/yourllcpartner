@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import DelawareCalculator from '../../components/DelawareCalculator.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
+import MidCta from '../../components/MidCta.astro';
 import Faq from '../../components/Faq.astro';
 
 const links: [string, string][] = [
@@ -39,6 +41,7 @@ const schema = [{
     <p class="sub"><strong>A Delaware LLC pays a flat $400 a year, due 1 June. A Delaware corporation pays the lower of two methods, from $175 up to $200,000, due 1 March.</strong></p>
     <p class="sub">For non-US founders who own a Delaware LLC or corporation. An LLC pays a flat $400. A corporation gets both methods side by side, with every step shown. Free, and your numbers stay in your browser. This is an estimate, not tax or legal advice.</p>
     <DelawareCalculator />
+    <MidCta label="Next step" title="Next step: your federal filing for 2026" text="Own a US LLC from outside the US? Ask us what it files with the IRS for 2026. Gautham replies on WhatsApp within two working days." wa={waLink('Hi Gautham, I used your Delaware tax calculator. I own a US LLC from outside the US. What do I file for 2026?')} link={['Take the free filing check', '/tools/do-i-need-to-file/']} />
 
     <h2>What is the franchise tax in Delaware?</h2>
     <p>It is a yearly charge for keeping a company registered in Delaware. A corporation pays franchise tax worked out from its shares, and files an annual report. An LLC pays a flat annual tax and files no annual report. The Division of Corporations also calls the LLC charge a franchise tax on some pages.</p>

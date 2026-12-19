@@ -3,18 +3,25 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Price from '../components/Price.astro';
 import { services } from '../data/services';
-import { OFFER_ON, OFFER_HEADLINE, OFFER_TERMS } from '../config';
+import { OFFER_ON, OFFER_HEADLINE, OFFER_TERMS, waLink } from '../config';
 const [main, ...others] = services;
+const relatedText = 'Hi Gautham, my US LLC has loans or dealings with my family or my other companies. Can you quote my 2026 Form 5472?';
+import TalkTo from '../components/TalkTo.astro';
 ---
 <Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004, Form 1065 and 1040-NR, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
     <h1>Clear prices, in writing, before you pay</h1>
     <p class="sub">For founders outside the US who own a US LLC.</p>
     {OFFER_ON && <p class="proof">{OFFER_HEADLINE}</p>}
-    <ul class="grid">
-      <li class="card"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><a class="more" href="/services/form-5472-filing/">What is included</a></li>
-      <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p></li>
-      {others.map((s) => <li class="card"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><a class="more" href={`/services/${s.slug}/`}>What is included</a></li>)}
+    <TalkTo />
+    <h2 class="group-label">Form 5472</h2>
+    <ul class="grid cols-2 grouped">
+      <li class="card"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><div class="card-act"><a class="btn" href={waLink(main.waText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+      <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p><div class="card-act"><a class="btn" href={waLink(relatedText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+    </ul>
+    <h2 class="group-label">Other filings</h2>
+    <ul class="grid grouped">
+      {others.map((s) => <li class="card"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Get a written quote</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
     </ul>
     <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR.</div>
   </div>
@@ -26,5 +33,15 @@ const [main, ...others] = services;
       <p>If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.</p>
     </div>
   </section>
-  <CtaBand />
+  <CtaBand
+    title="Get your price in writing"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and would like a written quote for my 2026 filing.')]}
+    secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
+<style>
+  .card-act { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .card-act .btn { align-self: stretch; text-align: center; justify-content: center; }
+  .card-act a.more { margin-top: 0; }
+</style>

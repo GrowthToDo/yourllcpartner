@@ -5,6 +5,31 @@ const json = JSON.stringify(chatData).replace(/</g, '\\u003c');
 ---
 <script type="application/json" id="ylp-chat-data" is:inline set:html={json} />
 <script is:inline src="/chat/ylp-chat.js" defer></script>
+<script is:inline>
+/* Phones: tuck the chat launcher while scrolling down and while the CTA band or footer is on screen. */
+(function () {
+  var mq = matchMedia('(max-width:40rem)');
+  var root = document.documentElement;
+  var lastY = scrollY, down = false, ends = 0;
+  function apply() { root.classList.toggle('ylp-chat-tuck', mq.matches && (down || ends > 0)); }
+  addEventListener('scroll', function () {
+    var y = scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    down = y > lastY && y > 200;
+    lastY = y;
+    apply();
+  }, { passive: true });
+  addEventListener('DOMContentLoaded', function () {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target._in = e.isIntersecting; });
+      ends = Array.prototype.filter.call(document.querySelectorAll('.cta,.site-foot'), function (n) { return n._in; }).length;
+      apply();
+    });
+    document.querySelectorAll('.cta,.site-foot').forEach(function (n) { io.observe(n); });
+  });
+})();
+</script>
 
 <style is:global>
 .ylp-chat{--c-brand:var(--navy);--c-hover:var(--navy-600);--c-soft:#e6ecf4;--c-surface:#fff;--c-alt:var(--mist);--c-line:var(--line);--c-text:var(--ink);--c-body:var(--slate);
@@ -89,6 +114,14 @@ html.ylp-chat-lock,html.ylp-chat-lock body{overflow:hidden}
 @media (max-width:40rem){
   body:has(#consent:not([hidden])) .ylp-chat[data-open="false"]{display:none}
 }
+/* phones: smaller launcher; it steps aside while the reader scrolls down and over the CTA band or footer,
+   which already carry WhatsApp (design review D-16) */
+@media (max-width:40rem){
+  .ylp-chat__launcher{width:48px;height:48px}
+  .ylp-chat[data-open="false"]{transition:opacity .2s ease,transform .2s ease}
+  html.ylp-chat-tuck .ylp-chat[data-open="false"]{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}
+}
+@media (max-width:40rem) and (prefers-reduced-motion:reduce){.ylp-chat[data-open="false"]{transition:none}}
 @media (pointer:coarse){
   .ylp-chat__chip,.ylp-chat__cta{min-height:44px}
   .ylp-chat__close,.ylp-chat__send{width:44px;height:44px}

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../config';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, waLink } from '../config';
 const checks = [
   'You are the only owner, and whether you are a US person.',
   'Whether the LLC chose to be taxed as a corporation.',
@@ -37,5 +37,10 @@ const checks = [
     </ul>
     <p>Comparing preparers? Here are <a href="/resources/hire-us-llc-tax-preparer/">five questions to ask any preparer</a>, with our own answers.</p>
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Questions about your LLC’s filing?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')]}
+    secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import MidCta from '../../components/MidCta.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
 import { services } from '../../data/services';
@@ -377,6 +378,7 @@ const offAxis = [
       </ul>
       <p class="cpu-gap">More US dates are in our <a href="/tools/llc-tax-deadlines/">LLC tax deadlines tool</a>.</p>
       <p class="cpu-gap">So the UK return that may hold your February payment is due before the US filing that reports it. Give your UK accountant the date of every payment.</p>
+      <MidCta title="Want us to do the US side?" text="We prepare your 2026 Form 5472 while your UK accountant handles HMRC. Gautham replies on WhatsApp within two working days." wa={wa} link={['See the price', '#price']} />
     </div>
   </section>
 
@@ -533,8 +535,8 @@ const offAxis = [
       <div class="cpu-print-bar">
         <p>Print the one-page sheet, or copy the eleven questions into a message. Most have short answers. Ask the ones that apply.</p>
         <div class="cpu-btns">
-          <button type="button" class="btn small" id="cpu-print">Print the sheet</button>
-          <button type="button" class="btn small" id="cpu-copy">Copy the questions</button>
+          <button type="button" class="btn small secondary" id="cpu-print">Print the sheet</button>
+          <button type="button" class="btn small secondary" id="cpu-copy">Copy the questions</button>
         </div>
       </div>
       <p class="micro" id="cpu-status" role="status" aria-live="polite">Copy and send them as they are.</p>

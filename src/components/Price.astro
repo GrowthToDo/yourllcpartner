@@ -2,9 +2,24 @@
 import { OFFER_ON } from '../config';
 import type { Service } from '../data/services';
 const { s } = Astro.props as { s: Service };
-const show = (v: string) => `${s.flat ? '' : 'From '}${v}${s.suffix ? ' ' + s.suffix : ''}`;
+const from = s.flat ? '' : 'From ';
+const sfx = s.suffix ? ' ' + s.suffix : '';
+const show = (v: string) => `${from}${v}${sfx}`;
 const offer = OFFER_ON ? s.offer : undefined;
 ---
-{offer && <p class="was">Price after the offer: <s>{show(s.price)}</s></p>}
-<div class="price">{show(offer ?? s.price)}</div>
-{offer && <p class="tag">Offer price, first 27 LLCs</p>}
+{offer ? (
+  <div class="offer">
+    <p class="pill">Launch offer · first 27 LLCs</p>
+    <div class="price">{from}<s class="old"><span class="sr">Regular price </span>{s.price}</s> <span class="sr">Offer price </span>{offer}{sfx}</div>
+    <p class="after">{show(s.price)} after the offer ends.</p>
+  </div>
+) : (
+  <div class="price">{show(s.price)}</div>
+)}
+<style>
+  .offer { margin-bottom: 4px; }
+  .pill { display: inline-block; margin: 0 0 8px; padding: 4px 12px; border-radius: 999px; background: #fbefd6; color: var(--gold-text); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+  .old { font-size: .62em; font-weight: 400; color: var(--slate); margin-right: 6px; text-decoration-thickness: 2px; }
+  .after { margin: 4px 0 0; font-size: 14px; color: var(--slate); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

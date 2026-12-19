@@ -192,7 +192,10 @@
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
   label { display: block; font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
-  label.pick { display: inline-flex; gap: 8px; align-items: center; margin: 0 20px 0 0; font-weight: 600; }
+  label.pick { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 16px; margin: 0 10px 10px 0; border: 1px solid #9aa6b8; border-radius: 10px; font-weight: 600; cursor: pointer; }
+  label.pick:has(input:checked) { border: 2px solid var(--navy); padding: 0 15px; background: var(--mist); }
+  label.pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
+  @media (max-width: 600px) { label.pick { display: flex; margin-right: 0; } }
   input[type='text'] { width: 100%; font: 600 16px var(--sans); color: var(--ink); border: 1px solid #9aa6b8; border-radius: 10px; padding: 12px 14px; }
   input[aria-invalid='true'] { border-color: #a12622; }
   .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }

@@ -1,0 +1,15 @@
+---
+// "You talk to Gautham" strip for sales pages. Design review 2026-12-19, item D-08 top-10 #8.
+import { byKey } from '../data/team';
+const g = byKey('gautham');
+---
+<div class="talkto">
+  <img src={g.photo} alt="" width="56" height="56" loading="lazy">
+  <p><strong>You talk to {g.name}</strong>, our {g.role}. He replies on WhatsApp within two working days. <a href={`/about/team/#${g.key}`}>Meet&nbsp;the&nbsp;team</a></p>
+</div>
+<style>
+  .talkto { display: flex; gap: 14px; align-items: center; margin-top: 20px; max-width: 560px; }
+  .talkto img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .talkto p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .talkto strong { color: var(--navy); }
+</style>

@@ -76,22 +76,26 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
     </fieldset>
   ))}
   <noscript><p class="notice">Turn on JavaScript to see results for your ticks. You can still read the list of transaction types below.</p></noscript>
-  <div class="rc-res" hidden>
+  <div class="rc-res" id="rc-res" hidden>
     <h2 class="q" aria-live="polite"></h2>
     <p class="lead-line"></p>
     <div data-group="likely" hidden><h3>Likely reportable</h3><ul></ul></div>
     <div data-group="ask" hidden><h3>Ask a tax professional</h3><ul></ul></div>
     <div class="handoff" hidden>
       <h3>Your list for a preparer</h3>
-      <p>Fill in who, when and how much, then copy it. Changing a tick rebuilds the list.</p>
+      <p>The list follows your ticks. Add who, when and how much in your notes, then copy both.</p>
       <label for="rc-list">Transaction list</label>
-      <textarea id="rc-list" rows="14" autocomplete="off" spellcheck="false"></textarea>
-      <button type="button" class="btn">Copy the list</button>
+      <textarea id="rc-list" rows="14" autocomplete="off" spellcheck="false" readonly></textarea>
+      <label for="rc-notes">Your notes (amounts, dates, who)</label>
+      <textarea id="rc-notes" rows="5" autocomplete="off" placeholder="Example: Lent the LLC $5,000 in March 2026."></textarea>
+      <p class="micro">Your notes stay when you change a tick. Nothing you type leaves this page.</p>
+      <button type="button" class="btn secondary">Copy list and notes</button>
       <p class="status micro" role="status"></p>
     </div>
     <a class="btn" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a>
     <p class="micro">Do not send documents or ID numbers in a message.</p>
   </div>
+  <a class="rc-jump" href="#rc-res" hidden>See my result (<span>0</span> ticked) <span aria-hidden="true">↓</span></a>
 </div>
 
 <script>
@@ -101,7 +105,9 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
 
   const handoff = res.querySelector<HTMLElement>('.handoff')!;
-  const list = handoff.querySelector('textarea')!;
+  const list = handoff.querySelector<HTMLTextAreaElement>('#rc-list')!;
+  const notes = handoff.querySelector<HTMLTextAreaElement>('#rc-notes')!;
+  const both = () => notes.value.trim() ? `${list.value}\n\nMy notes:\n${notes.value.trim()}` : list.value;
   const copy = handoff.querySelector('button')!;
   const status = handoff.querySelector('.status')!;
 
@@ -148,16 +154,29 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
 
   copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(list.value);
+      await navigator.clipboard.writeText(both());
       status.textContent = 'Copied. Paste it into an email or document for your preparer.';
     } catch {
+      list.value = both();
       list.select();
       status.textContent = 'Press Ctrl+C (Cmd+C on a Mac) to copy the selected text.';
     }
   });
 
+  // Phones: a bar that jumps to the result while the result is off screen.
+  const jump = root.querySelector<HTMLAnchorElement>('.rc-jump')!;
+  let resInView = false;
+  const syncJump = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    jump.querySelector('span')!.textContent = String(n);
+    jump.hidden = !n || resInView;
+  };
+  new IntersectionObserver(([e]) => { resInView = e.isIntersecting; syncJump(); }).observe(res);
+  root.addEventListener('change', syncJump);
+  addEventListener('pageshow', syncJump);
+
   res.hidden = false;
-  root.addEventListener('change', (e) => { if (e.target !== list) update(); });
+  root.addEventListener('change', (e) => { if (e.target !== list && e.target !== notes) update(); });
   addEventListener('pageshow', update);
   update();
 </script>
@@ -178,6 +197,12 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   .rc-res .btn { margin-top: 24px; }
   .handoff p { margin-top: 8px; }
   .handoff label { padding: 12px 0 4px; font-weight: 700; }
+  #rc-list { background: var(--mist); }
   textarea { width: 100%; font: 500 15px/1.5 var(--sans); color: var(--ink); border: 1px solid #9aa6b8; border-radius: 10px; padding: 12px; }
   .handoff .btn { margin-top: 12px; }
+  .rc-res { scroll-margin-top: 84px; }
+  .rc-jump { display: none; }
+  @media (max-width: 860px) {
+    .rc-jump:not([hidden]) { display: block; line-height: 48px; white-space: nowrap; position: fixed; left: 16px; bottom: 16px; z-index: 40; max-width: calc(100% - 96px); min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 20px rgba(10,25,48,.25); }
+  }
 </style>
