@@ -1,14 +1,167 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { people } from '../data/team';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, EMAIL, WA_DISPLAY, BRAND } from '../config';
+
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [
+  {
+    '@type': 'AboutPage',
+    '@id': abs('/about/#page'),
+    url: abs('/about/'),
+    name: `About ${BRAND}`,
+    about: { '@id': abs('/#org') },
+  },
+  {
+    '@type': 'Organization',
+    '@id': abs('/#org'),
+    name: BRAND,
+    url: abs('/'),
+    foundingDate: '2026',
+    description: 'A tax filing service for founders who own a US LLC from outside the United States.',
+    email: EMAIL,
+    founder: people.map((p) => ({
+      '@type': 'Person',
+      name: p.name,
+      jobTitle: p.role,
+      url: abs(`/about/team/#${p.key}`),
+      ...((p.linkedin || p.x) && { sameAs: [p.linkedin, p.x && `https://x.com/${p.x}`].filter(Boolean) }),
+    })),
+  },
+];
 ---
-<Base title="About Your LLC Partner" description="A small tax filing service for founders who own a US LLC from outside the United States." crumbs={[{ name: 'About', href: '/about/' }]}>
-  <div class="wrap page-head prose">
-    <h1>A small service for one kind of owner</h1>
-    <p>Your LLC Partner is for founders who live outside the US and own a US LLC. Forming the company is easy to buy. The yearly filing is often left to you.</p>
-    <p>That filing is our job. A person reads your statements, prepares the forms and shows them to you before anything is sent.</p>
-    <p>We are small and new. When your case needs a CPA or EA, we say so.</p>
-    <p><a href="/how-we-review/">See how we review a filing</a> · <a href="/about/team/">Meet the team</a></p>
+<Base title="About Your LLC Partner | Who We Are and What We Do" description="Your LLC Partner prepares US tax filings for founders who own a US LLC from outside the US. Meet the three people who started it and see how we work." crumbs={[{ name: 'About', href: '/about/' }]} schema={schema}>
+  <div class="wrap page-head">
+    <div class="lead">
+      <h1>A small service for one kind of owner</h1>
+      <p><strong>Your LLC Partner prepares US tax filings for founders who own a US LLC from outside the United States.</strong> Many founders set up the LLC and only later learn it carries yearly US filing duties. We prepare those filings for you.</p>
+      <p>A person reads your documents, prepares the forms and shows them to you before anything is sent. We are small and new. When your case needs a CPA or EA, we say so.</p>
+    </div>
+  </div>
+
+  <div class="wrap about">
+    <section class="sec">
+      <h2>What we do</h2>
+      <div class="body wide-body">
+        <ul class="svc">
+          <li><a class="svc-card" href="/services/form-5472-filing/"><strong>Form 5472 filing</strong><span>For single-member LLCs owned by a non-US founder. Includes the pro forma Form 1120.</span><em>See the service →</em></a></li>
+          <li><a class="svc-card" href="/services/form-1065-filing/"><strong>Form 1065</strong><span>For LLCs with more than one member, including non-US partners.</span><em>See the service →</em></a></li>
+          <li><a class="svc-card" href="/services/form-7004-extension/"><strong>Form 7004 extension</strong><span>More time to file. Offered with our Form 5472 filing.</span><em>See the service →</em></a></li>
+          <li><a class="svc-card" href="/services/1040-nr-filing/"><strong>Form 1040-NR</strong><span>For non-resident owners of a US LLC.</span><em>See the service →</em></a></li>
+        </ul>
+        <p class="svc-more">Not sure which one you need? Try the <a href="/tools/do-i-need-to-file/">free&nbsp;check</a>, or read our <a href="/resources/">guides</a> and <a href="/tools/">tools</a>. Each one cites the official source.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Who we serve</h2>
+      <div class="body">
+        <p>Non-US founders who own a US LLC, single-member or multi-member. We wrote pages for founders in <a href="/us-llc-tax/india/">India</a>, <a href="/us-llc-tax/canada/">Canada</a>, <a href="/us-llc-tax/uk/">the&nbsp;UK</a>, <a href="/us-llc-tax/spain/">Spain</a> and <a href="/us-llc-tax/uae/">the&nbsp;UAE</a>.</p>
+        <p>We take on the coming filing season only: tax year 2026, due in April 2027.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>How we started</h2>
+      <div class="body">
+        <p>In late 2026, Gautham, Sushma and Sathyanand sat down to pick one service to build a business around. We set three tests: Sushma can deliver it well, people already want it, and we can reach the people who want it.</p>
+        <p>Form 5472 filing for foreign-owned US LLCs passed all three. Many founders open a US LLC to get a US bank account or take payments, and many do not know the LLC then has yearly filing duties with the IRS. Sushma has prepared Form 5472 filings before. So we built a service around them.</p>
+        <p>All three of us started it. Each of us still does a different part of the work.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Facts about us</h2>
+      <div class="body wide-body">
+        <dl class="facts">
+          <dt>Founded</dt><dd>Late 2026, by Gautham, Sushma Teja and Sathyanand S.</dd>
+          <dt>Based in</dt><dd>India. For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</dd>
+          <dt>Filing season</dt><dd>Tax year 2026, due April 2027.</dd>
+          <dt>Who you talk to</dt><dd>Gautham, on WhatsApp ({WA_DISPLAY}) or by email at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reply within two working days.</dd>
+          {SHOW_EXPERIENCE_LINE && <Fragment><dt>Experience</dt><dd>{EXPERIENCE_LINE}</dd></Fragment>}
+          <dt>What we do not do</dt><dd>We do not give legal or tax advice, and we cannot represent you before the IRS.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec wide">
+      <h2>The people behind it</h2>
+      <ul class="grid team">
+        {people.map((p) => (
+          <li class="card">
+            {p.photo
+              ? <img class="avatar" src={p.photo} alt={`Photo of ${p.name}`} width="96" height="96" loading="lazy">
+              : <span class="avatar" aria-hidden="true">{initials(p.name)}</span>}
+            <h3><a href={`/about/team/#${p.key}`}>{p.name}</a></h3>
+            <p class="role">{p.role}</p>
+            <p>{p.bio}</p>
+            {(p.linkedin || p.x) && (
+              <p class="social">
+                {p.linkedin && <a href={p.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
+                {p.x && <a href={`https://x.com/${p.x}`} rel="me noopener" target="_blank">X</a>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="more">Every guide on this site carries the name, photo and role of the person who wrote it.</p>
+      <div class="next">
+        <a class="next-link" href="/about/team/">Meet the team <span aria-hidden="true">→</span></a>
+        <a class="next-link" href="/how-we-review/">See how we review a filing <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </div>
   <CtaBand />
 </Base>
+<style>
+  .lead p, .sec p, .sec li, .sec dd, .more, .svc-card span { text-wrap: pretty; }
+  .lead h1, .sec h2, .team h3 { text-wrap: balance; }
+  .lead { max-width: 760px; }
+  .lead h1 { margin-top: 12px; }
+  .lead p { margin-top: 14px; font-size: 19px; line-height: 1.6; }
+  .about { padding-bottom: 72px; }
+  .sec { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .sec h2 { margin: 0; font-size: 26px; }
+  .sec .body { max-width: 700px; }
+  .sec .body p + p, .sec .body ul { margin-top: 14px; }
+  .sec .body p:first-child { margin-top: 0; }
+  .sec .body ul { margin-top: 0; padding-left: 20px; }
+  .sec .body li + li { margin-top: 8px; }
+  .sec .body.wide-body { max-width: none; }
+  .svc { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .svc li { margin: 0 !important; }
+  .svc-card { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink, inherit); }
+  .svc-card strong { font-family: var(--serif); font-size: 20px; color: var(--navy); }
+  .svc-card span { line-height: 1.5; }
+  .svc-card em { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 700; font-size: 15px; color: var(--navy-600); }
+  .svc-card:hover { border-color: var(--navy-600); }
+  .svc-card:hover em { text-decoration: underline; }
+  .svc-more { margin-top: 20px; }
+  .sec.wide { grid-template-columns: minmax(0, 1fr); }
+  .facts { display: grid; grid-template-columns: 170px minmax(0, 1fr); margin: 0; }
+  .facts dt, .facts dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-weight: 700; color: var(--navy); padding-right: 16px; }
+  .facts dt:first-of-type, .facts dt:first-of-type + dd { padding-top: 0; }
+  .team { margin-top: 8px; }
+  .team h3 { font-size: 22px; margin: 0; }
+  .team h3 a { color: inherit; text-decoration: none; }
+  .team h3 a:hover { text-decoration: underline; }
+  .team .role { color: var(--gold-text); font-weight: 700; font-size: 15px; margin: 0; }
+  .social { display: flex; gap: 16px; margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 15px; }
+  .more { margin-top: 12px; max-width: 700px; }
+  .next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .next-link { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 22px; border: 1px solid var(--navy); border-radius: 10px; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .next-link:hover { background: var(--navy); color: #fff; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--mist); color: var(--navy); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font: 700 22px var(--serif); }
+  @media (max-width: 800px) {
+    .sec { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .facts dt { border-bottom: 0; padding-bottom: 0; }
+    .facts dt:first-of-type + dd { padding-top: 4px; }
+    .facts dd { padding-top: 4px; }
+    .team, .svc { grid-template-columns: minmax(0, 1fr); }
+    .next-link { width: 100%; justify-content: space-between; }
+  }
+</style>
