@@ -19,15 +19,16 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '../conf
         ? <a class="offer-pill hero-pill" href="/pricing/">Launch offer: Form 5472 filing <s>$249</s> $149 <span aria-hidden="true">→</span></a>
         : <p class="micro">Form 5472 filing $249, from $349 with loans, related companies or imports.</p>}
     </div>
-    <div class="card" aria-label="Example of the steps of one filing">
-      <h2 class="h3">Your 2026 filing (example)</h2>
-      <ul class="ticks">
-        <li>Documents received</li>
-        <li>Bank statements read for reportable items</li>
-        <li>Forms prepared for you to read</li>
-        <li>You approve and sign</li>
-        <li>Sent to the IRS, with proof of sending</li>
-      </ul>
+    <div class="card trk-card" aria-label="Example of the steps of one filing">
+      <span class="trk-tag">Example only</span>
+      <h2 class="h3">Your 2026 filing</h2>
+      <ol class="trk">
+        <li class="done"><span class="dot" aria-hidden="true">&#10003;</span><span class="vh">Done: </span>Documents received</li>
+        <li class="done"><span class="dot" aria-hidden="true">&#10003;</span><span class="vh">Done: </span>Bank statements read for reportable items</li>
+        <li class="prog"><span class="dot" aria-hidden="true">3</span>Forms prepared for you to read<span class="trk-sm">In progress</span></li>
+        <li class="pend"><span class="dot" aria-hidden="true">4</span><span class="vh">Next: </span>You approve and sign</li>
+        <li class="pend"><span class="dot" aria-hidden="true">5</span><span class="vh">Next: </span>Sent to the IRS, with proof of sending</li>
+      </ol>
     </div>
   </div>
   <div class="trust"><ul class="wrap"><li>Preparer holds an IRS PTIN</li><li>You approve before we send</li><li>We never ask for bank logins</li><li>Proof of sending</li></ul></div>
@@ -86,6 +87,21 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '../conf
   <CtaBand />
 </Base>
 <style>
+  .trk-card .h3 { margin: 0 0 18px; }
+  .trk-tag { align-self: flex-start; display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 999px; background: var(--mist); color: var(--slate); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .trk { list-style: none; margin: 0; padding: 0; }
+  .trk li { position: relative; padding: 0 0 22px 44px; font-size: 16px; line-height: 1.4; color: var(--slate); min-height: 28px; }
+  .trk li:last-child { padding-bottom: 0; }
+  .trk li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+  .trk li:last-child::before { display: none; }
+  .trk .dot { position: absolute; left: 0; top: 0; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+  .trk .done { color: var(--navy); }
+  .trk .done .dot { background: var(--navy); color: var(--gold); }
+  .trk .prog { color: var(--navy); font-weight: 700; }
+  .trk .prog .dot { background: var(--gold); color: var(--navy); box-shadow: 0 0 0 5px #fbefd6; }
+  .trk .pend .dot { background: #fff; border: 2px solid #b9c2d0; color: #6b7690; }
+  .trk-sm { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--slate); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero-pill { text-decoration: none; }
   .hero-pill:hover { text-decoration: underline; }
   .hero-pill s { font-weight: 500; opacity: .8; }
