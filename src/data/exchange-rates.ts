@@ -1,5 +1,5 @@
 // Source: https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates
-// IRS "Page Last Reviewed or Updated: 17-Sep-2026". Transcribed and checked 12 December 2026.
+// IRS "Page Last Reviewed or Updated: 15-Dec-2026". Transcribed 12 December 2026; re-compared cell by cell with the live page 19 December 2026 (table unchanged).
 // Each rate is units of foreign currency per 1 U.S. dollar (divide by it to get USD).
 // Two typos on the IRS page are corrected here: Euro 2024 reads "0,924", Russia 2021 reads ".73.686".
 export const YEARS = ['2025', '2024', '2023', '2022', '2021'] as const;
