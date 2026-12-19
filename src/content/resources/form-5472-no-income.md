@@ -1,52 +1,41 @@
 ---
-title: "Your US LLC Made No Money. Do You Still File Form 5472?"
-description: "Income is not the test for Form 5472. Money moving between you and your LLC is. See the IRS rule, a simple month-by-month check and when no filing is needed."
+title: "Form 5472 With No Income: Do You Still File?"
+description: "Form 5472 with no income: you may still have to file. The IRS test is money moving between you and your LLC in 2026. See the exact rule and a simple check."
 published: 2026-12-17
-updated: 2026-12-19
+updated: 2026-12-17
 author: "sushma"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:
   - ["IRS Instructions for Form 5472 (rev. 12/2026)", "https://www.irs.gov/instructions/i5472"]
   - ["26 CFR 1.6038A-2, Requirements of return", "https://www.law.cornell.edu/cfr/text/26/1.6038A-2"]
+  - ["IRS Instructions for Form 1120, When To File", "https://www.irs.gov/instructions/i1120"]
 ---
 
-Zero income does not decide this. Money moving between you and your LLC does. If your LLC had no sales and no money moved between you and it in 2026, the IRS does not require Form 5472 for 2026. If you put money in or took money out, you probably have to file, even with no income. Property, services and loans between you and the LLC can count too.
+Maybe. Whether you file Form 5472 with no income depends on whether money moved between you and your LLC in 2026, not on income. If your LLC had no reportable transaction in 2026, the IRS does not require Form 5472 for 2026. If you put money in or took money out, you probably have to file, even with zero sales. Loans, property and services between you and the LLC can count too.
 
-## What the IRS says
+## Do I file Form 5472 if my LLC had no income?
 
-It is easy to assume that an LLC with no operations has nothing to file. The IRS rule does not mention income. This is the exception, word for word from the Form 5472 instructions:
+Not on that fact alone. The IRS rule does not mention income. It asks whether the LLC had a reportable transaction with a related party during the year. You, the foreign owner, are a related party. Another company you own may be one too.
 
-> "A reporting corporation is not required to file Form 5472 if any of the following apply. It had no reportable transactions of the types listed in Parts IV and VI of the form and, in the case of a reporting corporation that is a foreign-owned U.S. DE, also had no reportable transactions of the type listed in Part V of the form."
+Example: you move $2,000 from your own account into the LLC bank account, and the LLC never makes a sale. You skip the form because there was no income. The $2,000 is a contribution, which can be a reportable transaction, so the form was due.
 
-The regulation says the same thing in different words. 26 CFR 1.6038A-2(e)(1): "A reporting corporation is not required to file Form 5472 if it has no transactions of the types listed in paragraphs (b)(3) and (4) of this section during the taxable year with any related party."
+## Does putting money into my LLC count?
 
-Three terms in that rule need plain words.
+Yes, it can. Part V of the form covers money you put into the LLC and money you take out of it. In short, a year with no income can still include:
 
-- **Reporting corporation, foreign-owned U.S. DE.** This is the IRS name for your LLC if one person who is not a US citizen or resident owns all of it and it has not chosen to be taxed as a corporation. The instructions say a "foreign-owned U.S. DE is a domestic DE that is wholly owned by a foreign person." A DE is a disregarded entity, which means the IRS ignores the LLC as separate from you for most income tax purposes. For Form 5472, it treats the LLC as a corporation.
-- **Related party.** You are one. The instructions list "any direct or indirect 25% foreign shareholder of the reporting corporation." Another company you own may also be one.
-- **Reportable transaction.** This is the test, so it gets its own section.
-
-## What counts as a reportable transaction
-
-The instructions define it as any of three things:
-
-1. A transaction of a type listed in Part IV, such as sales or rents, paid in money only.
-2. Any transaction listed in Part V.
-3. A transaction listed in Part VI, which covers goods, services or rights exchanged for no money or less than full value.
-
-Part V matters most for a founder with no income. For a foreign-owned LLC, it covers "amounts paid or received in connection with the formation, dissolution, acquisition, and disposition of the entity, including contributions to, and distributions from, the entity." So money you put into the LLC, and money you take out of it, can be a reportable transaction. Part IV also has separate lines for "amounts borrowed" and "amounts loaned," so a loan between you and the LLC can count too.
-
-In practice, a year with no income can still include:
-
-- Money you transferred from your personal account to fund the LLC bank account.
-- Money you took out of the LLC.
-- A loan from you to the LLC, or from the LLC to you.
-- Formation or closing costs that passed between you and the LLC. Part V names payments "in connection with the formation, dissolution, acquisition, and disposition of the entity." We have found no IRS example for a small amount.
-- Property, a domain or services you gave the LLC, or it gave you, for no payment or less than full value. These fall under Part VI.
+- Money you transferred to fund the LLC, or took out of it (Part V).
+- A loan from you to the LLC, or from the LLC to you (Part IV lists "amounts borrowed" and "amounts loaned").
+- Property, a domain or services given for no payment or less than full value, either way (Part VI).
 - Payments between the LLC and another company you own.
 
 We found no minimum amount in the instructions that lets you skip the form. A "small amounts" rule lets you report certain amounts with a foreign related party as "$50,000 or less." It changes how you report the amount. We found no sentence that says it removes the filing.
+
+Our guide to [Form 5472 reportable transactions](/resources/form-5472-reportable-transactions/) covers each part with examples.
+
+## Does an EIN alone mean I must file?
+
+No. The exception in the IRS instructions does not mention an EIN. An LLC with no reportable transaction in the year needs no Form 5472 for that year.
 
 ## How to check if nothing moved
 
@@ -64,20 +53,30 @@ If every answer is no, the exception applies for 2026. If you are not sure on ev
 
 Our free [check for whether you need to file](/tools/do-i-need-to-file/) asks seven questions, and your answers stay in your browser. Our [reportable transactions checker](/tools/form-5472-reportable-transactions/) walks through the transaction types one by one.
 
-## If nothing moved, you may still choose to file
+## If you do have to file
 
-The IRS does not require Form 5472 for 2026 in that case. You can still file one to keep a clean record. Talk to us.
+- **What to send.** Form 5472 goes attached to a [pro forma Form 1120](/resources/pro-forma-1120/).
+- **When.** For tax year 2026, the due date is 15 April 2027.
+- **How.** By fax or mail only. The instructions say, "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
+- **More time.** You can file [Form 7004](/resources/form-5472-deadline-extension/) by the regular due date to get an extension.
 
-We promise no benefit from a voluntary filing. We found no IRS page that says what a form filed when none is required does for you. It is your call.
+A required form that is missed or late can bring a $25,000 IRS penalty; our [Form 5472 penalty guide](/resources/form-5472-penalty/) explains how it grows.
 
-## Why people get this wrong
+You can [file it yourself](/resources/file-form-5472-yourself/), or our [Form 5472 filing service](/services/form-5472-filing/) can prepare and send it for 2026.
 
-Two beliefs cause most wrong answers.
+## The exact IRS rule
 
-- **"No income, so no filing."** Example: you move $2,000 from your own account into the LLC bank account and the LLC never makes a sale. You skip the form. The $2,000 is a contribution, which can be a reportable transaction, so the form was due.
-- **"I have an EIN, so I must file."** The exception above says otherwise. An LLC with no reportable transaction in the year needs no Form 5472 for that year.
+This is the exception, word for word from the Form 5472 instructions:
 
-The IRS instructions set the penalty for failing to file Form 5472 when due at "$25,000," and add that "Filing a substantially incomplete Form 5472 constitutes a failure to file Form 5472." If the failure continues more than 90 days after the IRS notifies you, an additional $25,000 applies for each related party and each 30-day period or part of one.
+> "A reporting corporation is not required to file Form 5472 if any of the following apply. It had no reportable transactions of the types listed in Parts IV and VI of the form and, in the case of a reporting corporation that is a foreign-owned U.S. DE, also had no reportable transactions of the type listed in Part V of the form."
+
+The regulation says the same thing in different words. 26 CFR 1.6038A-2(e)(1): "A reporting corporation is not required to file Form 5472 if it has no transactions of the types listed in paragraphs (b)(3) and (4) of this section during the taxable year with any related party."
+
+Three terms in that rule need plain words.
+
+- **Reporting corporation, foreign-owned U.S. DE.** DE means disregarded entity: the IRS ignores the LLC as separate from you for most income tax purposes. The instructions say a "foreign-owned U.S. DE is a domestic DE that is wholly owned by a foreign person." That is your LLC if one person who is not a US citizen or resident owns all of it and it has not chosen to be taxed as a corporation. For Form 5472, the IRS treats it as a corporation.
+- **Related party.** You are one. The instructions list "any direct or indirect 25% foreign shareholder of the reporting corporation."
+- **Reportable transaction.** A transaction of a type listed in Part IV (such as sales or rents, paid in money only), any transaction listed in Part V, or a transaction listed in Part VI (goods, services or rights exchanged for no money or less than full value). For a foreign-owned LLC, Part V covers "amounts paid or received in connection with the formation, dissolution, acquisition, and disposition of the entity, including contributions to, and distributions from, the entity."
 
 ## If you missed an earlier year
 
@@ -87,34 +86,41 @@ This guide covers tax year 2026, due 15 April 2027. If an earlier year had a rep
 
 - Your LLC had no reportable transaction in 2026, and you have checked the points above. The IRS does not require the form. Keep your notes in a folder with the date.
 - Your LLC has two or more owners. Form 5472 is not the usual filing for that case, and a different return applies. Read [our guide on single and multi-member LLCs](/resources/single-vs-multi-member-llc/).
-- You prefer to file yourself. The form goes by fax or mail only. The instructions say, "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
+- You prefer to file yourself. Our guide on [how to file Form 5472 yourself](/resources/file-form-5472-yourself/) walks through it.
 
 ## FAQ
 
-**My LLC earned nothing. Do I file Form 5472?**
+### My LLC earned nothing. Do I file Form 5472?
+
 Not on that fact alone. You file if the LLC had a reportable transaction, such as money you put in or took out. With no such transaction, the IRS does not require it.
 
-**Does putting $100 into the LLC bank account count?**
+### Does putting $100 into the LLC bank account count?
+
 Part V lists contributions to the entity, and we found no minimum amount. Treat it as reportable until you have checked it with a preparer.
 
-**Does a loan from me to my LLC count?**
+### Does a loan from me to my LLC count?
+
 Yes, it can. Part IV has lines for amounts borrowed and amounts loaned.
 
-**Is the exception in the instructions or in the law?**
+### Is the exception in the instructions or in the law?
+
 Both. It is in the Form 5472 instructions under "Exceptions from filing," and in 26 CFR 1.6038A-2(e)(1).
 
-**Can I file Form 5472 even if I do not have to?**
-The IRS does not require it in that case, and we found no IRS page that says what a voluntary filing does. Whether to file is your decision.
+### Can I file Form 5472 even if I do not have to?
 
-**Can I file online?**
+You can still file one to keep a clean record. Talk to us.
+
+### Can I file online?
+
 No. A foreign-owned LLC sends Form 5472 by fax or mail only.
 
-**What if my LLC was open for part of 2026 only?**
-Part V lists payments connected with formation and dissolution, so those payments can count.
+### What if my LLC was open for part of 2026 only?
+
+The same test applies: did the LLC have a reportable transaction in 2026? Part V lists payments connected with formation and dissolution, so money that moved between you and the LLC to open or close it can count. If nothing moved, the exception applies.
 
 ## Want a second pair of eyes?
 
-Tell us your LLC type and a rough list of 2026 money movements. We tell you whether the exception applies and what the work would be. Message us on WhatsApp at [+91 94004 74785](https://wa.me/919400474785) (an Indian number) or email [gautham@sellontube.com](mailto:gautham@sellontube.com). Please send no documents in your first message. Prices are on [one page](/pricing/).
+Tell us your LLC type and a rough list of 2026 money movements. We look at your list and tell you what the work would be. Message us on WhatsApp at [+91 94004 74785](https://wa.me/919400474785) (an Indian number) or email [gautham@sellontube.com](mailto:gautham@sellontube.com). Please send no documents in your first message. Prices are on [one page](/pricing/).
 
 *We are not affiliated with the IRS. This post is general information, not tax or legal advice. We cannot represent you before the IRS.*
 
@@ -122,5 +128,6 @@ Tell us your LLC type and a rough list of 2026 money movements. We tell you whet
 
 All checked 2026-12-17.
 
-- IRS, Instructions for Form 5472 (rev. 12/2026): https://www.irs.gov/instructions/i5472 (Who Must File; Exceptions from filing; Reportable transaction; Part IV, V and VI; Penalties; Electronic Filing). Read from the raw page text.
+- IRS, Instructions for Form 5472 (rev. 12/2026): https://www.irs.gov/instructions/i5472 (Who Must File; Exceptions from filing; Reportable transaction; Part IV, V and VI; Penalties; When and Where To File; Electronic Filing; Form 7004 extension). Read from the raw page text.
 - 26 CFR 1.6038A-2(e)(1), Cornell LII copy: https://www.law.cornell.edu/cfr/text/26/1.6038A-2 (read from the raw page).
+- IRS, Instructions for Form 1120 (When To File; due date of the pro forma return): https://www.irs.gov/instructions/i1120.

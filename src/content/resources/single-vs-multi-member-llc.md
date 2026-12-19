@@ -1,8 +1,8 @@
 ---
-title: "Single-Member or Multi-Member LLC: Which Form Do You File?"
+title: "Single vs Multi-Member LLC: Form 5472 or 1065?"
 description: "One foreign owner files Form 5472 with a pro forma 1120 by 15 April. Two or more owners file Form 1065 with K-1s by 15 March. What changes when an owner joins?"
 published: 2026-12-17
-updated: 2026-12-19
+updated: 2026-12-17
 author: "sushma"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
@@ -32,84 +32,69 @@ This post is about a US LLC owned by people who are not US citizens or tax resid
 | Form | [Form 5472](/services/form-5472-filing/) with a pro forma Form 1120 | [Form 1065](/services/form-1065-filing/) with a Schedule K-1 for each partner |
 | Due date, tax year 2026 | 15 April 2027 | 15 March 2027 |
 | Extension | Form 7004, six months | Form 7004, six months |
-| How it reaches the IRS | Fax or mail only | Paper or e-file (e-file is required for a partnership that files 10 or more returns) |
+| How it reaches the IRS | Fax or mail only | Paper or e-file. E-file is required if the partnership files 10 or more returns of any type in the year |
 | Filed if nothing happened in the year? | Only if there was a reportable transaction | Not needed if no income, no deductions and no credits |
 
 The sections below give the source for each row.
 
 ## Why the number of owners decides the form
 
-The IRS sorts an LLC by its number of owners unless the LLC chooses otherwise. Unless the entity elects otherwise, the regulation says a domestic eligible entity is "(i) A partnership if it has two or more members; or (ii) Disregarded as an entity separate from its owner if it has a single owner." (26 CFR 301.7701-3(b)(1))
-
-So two owners means a partnership by default. One owner means a disregarded entity. You do not file anything to get this result. It happens on its own.
+By default, two owners make a partnership and one owner makes a disregarded entity. You file nothing to get this result. The regulation says that, unless it elects otherwise, a domestic eligible entity is "(i) A partnership if it has two or more members; or (ii) Disregarded as an entity separate from its owner if it has a single owner." (26 CFR 301.7701-3(b)(1))
 
 ## One owner: Form 5472 with a pro forma 1120
 
-A disregarded LLC normally has no return of its own. A foreign-owned one is the exception, for one purpose only. The regulation says a domestic entity wholly owned by one foreign person "is treated as an entity separate from its owner and classified as a domestic corporation for purposes of section 6038A." (26 CFR 1.6038A-1(c)(1))
+A foreign-owned one-owner LLC files a mostly blank Form 1120 with Form 5472 attached, by 15 April. A disregarded LLC normally has no return of its own. A foreign-owned one is the exception, for one purpose only. The regulation says a domestic entity wholly owned by one foreign person "is treated as an entity separate from its owner and classified as a domestic corporation for purposes of section 6038A." (26 CFR 1.6038A-1(c)(1))
 
-The Form 5472 instructions explain what follows. A foreign-owned US disregarded entity "will now be required to file a pro forma Form 1120 [...] with Form 5472 attached by the due date (including extensions) of that Form 1120. The only information required to be completed on Form 1120 is the name and address of the foreign-owned U.S. DE and items B and E on the first page."
+The Form 5472 instructions say a foreign-owned US disregarded entity "will now be required to file a pro forma Form 1120 [...] with Form 5472 attached by the due date (including extensions) of that Form 1120. The only information required to be completed on Form 1120 is the name and address of the foreign-owned U.S. DE and items B and E on the first page." The 1120 instructions set that due date at "the 15th day of the 4th month" after the tax year ends. For a calendar year, that is 15 April.
 
 Two things to know:
 
-- **The form is only required if something is reportable.** The instructions say: "Generally, a reporting corporation must file Form 5472 if it had a reportable transaction with a foreign or domestic related party." They list "contributions to, and distributions from, the entity" among reportable transactions, so money you put into the LLC or took out can count. Our [free check](/tools/do-i-need-to-file/) and the [reportable transactions checker](/tools/form-5472-reportable-transactions/) help you see whether you have one. The full rules are in [who must file Form 5472](/resources/form-5472-foreign-owned-llc/). The mostly blank return is explained in [the pro forma 1120 guide](/resources/pro-forma-1120/).
-- **You cannot e-file it.** The instructions say: "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically." It goes by fax or mail.
-
-The IRS instructions say the form is attached to the return "by the due date (including extensions) of that return." The 1120 instructions set that date at "the 15th day of the 4th month" after the tax year ends. For a calendar year, that is 15 April.
+- **The form is only required if something is reportable.** Money you put into the LLC or took out can count. The instructions say: "Generally, a reporting corporation must file Form 5472 if it had a reportable transaction with a foreign or domestic related party." Our [free check](/tools/do-i-need-to-file/) and the [reportable transactions checker](/tools/form-5472-reportable-transactions/) help you see whether you have one. The full list, with examples, is in [what counts as a reportable transaction](/resources/form-5472-reportable-transactions/). The mostly blank return is explained in [the pro forma 1120 guide](/resources/pro-forma-1120/).
+- **You cannot e-file it.** It goes by fax or mail. The instructions say: "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
 
 ## Two or more owners: Form 1065 with K-1s
 
-A partnership files Form 1065. The 1065 instructions say: "Entities formed as LLCs that are classified as partnerships for federal income tax purposes have the same filing requirements as domestic partnerships." The partnership reports each partner's share on a Schedule K-1.
+A partnership files Form 1065 and gives each partner a Schedule K-1, by 15 March. The 1065 instructions say: "Entities formed as LLCs that are classified as partnerships for federal income tax purposes have the same filing requirements as domestic partnerships."
 
-The due date is earlier. The instructions say: "a domestic partnership must file Form 1065 by the 15th day of the 3rd month following the date its tax year ended [...] For calendar-year partnerships, the due date is March 15."
+The due date is a month earlier than Form 5472. The instructions say: "a domestic partnership must file Form 1065 by the 15th day of the 3rd month following the date its tax year ended [...] For calendar-year partnerships, the due date is March 15."
 
-There is one relief that Form 5472 does not have. The instructions say: "every domestic partnership must file Form 1065, unless it neither receives income nor incurs any expenditures treated as deductions or credits for federal income tax purposes." A partnership with no income, no deductions and no credits can skip the 1065. Form 5472 uses a different test: it turns on reportable transactions, not on income.
+A partnership with no income, no deductions and no credits can skip the 1065. Form 5472 has no such relief: it turns on reportable transactions, not on income. The 1065 instructions say: "every domestic partnership must file Form 1065, unless it neither receives income nor incurs any expenditures treated as deductions or credits for federal income tax purposes."
 
 ### What a late 1065 costs
 
-The 1065 penalty grows with the number of partners. The instructions for 2025 returns say: "The penalty is $255 for each month or part of a month (for a maximum of 12 months) the failure continues, multiplied by the total number of persons who were partners in the partnership during any part of the partnership's tax year for which the return is due."
-
-For the 2026 return, the amount is higher. Rev. Proc. 2025-32 says: "In the case of any return required to be filed in 2027, the dollar amount used to determine the amount of the penalty under 6698(b)(1) is $260."
+A late 1065 for 2026 costs $260 per partner for each month it is late, up to 12 months. The formula is in the instructions for 2025 returns: "The penalty is $255 for each month or part of a month (for a maximum of 12 months) the failure continues, multiplied by the total number of persons who were partners in the partnership during any part of the partnership's tax year for which the return is due." For the 2026 return, Rev. Proc. 2025-32 says: "In the case of any return required to be filed in 2027, the dollar amount used to determine the amount of the penalty under 6698(b)(1) is $260."
 
 **Example:** a partnership with three partners files two months late. The base figure is $260 times 3 partners times 2 months, which is $1,560. This is arithmetic from the rule above, not a bill. The IRS decides the actual penalty.
 
-The Form 5472 penalty works differently. The instructions say: "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed."
+[The Form 5472 penalty works differently](/resources/form-5472-penalty/). The instructions say: "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed."
 
 ## When an owner joins or leaves
 
-Ownership can change in the middle of the year. The regulation covers what happens to the classification. It says: "An eligible entity classified as a partnership becomes disregarded as an entity separate from its owner when the entity's membership is reduced to one member. A single member entity disregarded as an entity separate from its owner is classified as a partnership when the entity has more than one member." (26 CFR 301.7701-3(f)(2))
+The IRS label flips when the head count flips, with no election needed. The regulation says: "An eligible entity classified as a partnership becomes disregarded as an entity separate from its owner when the entity's membership is reduced to one member. A single member entity disregarded as an entity separate from its owner is classified as a partnership when the entity has more than one member." (26 CFR 301.7701-3(f)(2))
 
-In plain terms, the IRS label flips when the head count flips. No election is needed.
-
-Two IRS revenue rulings show what the IRS says about each direction:
-
-- **One owner becomes two.** Revenue Ruling 99-5 covers a single-member LLC that becomes an entity with more than one owner. It holds that the LLC "is converted to a partnership when the new member, B, purchases an interest in the disregarded entity from the owner, A." It reaches the same result when the new member "contributes cash to the LLC."
-- **Two owners become one.** Revenue Ruling 99-6 covers one person buying all the interests in a partnership LLC. It holds: "The AB partnership terminates under 708(b)(1)(A) when B purchases A's entire interest in AB."
-
-Read the limits. Both rulings use simple facts: an LLC formed in a US state, unrelated buyers, no debt. Each LLC is classed as disregarded or as a partnership, not as a corporation. Neither one says anything about Form 5472 or a foreign owner.
-
-**This post does not cover the return details for the year of the change.** We have not found an IRS source that says which return, or which part-year forms, an LLC files for the year an owner joins or leaves. So we do not guess here. If this happened to your LLC in 2026, tell us when you message us. We say early whether we can take your case.
+**This post does not cover the return details for the year of the change.** We have not found an IRS source that says which return, or which part-year forms, an LLC files for the year an owner joins or leaves. So we do not guess here. If this happened to your LLC in 2026, tell us when you message us. We say early whether we can take your case. Your adviser may want the two IRS rulings listed under "For your adviser" below.
 
 ## Husband and wife
 
-One group of owners gets a choice. For a couple who own an LLC together, Rev. Proc. 2002-69 says "the Internal Revenue Service will respect a taxpayer's treatment of these entities as either disregarded entities or partnerships."
+A couple who own an LLC together as community property may choose to treat it as having one owner or as a partnership. Rev. Proc. 2002-69 says "the Internal Revenue Service will respect a taxpayer's treatment of these entities as either disregarded entities or partnerships."
 
 It applies only if the business entity meets three conditions: "(1) The business entity is wholly owned by a husband and wife as community property under the laws of a state, a foreign country, or a possession of the United States; (2) No person other than one or both spouses would be considered an owner for federal tax purposes; and (3) The business entity is not treated as a corporation".
 
-It also warns: "A change in reporting position will be treated for federal tax purposes as a conversion of the entity."
+Switching later counts as a conversion. The Rev. Proc. says: "A change in reporting position will be treated for federal tax purposes as a conversion of the entity."
 
-This post does not say whether a couple who are both nonresident aliens qualify, or which form follows for them. Ask before you choose. Do not assume either answer.
+This post does not say whether a couple who are both nonresident aliens qualify, or which form follows for them. Tell us before you buy.
 
-## Check-the-box: when the default does not apply
+## If your LLC chose to be taxed as a corporation
 
-The default is only the default. An LLC can choose its tax label. The regulation says: "an eligible entity may elect to be classified other than as provided under paragraph (b) of this section, or to change its classification, by filing Form 8832, Entity Classification Election, with the service center designated on Form 8832." (26 CFR 301.7701-3(c)(1)(i))
+The one-owner and two-owner rules above do not apply. An LLC can file Form 8832 to choose its tax label. The regulation says: "an eligible entity may elect to be classified other than as provided under paragraph (b) of this section, or to change its classification, by filing Form 8832, Entity Classification Election, with the service center designated on Form 8832." (26 CFR 301.7701-3(c)(1)(i))
 
-A single-owner LLC can choose to be taxed as a corporation (an "association"). That LLC is a different case from the one this post covers. It needs its own check, and we do not say here what it files. If you filed Form 8832 for your LLC, or you are not sure whether you did, tell us before you read the rest as your answer.
+A single-owner LLC can choose to be taxed as a corporation (an "association"). That LLC is a different case from the one this post covers, and we do not say here what it files. If you filed Form 8832 for your LLC, or you are not sure whether you did, tell us before you read the rest as your answer.
 
 ## Form 7004 for each case
 
-Form 7004 gives more time to file. It does not give more time to pay. The IRS instructions say: "The automatic extension period for time to file is generally 6 months." and "Form 7004 does not extend the time to pay any tax due."
+Form 7004 gives six more months to file, but not more time to pay. The IRS instructions say: "The automatic extension period for time to file is generally 6 months." and "Form 7004 does not extend the time to pay any tax due."
 
-Both forms use the same six months, counted from different dates:
+The six months run from different dates:
 
 - **Form 1065:** six months after 15 March 2027, so 15 September 2027.
 - **Form 5472 with the pro forma 1120:** six months after 15 April 2027, so 15 October 2027.
@@ -118,13 +103,13 @@ These two dates are our arithmetic from "6 months", not a date printed by the IR
 
 You must file Form 7004 by the regular due date. For a 1065, the instructions say: "File Form 7004 by the regular due date of the partnership return. Form 7004 can be electronically filed." For a foreign-owned disregarded LLC, the instructions say: "The DE must file Form 7004 by the regular due date of the return." That one goes by fax or mail, and "Foreign-owned U.S. DE" is written across the top.
 
-More on the single-owner case is in [the extension guide](/resources/form-5472-deadline-extension/). Our [deadline tool](/tools/llc-tax-deadlines/) lists dates by state and form.
+Our [Form 7004 extension service](/services/form-7004-extension/) comes with our Form 5472 filing. More on the single-owner case is in [the extension guide](/resources/form-5472-deadline-extension/). Our [deadline tool](/tools/llc-tax-deadlines/) lists dates by state and form.
 
 ## What we do for each case
 
-**One owner, Form 5472.** Standard price is on our [pricing page](/pricing/). Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties. We send the form by fax after you read and approve it.
+**One owner, [Form 5472](/services/form-5472-filing/).** $249 standard price; the [pricing page](/pricing/) shows the current offer. Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties. We send the form by fax after you read and approve it.
 
-**Two or more owners, Form 1065.** Prepared and reviewed by our team, from $499. We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+**Two or more owners, [Form 1065](/services/form-1065-filing/).** Prepared and reviewed by our team, from $499 (see [pricing](/pricing/)). We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 
 **Documents after 1 March?** We file Form 7004 by 15 March 2027. That extends the time to file the 1065, generally to 15 September 2027. It does not extend time to pay tax, and the refund promise does not apply to late documents.
 
@@ -132,11 +117,20 @@ We take simple cases. Our 1065 service does not cover Forms 8804 and 8805 (forei
 
 ## When you do not need us
 
-- **You can file Form 5472 yourself.** The IRS publishes the form and the instructions. Plan to fax or mail it. Paying someone makes sense if you are unsure what to report.
-- **Your one-owner LLC had nothing reportable.** Our [free check](/tools/do-i-need-to-file/) tells you. If it says you do not need to file, you can still file one to keep a clean record. Talk to us.
+- **You can [file Form 5472 yourself](/resources/file-form-5472-yourself/).** The IRS publishes the form and the instructions. Plan to fax or mail it. Paying someone makes sense if you are unsure what to report.
+- **Your [one-owner LLC had nothing reportable](/resources/form-5472-no-income/).** Our [free check](/tools/do-i-need-to-file/) tells you. If it says you do not need to file, you can still file one to keep a clean record. Talk to us.
 - **Your partnership had no income, no deductions and no credits.** The 1065 instructions say it need not file. Check the quote above against your own year.
 - **You need older years.** We cover the coming season only. For earlier years, speak to a US CPA, enrolled agent or attorney.
 - **You want someone to speak for you before the IRS.** We cannot. Choose an attorney, CPA or enrolled agent.
+
+## For your adviser: the IRS rulings on owner changes
+
+Two IRS revenue rulings deal with each direction of change:
+
+- **One owner becomes two.** Revenue Ruling 99-5 covers a single-member LLC that becomes an entity with more than one owner. It holds that the LLC "is converted to a partnership when the new member, B, purchases an interest in the disregarded entity from the owner, A." It reaches the same result when the new member "contributes cash to the LLC."
+- **Two owners become one.** Revenue Ruling 99-6 covers one person buying all the interests in a partnership LLC. It holds: "The AB partnership terminates under 708(b)(1)(A) when B purchases A's entire interest in AB."
+
+Both rulings have limits. They use simple facts: an LLC formed in a US state, unrelated buyers, no debt. Each LLC is classed as disregarded or as a partnership, not as a corporation. Neither one says anything about Form 5472 or a foreign owner.
 
 ## Common questions
 
@@ -146,7 +140,7 @@ No. A one-owner LLC that has not elected corporate status is disregarded by defa
 
 ### My LLC had two owners and now has one. What do I file?
 
-The regulation says the LLC becomes disregarded when membership drops to one. Revenue Ruling 99-6 says a partnership terminates when one partner buys the other's entire interest. The return details for the year of the change are not covered here. Ask before the due date.
+The regulation says the LLC becomes disregarded when membership drops to one. The return details for the year of the change are not covered here. Ask before the due date.
 
 ### Can my husband or wife and I treat our LLC as having one owner?
 
@@ -177,7 +171,7 @@ All checked 2026-12-17.
 - 26 CFR 1.6038A-1(c)(1): https://www.law.cornell.edu/cfr/text/26/1.6038A-1
 - IRS Instructions for Form 5472, rev. 12/2026 (pro forma 1120, fax or mail, 7004, penalty): https://www.irs.gov/instructions/i5472
 - IRS Instructions for Form 1120 (4th month due date): https://www.irs.gov/instructions/i1120
-- IRS Instructions for Form 1065, 2025 edition (due date, who must file, penalty, 7004): https://www.irs.gov/instructions/i1065
+- IRS Instructions for Form 1065, 2025 edition (due date, who must file, penalty, e-file, 7004): https://www.irs.gov/instructions/i1065
 - IRS Instructions for Form 7004, rev. 12/2025: https://www.irs.gov/instructions/i7004
 - Revenue Ruling 99-5: https://www.irs.gov/pub/irs-drop/rr-99-5.pdf
 - Revenue Ruling 99-6: https://www.irs.gov/pub/irs-drop/rr-99-6.pdf
