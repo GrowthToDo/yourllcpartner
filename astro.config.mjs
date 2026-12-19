@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import tableLabels from './src/plugins/table-labels.mjs';
+import guideStructure from './src/plugins/guide-structure.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // lastmod for guides = the frontmatter `updated` date (the date official sources were last checked).
@@ -25,6 +26,7 @@ export default defineConfig({
       },
     }),
   ],
-  // Default Markdown processor (same defaults as Astro's), plus data-label on 3+ column tables.
-  markdown: { processor: satteri({ hastPlugins: [tableLabels] }) },
+  // Default Markdown processor (same defaults as Astro's), plus data-label on 3+ column tables
+  // and the guide layout pass (src/plugins/guide-structure.mjs, guides only).
+  markdown: { processor: satteri({ hastPlugins: [tableLabels, guideStructure] }) },
 });

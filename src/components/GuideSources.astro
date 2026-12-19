@@ -1,0 +1,42 @@
+---
+// One sources block for a guide: titles as link text with a domain chip, then the guide's own
+// notes on what was read (the old in-body "Sources and dates" section, moved here at build time).
+// design review 2026-12-19, item D-40.
+interface Props { checked: string; links: [string, string][]; notesHtml?: string }
+const { checked, links, notesHtml } = Astro.props;
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+// Notes: paragraphs stay visible (they hold caveats); the per-source lists fold away.
+const parts = notesHtml ? notesHtml.split(/(?=<(?:ul|ol)[\s>])|(?<=<\/(?:ul|ol)>)/) : [];
+const visible = parts.filter((p) => !/^<(ul|ol)[\s>]/.test(p)).join('');
+const lists = parts.filter((p) => /^<(ul|ol)[\s>]/.test(p)).join('');
+---
+<section class="gsrc" aria-labelledby="official-sources">
+  <h2 id="official-sources">Official sources ({links.length}) <span aria-hidden="true">·</span> checked {checked}</h2>
+  <ul class="gsrc-list">
+    {links.map(([n, u]) => <li><span class="gsrc-chip">{host(u)}</span> <a href={u} rel="noopener">{n}</a></li>)}
+  </ul>
+  {visible && <div class="gsrc-notes" set:html={visible} />}
+  {lists && (
+    <details class="gsrc-more">
+      <summary>What we read on each page</summary>
+      <div class="gsrc-notes" set:html={lists} />
+    </details>
+  )}
+</section>
+<style>
+  .gsrc { margin-top: 48px; padding: 20px 24px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: #fff; font-size: 15px; color: var(--slate); }
+  .gsrc h2 { margin: 0; font: 700 15px/1.4 var(--sans); letter-spacing: 0; color: var(--navy); }
+  .gsrc h2 span { color: var(--slate); font-weight: 500; }
+  .gsrc ul { margin: 10px 0 0; padding-left: 18px; }
+  .gsrc li { font-size: 15px !important; line-height: 1.5 !important; }
+  .gsrc li + li { margin-top: 6px !important; }
+  .gsrc-chip, .gsrc :global(.src-chip) { display: inline-block; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--mist); font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--slate); vertical-align: 1px; white-space: nowrap; margin-right: 2px; }
+  .gsrc :global(a.src-chip) { padding: 2px 8px; line-height: 18px; margin: 0; }
+  .gsrc :global(.src-chip) { color: var(--navy-600); text-decoration: none; }
+  .gsrc :global(.src-chip:hover) { text-decoration: underline; }
+  .gsrc-notes :global(p) { margin: 12px 0 0; font-size: 14px !important; line-height: 1.55 !important; }
+  .gsrc-notes :global(li) { font-size: 14px !important; }
+  .gsrc-more { margin-top: 12px; }
+  .gsrc-more summary { cursor: pointer; font-weight: 700; color: var(--navy-600); font-size: 14px; min-height: 24px; }
+  @media (max-width: 600px) { .gsrc { padding: 16px 16px; } }
+</style>

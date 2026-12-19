@@ -1,0 +1,25 @@
+---
+// One author and date line under a guide's H1: photo, name, role, checked date, read time.
+// design review 2026-12-19, item D-39. `checked` must come from real data (a guide's `updated`).
+import type { Person } from '../data/team';
+interface Props { person: Person | null; checked: string; minutes: number }
+const { person, checked, minutes } = Astro.props;
+---
+<div class="ameta">
+  {person && <a href={`/about/team/#${person.key}`} class="ameta-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></a>}
+  <div>
+    {person && <p class="ameta-who">Written by <a href={`/about/team/#${person.key}`}>{person.name}</a><span class="ameta-sep">, </span><span class="ameta-role">{person.role}, Your LLC Partner</span></p>}
+    <p class="ameta-when">Checked against official sources: <span class="nw">{checked}</span> <span aria-hidden="true">·</span> <span class="nw">{minutes} min read</span></p>
+  </div>
+</div>
+<style>
+  .ameta { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 0; border-block: 1px solid var(--line); font-size: 15px; color: var(--slate); }
+  .ameta p { margin: 0; line-height: 1.45; font-size: 15px; }
+  .ameta-who a { font-weight: 700; color: var(--navy); }
+  .ameta-role { color: var(--slate); }
+  .nw { white-space: nowrap; }
+  .ameta-when { font-size: 14px !important; margin-top: 2px !important; }
+  .ameta-photo { flex: none; }
+  .ameta-photo img { display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  @media (max-width: 600px) { .ameta-sep { display: none; } .ameta-role { display: block; } }
+</style>

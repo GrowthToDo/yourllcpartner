@@ -208,3 +208,6 @@ li span,dd span,td span,p span{text-wrap:pretty}
 .table.facts{max-width:880px}
 .table.facts th{width:190px}
 @media (max-width:860px){.grid.cols-2{grid-template-columns:minmax(0,1fr)}}
+/* design review 2026-12-19, D-60 (guides branch): on phones the breadcrumb drops its last item
+   (the page title, which the H1 repeats) when the trail has 3 or more items */
+@media (max-width:600px){.crumbs li:last-child:not(:nth-child(-n+2)){display:none}}

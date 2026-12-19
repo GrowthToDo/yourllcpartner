@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import { EMAIL, GA_ID } from '../config';
 ---
 <Base title="Privacy | Your LLC Partner" description="What this website collects and why." crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
-  <div class="wrap page-head prose">
+  <div class="wrap page-head prose legal">
     <h1>Privacy</h1>
-    <div class="notice">Draft. Not yet reviewed by a lawyer.</div>
+    <p class="micro legal-date">Last updated: 14 December 2026.</p>
     <h2>Who we are</h2>
     <p>Your LLC Partner is run by Gautham and Sathyanand. We decide how your data is used.</p>
     <h2>Email sign-up</h2>
@@ -36,6 +36,11 @@ import { EMAIL, GA_ID } from '../config';
     <p>Our service is for adults. We do not knowingly collect data from anyone under 18.</p>
     <h2>Changes</h2>
     <p>If we change this note, we change the date below.</p>
-    <p class="micro">Last updated: 14 December 2026.</p>
   </div>
 </Base>
+<style>
+  /* design review 2026-12-19, D-62: short legal sections get a smaller heading scale */
+  .legal h2 { margin-top: 36px; font: 700 21px/1.3 var(--sans); letter-spacing: 0; }
+  .legal h2 + p { margin-top: 8px; }
+  .legal h1 + .legal-date { margin-top: 16px; }
+</style>

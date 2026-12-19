@@ -1,0 +1,19 @@
+---
+// A guide's own closing "ask us" section, shown as a CTA block with a WhatsApp button.
+// The section's words come unchanged from the guide (moved here at build time).
+// design review 2026-12-19, item D-06.
+interface Props { html: string; wa: string }
+const { html, wa } = Astro.props;
+---
+<section class="closing-cta" aria-label="Ask us">
+  <div class="cc-body" set:html={html} />
+  <div class="cc-actions"><a class="btn" href={wa}>Message us on WhatsApp</a></div>
+</section>
+<style>
+  .closing-cta { margin-top: 56px; padding: 28px 28px 26px; background: var(--mist); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; }
+  .cc-body :global(h2) { margin: 0; font-size: clamp(24px, 2.6vw, 30px); }
+  .cc-body :global(p), .cc-body :global(ol), .cc-body :global(ul) { margin-top: 12px; }
+  .cc-body :global(p:first-of-type) { margin-top: 14px; }
+  .cc-actions { margin-top: 20px; }
+  @media (max-width: 600px) { .closing-cta { padding: 22px 18px; } }
+</style>
