@@ -208,3 +208,25 @@ li span,dd span,td span,p span{text-wrap:pretty}
 .table.facts{max-width:880px}
 .table.facts th{width:190px}
 @media (max-width:860px){.grid.cols-2{grid-template-columns:minmax(0,1fr)}}
+
+/* design review: tools (2026-12-19, dr-tools branch). D-48 errors, D-54 shared tool look, D-64 quiz height, D-67 print */
+.tool{border:1px solid var(--line);border-radius:12px;padding:28px;background:#fff;margin-top:32px}
+.tool-result{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.tool-total{font:600 36px/1.15 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums;margin:0}
+.tool-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.quiz.tool{min-height:0}
+.tool [hidden],.tool-actions[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.field-err{color:#a12622;font:700 15px/1.4 var(--sans);margin:6px 0 0;max-width:none}
+label>.field-err{margin-top:0}
+.tool [aria-invalid="true"],.dc [aria-invalid="true"]{border-color:#a12622;box-shadow:0 0 0 1px #a12622}
+fieldset.has-err{border-color:#a12622;box-shadow:0 0 0 1px #a12622}
+@media (max-width:860px){.tool{padding:22px 18px}.tool-total{font-size:30px}}
+@media print{
+@page{margin:16mm}
+body:has([data-print-tool]) :is(.skip,.site-head,.crumbs,.mid-cta,.cta,.site-foot,.consent,.ylp-chat){display:none!important}
+body:has([data-print-tool]) [data-print-tool]~*{display:none!important}
+[data-print-tool]{border:0;padding:0;margin-top:16px;max-width:none}
+[data-print-tool] :is(button,.btn,.rc-jump,.link){display:none!important}
+[data-print-tool] .rc-res{position:static;max-height:none;overflow:visible}
+}
