@@ -26,6 +26,8 @@ No signature is required on Form 7004. The extension is generally six months, wi
 
 It does not give more time to pay any tax. It also does not extend your personal Form 1040-NR.
 
+Missing the date without an extension has a cost. See [the Form 5472 penalty guide](/resources/form-5472-penalty/).
+
 ## Keep the proof
 
 Keep the fax transmission report or mailing receipt. It shows when you sent the form.
