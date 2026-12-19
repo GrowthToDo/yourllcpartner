@@ -19,7 +19,8 @@ a{color:var(--navy-600);text-underline-offset:3px}
 html{scroll-padding-top:88px}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px}
 .nav-menu{display:none}
-.logo{font:700 21px var(--serif);color:var(--navy);text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:.41em;font:700 21px var(--serif);color:var(--navy);text-decoration:none}
+.logo-mark{flex:none;width:1.45em;height:1.45em}
 .logo i{font-style:normal;color:var(--gold)}
 .nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
@@ -117,7 +118,8 @@ section,.cta{padding:64px 0}
 .quiz{padding:22px 18px}
 .nav{flex-wrap:nowrap;gap:10px;padding-top:12px;padding-bottom:12px}
 .nav-wide{display:none}
-.logo{font-size:18px;margin-right:auto;white-space:nowrap}
+.logo{font-size:17px;gap:.35em;margin-right:auto;white-space:nowrap}
+.logo-mark{width:1.35em;height:1.35em}
 .nav-cta{white-space:nowrap}
 .nav-menu{display:block}
 .nav-menu summary{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--navy);cursor:pointer;list-style:none}
@@ -134,6 +136,7 @@ html{scroll-padding-top:80px}
 .nav-us{display:none}
 .nav-menu summary{width:36px;height:36px}
 }
+@media (max-width:339px){.logo-mark{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .card p.was{font-size:14px}
 .card p.tag{font-size:13px;font-weight:700;color:var(--gold-text)}
