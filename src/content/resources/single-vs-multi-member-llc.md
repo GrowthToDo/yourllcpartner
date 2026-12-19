@@ -138,6 +138,10 @@ Both rulings have limits. They use simple facts: an LLC formed in a US state, un
 
 No. A one-owner LLC that has not elected corporate status is disregarded by default, so it does not file a partnership return. If it is foreign-owned and has a reportable transaction, it files Form 5472 with a pro forma Form 1120 instead.
 
+### Does a multi-member LLC file Form 5472?
+
+Not as a partnership, by our reading. The Form 5472 instructions say the filer is a "reporting corporation": "A 25% foreign-owned U.S. corporation (including a foreign-owned U.S. disregarded entity (DE))". They define that entity as "a domestic DE that is wholly owned by a foreign person." An LLC with two owners, taxed as a partnership, is neither. If your LLC chose to be taxed as a corporation, the answer can change. The IRS text does not say this in one sentence about partnerships, so ask us before you decide.
+
 ### My LLC had two owners and now has one. What do I file?
 
 The regulation says the LLC becomes disregarded when membership drops to one. The return details for the year of the change are not covered here. Ask before the due date.

@@ -55,6 +55,12 @@ The regulation adds an example. A foreign owner forms an LLC and contributes ass
 
 **Example:** You send $2,000 from your own bank to the LLC's account to start it, and it is not a loan. That is a contribution. It goes in Part V, with a short description on the attached statement.
 
+**What the statement can look like.** The instructions only say "Describe these on an attached statement." We found no template or required wording in them. Here is a plain example of ours, not an IRS format:
+
+> Form 5472, Part V. Contribution by the sole member to the LLC, 14 March 2026, $2,000 in cash, paid into the LLC bank account to start the business. Not a loan. Distribution by the LLC to the sole member, 20 November 2026, $1,000 in cash.
+
+Each line gives the date, the amount, what moved and why. Keep the bank record behind every line.
+
 ## Money the LLC pays you
 
 A distribution is usually money or property the LLC pays to its owner and does not expect back. It goes in Part V, under the same sentence quoted above: "including contributions to, and distributions from, the entity."
