@@ -1,16 +1,79 @@
 ---
+// Footer: brand column, link groups (collapsible on phones), bottom bar. Design review D-23.
 import { services } from '../data/services';
 import { tools } from '../data/tools';
+import { BRAND, EMAIL, waLink } from '../config';
+const groups: [string, [string, string][]][] = [
+  ['Services', services.map((s) => [s.name, `/services/${s.slug}/`] as [string, string])],
+  ['Free tools', tools.map((t) => [t.name, `/tools/${t.slug}/`] as [string, string])],
+  ['By country', [['India', '/us-llc-tax/india/'], ['Canada', '/us-llc-tax/canada/'], ['United Kingdom', '/us-llc-tax/uk/'], ['Spain', '/us-llc-tax/spain/'], ['UAE', '/us-llc-tax/uae/']]],
+  ['Company', [['About', '/about/'], ['Team', '/about/team/'], ['How we review', '/how-we-review/'], ['Pricing', '/pricing/'], ['Resources', '/resources/'], ['Contact', '/contact/']]],
+  ['Legal', [['Document security', '/security/'], ['Privacy', '/privacy/'], ['Terms', '/terms/']]],
+];
 ---
 <footer class="site-foot">
   <div class="wrap">
-    <div class="cols">
-      <div><strong>Services</strong><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
-      <div><strong>Free tools</strong><ul>{tools.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}<li><a href="/resources/">Resources</a></li></ul></div>
-      <div><strong>By country</strong><ul><li><a href="/us-llc-tax/india/">India</a></li><li><a href="/us-llc-tax/canada/">Canada</a></li><li><a href="/us-llc-tax/uk/">United Kingdom</a></li><li><a href="/us-llc-tax/spain/">Spain</a></li><li><a href="/us-llc-tax/uae/">UAE</a></li></ul></div>
-      <div><strong>Company</strong><ul><li><a href="/about/">About</a></li><li><a href="/about/team/">Team</a></li><li><a href="/how-we-review/">How we review</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-      <div><strong>Legal</strong><ul><li><a href="/security/">Document security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1e3a5f"/><path d="M8 17l5 5 11-12" fill="none" stroke="#e8b04b" stroke-width="4"/></svg><span>{BRAND}<i>.</i></span></a>
+        <p>A tax filing service for founders who own a US LLC from outside the United States.</p>
+        <a class="btn small" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a>
+        <p class="foot-mail">Email: {EMAIL}</p>
+      </div>
+      <div class="foot-groups">
+        {groups.map(([title, links]) => (
+          <details class="foot-group" open>
+            <summary>{title}</summary>
+            <ul>{links.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
+          </details>
+        ))}
+      </div>
     </div>
-    <p>Your LLC Partner is not affiliated with the IRS or any state agency. We do not give legal or tax advice through this website. We cannot represent you before the IRS.</p>
+    <div class="foot-bar">
+      <p>© 2026 {BRAND}</p>
+      <p>Your LLC Partner is not affiliated with the IRS or any state agency. We do not give legal or tax advice through this website. We cannot represent you before the IRS.</p>
+    </div>
   </div>
 </footer>
+<script>
+  // Phones: groups start closed and open on tap. Wider screens: always open.
+  const mq = window.matchMedia('(max-width: 600px)');
+  const groups = document.querySelectorAll<HTMLDetailsElement>('.foot-group');
+  const sync = () => groups.forEach((d) => { d.open = !mq.matches; });
+  sync();
+  mq.addEventListener('change', sync);
+  groups.forEach((d) => d.querySelector('summary')!.addEventListener('click', (e) => { if (!mq.matches) e.preventDefault(); }));
+</script>
+<style>
+  .foot-top { display: grid; grid-template-columns: minmax(250px, 1.4fr) minmax(0, 5fr); gap: 40px; }
+  .foot-brand .btn { white-space: nowrap; }
+  .foot-brand p { margin-top: 12px; color: var(--on-navy); line-height: 1.55; max-width: 30ch; }
+  .foot-logo { display: inline-flex; align-items: center; gap: 10px; font: 700 19px var(--serif); color: #fff; }
+  .foot-logo:hover { text-decoration: none !important; }
+  .foot-logo i { font-style: normal; color: var(--gold); }
+  .foot-brand .btn { margin-top: 18px; background: #fff; color: var(--navy); border-color: #fff; }
+  .foot-brand .btn:hover { background: var(--mist); text-decoration: none; }
+  .foot-brand .foot-mail { font-size: 13px; margin-top: 12px; }
+  .foot-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+  .foot-group summary { display: block; color: #fff; font-weight: 700; margin-bottom: 10px; list-style: none; cursor: default; }
+  .foot-group summary::-webkit-details-marker { display: none; }
+  .foot-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot-bar { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid #ffffff1f; font-size: 13px; }
+  .foot-bar p { margin: 0; }
+  .foot-bar p:last-child { max-width: 80ch; }
+  @media (max-width: 1000px) {
+    .foot-top { grid-template-columns: minmax(0, 1fr); }
+    .foot-brand p { max-width: 52ch; }
+    .foot-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .foot-groups { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .foot-group { border-bottom: 1px solid #ffffff1f; }
+    .foot-group:first-child { border-top: 1px solid #ffffff1f; }
+    .foot-group summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; cursor: pointer; }
+    .foot-group summary::after { content: "+"; font-size: 22px; color: var(--gold); }
+    .foot-group[open] summary::after { content: "\2212"; }
+    .foot-group ul { padding-bottom: 14px; gap: 0; }
+    .foot-bar { margin-top: 28px; padding-top: 20px; border-top: 0; padding-bottom: 64px; }
+  }
+</style>

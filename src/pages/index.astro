@@ -6,7 +6,7 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 import Faq from '../components/Faq.astro';
 import SourceNote from '../components/SourceNote.astro';
 import { S, CHECKED } from '../data/sources';
-import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, OFFER_HEADLINE } from '../config';
+import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '../config';
 ---
 <Base title="US tax filing for non-US LLC owners | Your LLC Partner" description="Form 5472, Form 1065, extensions and 1040-NR for founders who own a US LLC from abroad. You approve before we send.">
   <div class="wrap hero split">
@@ -14,9 +14,10 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, OFFER_HEADLINE } from 
       <h1>US LLC tax filing for <span style="white-space:nowrap">non-resident</span> founders.</h1>
       <p class="sub">For founders outside the US who own a US LLC. No US income? You may still need to file.</p>
       {SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
-      <div class="actions"><a class="btn" href="/tools/do-i-need-to-file/">Check if I need to file</a><a href="/services/">See services</a></div>
-      <p class="micro">{OFFER_ON ? <Fragment><strong>{OFFER_HEADLINE}</strong> Form 5472 filing <s>$249</s> $149, from $349 with loans, related companies or imports. <a href="/pricing/">See offer terms</a>.</Fragment> : 'Form 5472 filing $249, from $349 with loans, related companies or imports.'}</p>
-      <WaitlistForm id="email-top" />
+      <div class="actions"><a class="btn" href="/tools/do-i-need-to-file/">Check if I need to file</a><a class="btn secondary" href={waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')}>Message us on WhatsApp</a></div>
+      {OFFER_ON
+        ? <a class="offer-pill hero-pill" href="/pricing/">Launch offer: Form 5472 filing <s>$249</s> $149 <span aria-hidden="true">→</span></a>
+        : <p class="micro">Form 5472 filing $249, from $349 with loans, related companies or imports.</p>}
     </div>
     <div class="card" aria-label="Example of the steps of one filing">
       <h2 class="h3">Your 2026 filing (example)</h2>
@@ -57,7 +58,7 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, OFFER_HEADLINE } from 
       </div>
       <div>
         <h3>Go to a CPA or EA if</h3>
-        <ul class="ticks">
+        <ul class="cross">
           <li>The IRS sent a letter or penalty notice, or you need someone to represent you.</li>
           <li>Earlier years were due and not filed.</li>
           <li>You need income tax advice or a treaty position.</li>
@@ -77,5 +78,16 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, OFFER_HEADLINE } from 
       <SourceNote checked={CHECKED} links={[S.i5472, S.i1065]} />
     </div>
   </section>
+  <section class="tight wait-band">
+    <div class="wrap">
+      <WaitlistForm id="email-top" />
+    </div>
+  </section>
   <CtaBand />
 </Base>
+<style>
+  .hero-pill { text-decoration: none; }
+  .hero-pill:hover { text-decoration: underline; }
+  .hero-pill s { font-weight: 500; opacity: .8; }
+  .wait-band :global(.wait) { margin-top: 0; }
+</style>
