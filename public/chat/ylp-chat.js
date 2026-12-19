@@ -287,6 +287,16 @@
   root.appendChild(panel);
   root.appendChild(launcher);
 
+  /* phones: hide the launcher while the closing band or footer is on screen (both carry WhatsApp) */
+  if ("IntersectionObserver" in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      root.setAttribute("data-away", seen.size ? "true" : "false");
+    });
+    document.querySelectorAll(".cta, .site-foot").forEach(function (n) { io.observe(n); });
+  }
+
   /* ---------- behaviour ---------- */
   var started = false;
   var opened = false;

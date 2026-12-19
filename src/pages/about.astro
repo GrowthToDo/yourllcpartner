@@ -117,7 +117,12 @@ const schema = [
       </div>
     </section>
   </div>
-  <CtaBand />
+    <CtaBand
+    title="Questions about your filing?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')]}
+    secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
 <style>
   .lead p, .sec p, .sec li, .sec dd, .more, .svc-card span { text-wrap: pretty; }

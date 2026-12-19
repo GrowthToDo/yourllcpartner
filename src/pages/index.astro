@@ -84,7 +84,12 @@ import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '../conf
       <WaitlistForm id="email-top" />
     </div>
   </section>
-  <CtaBand />
+    <CtaBand
+    title="Questions about your filing?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')]}
+    secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
 <style>
   .trk-card .h3 { margin: 0 0 18px; }

@@ -113,6 +113,9 @@ html.ylp-chat-lock,html.ylp-chat-lock body{overflow:hidden}
 /* phones: the cookie banner spans the width, so hide the launcher until it is answered */
 @media (max-width:40rem){
   body:has(#consent:not([hidden])) .ylp-chat[data-open="false"]{display:none}
+  /* smaller bubble, and out of the way over the closing band and footer */
+  .ylp-chat__launcher{width:48px;height:48px}
+  .ylp-chat[data-open="false"][data-away="true"]{display:none}
 }
 /* phones: smaller launcher; it steps aside while the reader scrolls down and over the CTA band or footer,
    which already carry WhatsApp (design review D-16) */
