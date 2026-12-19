@@ -3,6 +3,15 @@ import Base from '../../layouts/Base.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { waLink } from '../../config';
+import { services } from '../../data/services';
+const by = (slug: string) => services.find((x) => x.slug === slug)!;
+// "Which one do I need?" rows: each situation is copied from the service's own page. Design review D-57.
+const pick: [string, string][] = [
+  [by('form-5472-filing').forWho[0], 'form-5472-filing'],
+  [by('form-1065-filing').forWho[0], 'form-1065-filing'],
+  [by('form-7004-extension').forWho[0], 'form-7004-extension'],
+  [by('1040-nr-filing').intro.split('. ')[0] + '.', '1040-nr-filing'],
+];
 import TalkTo from '../../components/TalkTo.astro';
 ---
 <Base title="US LLC tax filing services for non-residents | Your LLC Partner" description="Tax filing services for non-US owners of US LLCs: Form 5472, extensions, Form 1065 and 1040-NR." crumbs={[{ name: 'Services', href: '/services/' }]}>
@@ -12,6 +21,15 @@ import TalkTo from '../../components/TalkTo.astro';
     <TalkTo />
     <ServiceCards level={2} />
   </div>
+  <section class="alt tight">
+    <div class="wrap">
+      <h2>Which one do I need?</h2>
+      <ul class="pick">
+        {pick.map(([when, slug]) => <li><span>{when}</span><a href={`/services/${slug}/`}>{by(slug).name} <span aria-hidden="true">→</span></a></li>)}
+        <li><span>Not sure?</span><a href="/tools/do-i-need-to-file/">Take the free filing check <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
   <CtaBand
     title="Questions about your LLC’s filing?"
     text="Message Gautham on WhatsApp. He replies within two working days."
@@ -19,3 +37,11 @@ import TalkTo from '../../components/TalkTo.astro';
     secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
   />
 </Base>
+<style>
+  .pick { list-style: none; padding: 0; margin: 28px 0 0; max-width: 900px; border-top: 1px solid var(--line); }
+  .pick li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 32px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); max-width: none; }
+  .pick li > span { color: var(--ink); }
+  .pick a { font-weight: 700; text-decoration: none; }
+  .pick a:hover { text-decoration: underline; }
+  @media (max-width: 700px) { .pick li { grid-template-columns: minmax(0, 1fr); } }
+</style>

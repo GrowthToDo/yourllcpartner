@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import SourceNote from '../../components/SourceNote.astro';
+import CountryToc from '../../components/CountryToc.astro';
 import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
 import { services } from '../../data/services';
+import { country } from '../../data/countries';
 
 const svc = (slug: string) => services.find((s) => s.slug === slug)!;
 const f5472 = svc('form-5472-filing');
@@ -15,7 +17,8 @@ const P1065 = svc('form-1065-filing').price;
 // Source text: YourLLCPartner/marketing/country-pages/spain-draft-2026-12-17-v3.md.
 // Keep every text block below easy to edit. Visuals are HTML/CSS only. Styles use the cps- prefix.
 
-const path = '/us-llc-tax/spain/';
+const C = country('spain');
+const path = C.path;
 const msgOne = 'Hi Gautham, I live in Spain and own a US LLC on my own. Money moved in 2026: yes / no / not sure. Do I need Form 5472?';
 const msgAdviser = 'Hi Gautham, I live in Spain and own a US LLC. My adviser needs my US filing papers by __. Can you help?';
 const msgTwo = 'Hi Gautham, I live in Spain and own a US LLC with my spouse / other owners. What do we file for 2026?';
@@ -24,8 +27,8 @@ const waAdviser = waLink(msgAdviser);
 const waTwo = waLink(msgTwo);
 const waEnd = waLink('Hi Gautham, I live in Spain and own a US LLC. It has __ owner(s). Money moved in 2026: yes / no / not sure.');
 
-const title = 'US LLC Owner in Spain: Form 5472 and Modelo 720 Dates';
-const description = "Live in Spain and own a US LLC? Form 5472 is due 15 April 2027. Spain's Modelo 720 may be due 31 March. See both dates and what to ask your adviser.";
+const title = C.title;
+const description = C.description;
 
 // Used on the page and by the copy button.
 const questions = [
@@ -66,22 +69,24 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
 <Base
   title={title}
   description={description}
-  crumbs={[{ name: 'US LLC filing from Spain', href: path }]}
+  crumbs={C.crumbs}
   schema={schema}
 >
   <!-- HERO -->
-  <div class="wrap cps-hero">
+  <div class="wrap ctry-hero">
     <div>
       <h1>Living in Spain with a US LLC: Form 5472, Modelo 720 and your dates</h1>
-      <p class="sub">If you live in Spain and alone own a US LLC, and it has not chosen to be taxed as a corporation, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong>. For 2026 it is due by <strong>15 April 2027</strong>, even with no sales. Spain may want <strong>Modelo 720</strong>, its report on assets abroad, by <strong>31 March 2027</strong>. One does not replace the other.</p>
+      <div class="ctry-answer">
+        <p class="sub">If you live in Spain and alone own a US LLC, and it has not chosen to be taxed as a corporation, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong>. For 2026 it is due by <strong>15 April 2027</strong>, even with no sales. Spain may want <strong>Modelo 720</strong>, its report on assets abroad, by <strong>31 March 2027</strong>. One does not replace the other.</p>
+      </div>
       <p>We prepare the US forms, you approve them, and we fax them. We file nothing in Spain. {OFFER_ON ? <Fragment><strong>{PO}</strong> for the first 27 LLCs to accept our quote, until 15 March 2027 at the latest, then {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} Some cases start at {PX}. <a href="#price">See the price and terms</a>.</p>
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#adviser-questions">Questions for your adviser</a></div>
       <p class="micro">Gautham replies within two working days.</p>
-      <p class="cps-two"><strong>More than one owner, or married?</strong> Your form and date may be different. <a href="#two-owners">Check your case</a>.</p>
+      <p class="ctry-two"><strong>More than one owner, or married?</strong> Your form and date may be different. <a href="#two-owners">Check your case</a>.</p>
       {SHOW_EXPERIENCE_LINE ? <p class="proof">{EXPERIENCE_LINE} <a href="/how-we-review/">See how we review a filing</a>.</p> : <p class="proof"><a href="/how-we-review/">See how we review a filing</a>.</p>}
       <p class="micro"><em>Written by Gautham and the Your LLC Partner team. Last checked against official sources: 17 December 2026. For people who are not US citizens, green card holders or US residents, and own the LLC in their own name.</em></p>
     </div>
-    <aside class="card cps-glance" aria-label="The two reports at a glance">
+    <aside class="card ctry-glance" aria-label="The two reports at a glance">
       <p class="tag">At a glance</p>
       <dl>
         <div><dt>Spain</dt><dd>Modelo 720, if you pass the €50,000 limit: by <strong>31 March 2027</strong></dd></div>
@@ -94,18 +99,17 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
     </aside>
   </div>
 
-  <nav class="wrap cps-toc" aria-label="On this page">
-    <span>On this page</span>
-    <a href="#dates">Your dates</a>
-    <a href="#example">Example</a>
-    <a href="#adviser-questions">Adviser questions</a>
-    <a href="#irs">Form 5472</a>
-    <a href="#modelo-720">Modelo 720</a>
-    <a href="#price">Price and steps</a>
-    <a href="#checklist">Checklist</a>
-    <a href="#two-owners">Two owners</a>
-    <a href="#faq">Questions</a>
-  </nav>
+  <CountryToc items={[
+    ['#dates', 'Your dates'],
+    ['#example', 'Example'],
+    ['#adviser-questions', 'Adviser questions'],
+    ['#irs', 'Form 5472'],
+    ['#modelo-720', 'Modelo 720'],
+    ['#price', 'Price and steps'],
+    ['#checklist', 'Checklist'],
+    ['#two-owners', 'Two owners'],
+    ['#faq', 'Questions'],
+  ]} />
 
   <!-- DATES -->
   <section id="dates" class="cps-sec">
@@ -129,7 +133,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
           </tbody>
         </table>
       </div>
-      <div class="notice cps-warn"><strong>Closed your LLC during 2026?</strong> Your US date may be earlier. The IRS rule is generally the 15th day of the 4th month after the LLC was dissolved. An LLC dissolved in September 2026 would be due in January 2027. Message us before you rely on 15 April. Our <a href="/tools/llc-tax-deadlines/">deadlines tool</a> has the other US dates.</div>
+      <div class="notice cps-warn"><strong>Closed your LLC during 2026?</strong> Your US date may be earlier. The IRS rule is generally the 15th day of the 4th month after the LLC was dissolved. An LLC dissolved in September 2026 would be due in January 2027. Message us before you rely on 15 April. Our <a href="/tools/llc-tax-deadlines/">deadlines&nbsp;tool</a> has the other US dates.</div>
 
       <div class="cps-cols">
         <div>
@@ -201,10 +205,10 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
         <div class="card cps-count">
           <h3>These usually count</h3>
           <ul>
-            <li><span class="cps-ico in" aria-hidden="true">&darr;</span>money you put into the LLC</li>
-            <li><span class="cps-ico out" aria-hidden="true">&uarr;</span>money you took out, including a transfer to your account in Spain</li>
-            <li><span class="cps-ico set" aria-hidden="true">&#9998;</span>what was paid in 2026 to set the LLC up, or to close it</li>
-            <li><span class="cps-ico loan" aria-hidden="true">&#8644;</span>loans between you and the LLC, including an old one that is still unpaid</li>
+            <li><span class="cps-ico in" aria-hidden="true" data-i="&darr;"></span>money you put into the LLC</li>
+            <li><span class="cps-ico out" aria-hidden="true" data-i="&uarr;"></span>money you took out, including a transfer to your account in Spain</li>
+            <li><span class="cps-ico set" aria-hidden="true" data-i="&#9998;"></span>what was paid in 2026 to set the LLC up, or to close it</li>
+            <li><span class="cps-ico loan" aria-hidden="true" data-i="&#8644;"></span>loans between you and the LLC, including an old one that is still unpaid</li>
           </ul>
         </div>
       </div>
@@ -390,21 +394,6 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
 </Base>
 
 <style is:global>
-  .cps-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:32px;padding-bottom:48px}
-  .cps-hero p{margin-top:16px}
-  .cps-hero .sub{margin-top:20px}
-  .cps-hero h1{font-size:clamp(30px,4vw,46px)}
-  .cps-two{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
-  .cps-glance{position:sticky;top:96px}
-  .cps-glance dl{margin:6px 0 0;display:grid;gap:0}
-  .cps-glance dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .cps-glance dl div:last-child{border:0}
-  .cps-glance dt{font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-  .cps-glance dd{margin:0;color:var(--ink);font-size:16px}
-  .cps-toc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px;border-block:1px solid var(--line);font-size:14px;max-width:none}
-  .cps-toc span{font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
-  .cps-toc a{font-weight:700;text-decoration:none}
-  .cps-toc a:hover{text-decoration:underline}
   .cps-sec{padding:72px 0}
   .cps-sec .lead{max-width:66ch}
   .cps-sec p+p{margin-top:14px}
@@ -480,11 +469,9 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
     .cps-steps li:not(:last-child)::after{display:none}
   }
   @media (max-width:860px){
-    .cps-hero,.cps-cols,.cps-cards,.cps-sheet-cols{grid-template-columns:minmax(0,1fr)}
-    .cps-hero,.cps-cols{gap:28px}
-    .cps-glance{position:static}
+    .cps-cols,.cps-cards,.cps-sheet-cols{grid-template-columns:minmax(0,1fr)}
+    .cps-cols{gap:28px}
     .cps-sec{padding:52px 0}
-    .cps-glance dl div{grid-template-columns:96px 1fr}
     .cps-sheet{padding:20px 16px}
     .cps-tl{padding:18px 16px}
     .cps-row{grid-template-columns:minmax(0,1fr);gap:4px}

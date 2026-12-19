@@ -1,7 +1,7 @@
 ---
 import { RATES, YEARS } from '../data/exchange-rates';
 ---
-<div class="sched">
+<div class="sched tool">
   <noscript><p>Turn on JavaScript to build a schedule. You can also copy rates from the table below by hand.</p></noscript>
   <div id="rs" hidden>
     <div class="rs-fields">
@@ -26,6 +26,9 @@ import { RATES, YEARS } from '../data/exchange-rates';
       <label data-mode="own">Where the rate comes from
         <input id="rs-source" type="text" autocomplete="off">
       </label>
+      <label data-mode="own">Rate date (optional)
+        <input id="rs-date" type="date" autocomplete="off">
+      </label>
     </div>
     <label class="rs-wide">Amounts in that currency, one per line, amount last
       <textarea id="rs-lines" rows="5" spellcheck="false" placeholder={'Capital contribution 250,000\nLoan from owner 100,000\n4 March, money taken out 45,500.50'}></textarea>
@@ -40,20 +43,21 @@ import { RATES, YEARS } from '../data/exchange-rates';
         <label class="rs-wide rs-llc">LLC name (optional)
           <input id="rs-llc" type="text" autocomplete="off">
         </label>
-        <p id="rs-llc-print"></p>
+        <div id="rs-print-head"></div>
         <div class="table" role="region" aria-label="Schedule of exchange rates used" tabindex="0">
           <table role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Description</th><th scope="col" role="columnheader">Currency</th><th scope="col" role="columnheader">Foreign amount</th><th scope="col" role="columnheader">Tax year</th><th scope="col" role="columnheader">Rate per 1 USD</th><th scope="col" role="columnheader">U.S. dollars</th><th scope="col" role="columnheader" class="rs-x" aria-label="Remove"></th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Description</th><th scope="col" role="columnheader">Currency</th><th scope="col" role="columnheader" class="num">Foreign amount</th><th scope="col" role="columnheader">Tax year</th><th scope="col" role="columnheader" class="num">Rate per 1 U.S. dollar</th><th scope="col" role="columnheader" class="num">U.S. dollars</th><th scope="col" role="columnheader" class="rs-x" aria-label="Remove"></th></tr></thead>
             <tbody id="rs-body" role="rowgroup"></tbody>
-            <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader" colspan="5">Total of listed rows</th><td id="rs-total" role="cell" data-label="U.S. dollars"></td><td class="rs-x" role="cell"></td></tr></tfoot>
+            <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader" colspan="5">Total of listed rows</th><td id="rs-total" class="num" role="cell" data-label="U.S. dollars"></td><td class="rs-x" role="cell"></td></tr></tfoot>
           </table>
         </div>
         <p class="hint">U.S. dollars = foreign amount divided by the rate. Each row is rounded to cents.</p>
         <ul id="rs-sources" class="hint"></ul>
+        <p id="rs-print-foot"></p>
       </div>
       <div class="rs-actions">
-        <button type="button" class="btn small" id="rs-print">Print or save as PDF</button>
-        <button type="button" class="btn small" id="rs-copy">Copy for a spreadsheet</button>
+        <button type="button" class="btn small secondary" id="rs-print">Print or save as PDF</button>
+        <button type="button" class="btn small secondary" id="rs-copy">Copy for a spreadsheet</button>
         <button type="button" class="link" id="rs-clear">Clear schedule</button>
       </div>
       <p class="hint">The schedule is not saved. It is gone when you leave the page, so print or copy it first. The total adds every row, whatever it is for. Form 5472 reports different kinds of transaction on different lines.</p>
@@ -62,7 +66,8 @@ import { RATES, YEARS } from '../data/exchange-rates';
 </div>
 <script>
   import { RATES, YEARS } from '../data/exchange-rates';
-  import { money, parseAmount, parseLines, toUsd } from '../data/rate-schedule';
+  import { money, normalizeAmount, parseAmount, parseLines, toUsd } from '../data/rate-schedule';
+  import { setFieldError, clearFieldErrors, focusFirstError } from '../scripts/field-error';
 
   interface Row { description: string; currency: string; amount: number; year: string; rate: string; source: string; usd: number }
   const IRS_SOURCE = 'IRS, yearly average currency exchange rates, https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates (copied and checked 12 December 2026)';
@@ -78,7 +83,10 @@ import { RATES, YEARS } from '../data/exchange-rates';
   const sources = () => [...new Set(rows.map((r) => r.source))];
   const total = () => money(rows.reduce((sum, r) => sum + Math.round(r.usd * 100), 0) / 100);
   const cells = (r: Row) => [r.description, r.currency, amountText(r.amount), r.year, r.rate, money(r.usd)];
-  const LABELS = ['Description', 'Currency', 'Foreign amount', 'Tax year', 'Rate per 1 USD', 'U.S. dollars'];
+  const LABELS = ['Description', 'Currency', 'Foreign amount', 'Tax year', 'Rate per 1 U.S. dollar', 'U.S. dollars'];
+  // Columns that hold numbers, right-aligned (D-52).
+  const NUM = [2, 4, 5];
+  const root = el('rs');
   const node = (tag: string, value = '') => { const n = document.createElement(tag); n.textContent = value; return n; };
 
   function render() {
@@ -89,6 +97,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
         const td = node('td', c);
         td.setAttribute('role', 'cell');
         td.dataset.label = LABELS[j];
+        if (NUM.includes(j)) td.className = 'num';
         return td;
       }));
       const td = node('td');
@@ -114,32 +123,65 @@ import { RATES, YEARS } from '../data/exchange-rates';
   };
   // The IRS has not published yearly averages for 2026 yet (YEARS holds the published ones).
   const NO_AVG = `The IRS has not published yearly average rates for 2026 yet. Use the spot rate on each transaction date, the IRS general rule. We add the 2026 averages when the IRS posts them.`;
-  const checkYear = () => { el('rs-msg').textContent = mode.value === 'irs' && !YEARS.includes(year.value as (typeof YEARS)[number]) ? NO_AVG : ''; };
+  const noAvg = () => mode.value === 'irs' && !YEARS.includes(year.value as (typeof YEARS)[number]);
+  const checkYear = () => {
+    clearFieldErrors(root);
+    el('rs-msg').textContent = '';
+    if (noAvg()) setFieldError(year, NO_AVG);
+  };
   mode.addEventListener('change', checkYear);
   year.addEventListener('change', checkYear);
   mode.addEventListener('change', showMode);
   showMode();
 
+  const say = (m: string) => { el('rs-msg').textContent = m; };
+  // One error style (D-48): the message sits under its field and the first field gets focus.
+  const fail = (errors: [string, string][]) => {
+    for (const [id, m] of errors) setFieldError(el(id), m);
+    say('Nothing added. Check the marked fields.');
+    focusFirstError(root);
+  };
+  const dateText = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
   el('rs-add').addEventListener('click', () => {
-    const say = (m: string) => { el('rs-msg').textContent = m; };
+    clearFieldErrors(root);
     const [country, name, ...rates] = RATES[Number(cur.value)];
     let currency = `${country} ${name}`;
     let rate: string = rates[YEARS.indexOf(year.value as (typeof YEARS)[number])];
     let source = IRS_SOURCE;
-    if (mode.value === 'irs' && !YEARS.includes(year.value as (typeof YEARS)[number])) return say(NO_AVG);
+    if (noAvg()) return fail([['rs-year', NO_AVG]]);
+    const errors: [string, string][] = [];
     if (mode.value === 'own') {
       currency = field('rs-name');
       rate = field('rs-rate');
       source = field('rs-source');
-      if (!currency || !source || !(parseAmount(rate) > 0)) return say('Enter the currency name, a rate above zero and where the rate comes from.');
+      const date = field('rs-date');
+      if (!currency) errors.push(['rs-name', 'Enter the currency name.']);
+      if (!(parseAmount(rate) > 0)) errors.push(['rs-rate', 'Enter a rate above zero, such as 87.133.']);
+      if (!source) errors.push(['rs-source', 'Enter where the rate comes from.']);
+      if (source && date) source = `${source}, rate for ${dateText(date)}`;
+      // Show the rate as it is used, without grouping, so 87,133 (read as 87133) cannot pass for 87.133.
+      rate = normalizeAmount(rate) ?? rate;
     }
     const { lines, bad } = parseLines(text.value);
-    if (bad.length) return say(`Nothing added. Put the amount at the end of each line, after a space. Check line ${bad.join(', ')}.`);
-    if (!lines.length) return say('Enter at least one amount.');
+    if (bad.length) errors.push(['rs-lines', `Put the amount at the end of each line, after a space. Check line ${bad.join(', ')}.`]);
+    else if (!lines.length) errors.push(['rs-lines', 'Enter at least one amount.']);
+    if (errors.length) return fail(errors);
     for (const l of lines) rows.push({ ...l, currency, year: year.value, rate, source, usd: toUsd(l.amount, parseAmount(rate)) });
     text.value = '';
     render();
     say(`Added ${lines.length} ${lines.length === 1 ? 'row' : 'rows'}. Total: ${total()} U.S. dollars.`);
+  });
+
+  // A row sent from the converter above ("Add to schedule"): IRS yearly average, that currency and year.
+  document.addEventListener('fx:add', (e) => {
+    const { amount, cur: c, year: y } = (e as CustomEvent<{ amount: number; cur: number; year: string }>).detail;
+    const [country, name, ...rates] = RATES[c];
+    const rate: string = rates[YEARS.indexOf(y as (typeof YEARS)[number])];
+    rows.push({ description: 'From the converter', currency: `${country} ${name}`, amount, year: y, rate, source: IRS_SOURCE, usd: toUsd(amount, parseAmount(rate)) });
+    render();
+    say(`Added 1 row from the converter. Total: ${total()} U.S. dollars.`);
+    el('rs-out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
   el('rs-clear').addEventListener('click', () => { rows.length = 0; render(); el('rs-msg').textContent = 'Schedule cleared.'; });
@@ -148,7 +190,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
     const table = [
       ['Schedule of exchange rates used'],
       ...(llc.value.trim() ? [['LLC', llc.value.trim()]] : []),
-      ['Description', 'Currency', 'Foreign amount', 'Tax year', 'Rate per 1 USD', 'U.S. dollars'],
+      LABELS,
       ...rows.map(cells),
       ['Total of listed rows', '', '', '', '', total()],
       ['U.S. dollars = foreign amount divided by the rate. Each row is rounded to cents.'],
@@ -167,7 +209,15 @@ import { RATES, YEARS } from '../data/exchange-rates';
   window.addEventListener('afterprint', unprint);
   el('rs-print').addEventListener('click', () => {
     unprint();
-    el('rs-llc-print').textContent = llc.value.trim() ? `LLC: ${llc.value.trim()}` : '';
+    // Header and footer lines for the printout (D-52).
+    const years = [...new Set(rows.map((r) => r.year))].join(', ');
+    const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    el('rs-print-head').replaceChildren(...[
+      llc.value.trim() ? `LLC: ${llc.value.trim()}` : '',
+      `Tax year: ${years}`,
+      `Prepared on ${today}`,
+    ].filter(Boolean).map((t) => node('p', t)));
+    el('rs-print-foot').textContent = `Made with the free exchange rate tool at yourllcpartner.com/tools/irs-exchange-rates/ on ${today}. This is a calculator, not tax advice.`;
     const copy = el('rs-sheet').cloneNode(true) as HTMLElement;
     for (const n of copy.querySelectorAll('.rs-x, .rs-llc')) n.remove();
     copy.id = 'rs-printout';
@@ -180,7 +230,8 @@ import { RATES, YEARS } from '../data/exchange-rates';
 </script>
 <style>
   .sched{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:24px}
-  .rs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .rs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .rs-fields label{justify-content:flex-start}
   label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:15px}
   label[hidden]{display:none}
   .rs-wide{margin-top:16px}
@@ -188,7 +239,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
   textarea{resize:vertical}
   #rs-add{margin-top:16px}
   #rs-out{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
-  #rs-llc-print{display:none}
+  #rs-print-head,#rs-print-foot{display:none}
   .table{margin-top:12px}
   .rs-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
   .rs-actions .link{margin-top:0}
@@ -196,6 +247,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
 </style>
 <style is:global>
   #rs-body td{font-variant-numeric:tabular-nums}
+  :is(#rs-sheet,#rs-printout) .num{text-align:right;font-variant-numeric:tabular-nums}
   .rs-remove{background:none;border:0;padding:0;font:700 14px var(--sans);color:var(--slate);text-decoration:underline;cursor:pointer}
   #rs-printout{display:none}
   /* Phones: each schedule row becomes a labelled card; the total is one bold line. Screen only, so print is unchanged. */
@@ -206,6 +258,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
     #rs-body tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;border:1px solid var(--line);border-radius:10px;padding:6px 14px}
     #rs-body tr+tr{margin-top:12px}
     #rs-body td{display:block;min-width:0;padding:8px 0;border:0;overflow-wrap:anywhere}
+    #rs-sheet td.num{text-align:left}
     #rs-body td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--slate)}
     #rs-body td:first-child{grid-column:1/-1;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
     #rs-body td:nth-child(6){grid-column:1/-1;font-size:18px;font-weight:700;color:var(--navy);border-top:1px solid var(--line)}
@@ -218,9 +271,12 @@ import { RATES, YEARS } from '../data/exchange-rates';
     #rs-sheet tfoot td.rs-x{display:none}
   }
   @media print{
+    @page{margin:16mm}
     body.rs-printing>*:not(#rs-printout){display:none!important}
     body.rs-printing #rs-printout{display:block;padding:0;font-size:12px}
-    #rs-printout #rs-llc-print{display:block}
+    #rs-printout #rs-print-head{display:block;margin:6px 0 10px}
+    #rs-printout #rs-print-head p{margin:2px 0}
+    #rs-printout #rs-print-foot{display:block;margin-top:14px;padding-top:8px;border-top:1px solid #999;font-size:11px}
     #rs-printout .table{overflow:visible}
     #rs-printout table{min-width:0;font-size:12px}
     #rs-printout th,#rs-printout td{padding:6px}

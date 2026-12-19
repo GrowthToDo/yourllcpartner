@@ -12,25 +12,43 @@ import TalkTo from '../components/TalkTo.astro';
   <div class="wrap page-head">
     <h1>Clear prices, in writing, before you pay</h1>
     <p class="sub">For founders outside the US who own a US LLC.</p>
-    {OFFER_ON && <p class="proof">{OFFER_HEADLINE}</p>}
+    {OFFER_ON && <p class="offer-pill">{OFFER_HEADLINE}</p>}
     <TalkTo />
     <h2 class="group-label">Form 5472</h2>
-    <ul class="grid cols-2 grouped">
-      <li class="card"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><div class="card-act"><a class="btn" href={waLink(main.waText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
-      <li class="card"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p><div class="card-act"><a class="btn" href={waLink(relatedText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+    <ul class="grid cols-2 grouped rows-4">
+      <li class="card raised featured"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><div class="card-act"><a class="btn" href={waLink(main.waText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+      <li class="card raised"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p><div class="card-act"><a class="btn" href={waLink(relatedText)}>Get a written quote</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
     </ul>
     <h2 class="group-label">Other filings</h2>
-    <ul class="grid grouped">
-      {others.map((s) => <li class="card"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Get a written quote</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
+    <ul class="grid grouped rows-4">
+      {others.map((s) => <li class="card raised"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Get a written quote</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
     </ul>
     <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR.</div>
   </div>
   <section class="alt">
-    <div class="wrap prose">
-      <h2 style="margin-top:0">Our date promise and refund</h2>
-      <p><strong>Single-member LLC (Form 5472 with pro forma 1120, and related services).</strong> Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.</p>
-      <p><strong>Multi-member LLC (Form 1065).</strong> Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.</p>
-      <p>If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.</p>
+    <div class="wrap">
+      <h2>Our date promise and refund</h2>
+      <ul class="promise">
+        <li class="card tint">
+          <h3>Single-member LLC</h3>
+          <p class="p-scope">Form 5472 with pro forma 1120, and related services.</p>
+          <dl>
+            <dt>Send complete documents by</dt><dd>1 April 2027</dd>
+            <dt>We file by the IRS due date</dt><dd>15 April 2027</dd>
+          </dl>
+          <p>Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover any IRS penalty.</p>
+        </li>
+        <li class="card tint">
+          <h3>Multi-member LLC</h3>
+          <p class="p-scope">Form 1065.</p>
+          <dl>
+            <dt>Send complete documents by</dt><dd>1 March 2027</dd>
+            <dt>We file by the IRS due date</dt><dd>15 March 2027</dd>
+          </dl>
+          <p>Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.</p>
+        </li>
+      </ul>
+      <div class="notice late"><strong>Multi-member documents late?</strong> If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.</div>
     </div>
   </section>
   <CtaBand
@@ -41,6 +59,16 @@ import TalkTo from '../components/TalkTo.astro';
   />
 </Base>
 <style>
+  .promise { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 960px; }
+  .promise .p-scope { margin-top: -4px; font-size: 15px; }
+  .promise dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; margin: 8px 0 4px; }
+  .promise dt { padding-right: 16px !important; }
+  .promise dt, .promise dd { margin: 0; padding: 10px 0; border-bottom: 1px solid #f1dfb8; }
+  .promise dt { color: var(--ink); font-size: 15px; }
+  .promise dd { font: 600 20px var(--serif); color: var(--navy); text-align: right; white-space: nowrap; }
+  .promise li > p:last-child { color: var(--ink); font-size: 15px; }
+  .late { max-width: 960px; }
+  @media (max-width: 860px) { .promise { grid-template-columns: minmax(0, 1fr); } }
   .card-act { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .card-act .btn { align-self: stretch; text-align: center; justify-content: center; }
   .card-act a.more { margin-top: 0; }

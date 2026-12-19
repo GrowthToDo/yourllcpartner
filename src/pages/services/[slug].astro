@@ -15,6 +15,7 @@ const { s } = Astro.props as { s: Service };
 const path = `/services/${s.slug}/`;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const wa = waLink(s.waText);
+const offerOn = OFFER_ON && !!s.offer;
 const shownPrice = (OFFER_ON && s.offer ? s.offer : s.price).replace('$', '');
 const trust = [
   'You talk to Gautham. He replies within two working days.',
@@ -39,16 +40,17 @@ import TalkTo from '../../components/TalkTo.astro';
       <h1>{s.h1}</h1>
       <p class="sub">{s.intro}</p>
       {s.slug === 'form-5472-filing' && SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
-      <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>Or email us</a></div>
+      <p class="hero-price">{s.flat ? '' : 'From '}{offerOn ? <Fragment><s>{s.price}</s> {s.offer}</Fragment> : s.price}{s.suffix ? ' ' + s.suffix : ''}{offerOn && <span> · Launch offer · first 27 LLCs</span>}</p>
+      <div class="actions hero-act"><a class="btn" href={wa}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>Or email us</a></div>
       <p class="micro">Gautham replies within two working days. Please do not send documents in your first message.</p>
       <TalkTo />
     </div>
-    <div class="card">
+    <div class="card raised price-card">
       <Price s={s} />
       <p>{s.priceNote}</p>
-      {OFFER_ON && s.offer && <p class="micro">{OFFER_TERMS}</p>}
-      <a class="btn" href={wa}>Ask on WhatsApp</a>
+      <div class="card-cta"><a class="btn" href={wa}>Message us on WhatsApp</a><a class="mail" href={`mailto:${EMAIL}`}>Or email us</a></div>
       <ul class="card-trust">{trust.map((t) => <li>{t}</li>)}</ul>
+      {offerOn && <details class="terms"><summary>Offer terms</summary><p>{OFFER_TERMS}</p></details>}
     </div>
   </div>
   <section class="alt">
@@ -61,17 +63,17 @@ import TalkTo from '../../components/TalkTo.astro';
     <div class="wrap two">
       <div><h2>What is included</h2><ul class="ticks">{s.included.map((i) => <li>{i}</li>)}</ul></div>
       <div>
-        <h3>This is for you if</h3><ul>{s.forWho.map((i) => <li>{i}</li>)}</ul>
-        <h3 style="margin-top:28px">We do not handle</h3><ul>{s.notFor.map((i) => <li>{i}</li>)}</ul>
+        <h3>This is for you if</h3><ul class="cross fit">{s.forWho.map((i) => <li>{i}</li>)}</ul>
+        <h3 style="margin-top:28px">We do not handle</h3><ul class="cross">{s.notFor.map((i) => <li>{i}</li>)}</ul>
       </div>
     </div>
   </section>
   <section class="alt">
-    <div class="wrap two">
-      <div>
+    <div class={s.countries ? 'wrap two' : 'wrap'}>
+      <div class={s.countries ? undefined : 'needs-solo'}>
         <h2>What we need from you</h2>
-        <ul class="ticks">{s.needs.map((i) => <li>{i}</li>)}</ul>
-        <div class="notice">Send documents only after we agree the work. We tell you how to send them safely.</div>
+        <ol class="need">{s.needs.map((i) => <li>{i}</li>)}</ol>
+        <div class="notice warn">Send documents only after we agree the work. We tell you how to send them safely.</div>
       </div>
       {s.countries ? (
         <div class="card">
@@ -85,7 +87,7 @@ import TalkTo from '../../components/TalkTo.astro';
             <li><strong>UAE:</strong> Corporate Tax is a separate question. Ask a UAE tax adviser. <a href="/us-llc-tax/uae/">Read the UAE guide</a>.</li>
           </ul>
         </div>
-      ) : <div />}
+      ) : null}
     </div>
   </section>
   {s.guide && (
@@ -100,8 +102,8 @@ import TalkTo from '../../components/TalkTo.astro';
       <h2>{s.factsTitle ?? 'What to know'}</h2>
       <div class="table facts"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
       <h2 style="margin-top:56px">Questions</h2>
-      <Faq items={s.faq} />
-      {s.related.length > 0 && <ul class="related">{s.related.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}
+      <Faq items={s.faq} accordion />
+      {s.related.length > 0 && <ul class="rel-cards">{s.related.map(([t, h]) => <li><a href={h}><span class="rt">{t}</span></a></li>)}</ul>}
       <SourceNote checked={s.checked ?? CHECKED} links={s.sources} />
     </div>
   </section>
@@ -112,3 +114,33 @@ import TalkTo from '../../components/TalkTo.astro';
     secondary={['Not sure yet? Take the free filing check', '/tools/do-i-need-to-file/']}
   />
 </Base>
+<style>
+  .hero-price, .hero-act { display: none; }
+  .price-card { gap: 12px; }
+  .card-cta { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 4px; }
+  .card-cta .btn { align-self: stretch; text-align: center; justify-content: center; }
+  .card-cta .mail { align-self: center; font-size: 14px; font-weight: 600; }
+  .terms { border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; }
+  .terms summary { cursor: pointer; font-weight: 700; color: var(--navy-600); min-height: 32px; display: flex; align-items: center; }
+  .terms p { margin-top: 6px; font-size: 14px; }
+  .terms summary { list-style: none; justify-content: space-between; }
+  .terms summary::-webkit-details-marker { display: none; }
+  .terms summary::after { content: "+"; font-size: 20px; color: var(--gold-text); }
+  .terms[open] summary::after { content: "\2212"; }
+  .needs-solo { max-width: 760px; }
+  .rel-cards { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+  .rel-cards a { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; min-height: 56px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .rel-cards a:hover { border-color: var(--navy-600); }
+  .rel-cards .rt { text-wrap: balance; }
+  .rel-cards a::after { content: "→"; flex: none; }
+  .rel-cards li:only-child { grid-column: 1 / -1; max-width: 372px; }
+  @media (max-width: 860px) {
+    .hero-price { display: block; margin-top: 20px; font: 600 26px var(--serif); color: var(--navy); }
+    .hero-price s { font-size: .65em; font-weight: 400; color: var(--slate); }
+    .hero-price span { font: 700 14px var(--sans); color: var(--gold-text); }
+    .hero-act { display: flex; margin-top: 20px; }
+    .card-cta { display: none; }
+    .rel-cards { grid-template-columns: minmax(0, 1fr); }
+    .rel-cards li:only-child { max-width: none; }
+  }
+</style>

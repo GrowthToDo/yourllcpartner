@@ -1,38 +1,84 @@
 ---
-import { DEADLINES } from '../data/calendar';
+// One list (design review D-50): tick box, filing name and due date in bold, with a Google Calendar link per row.
+import { DEADLINES, googleLink, longDate } from '../data/calendar';
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Federal first, then state, as in the old table. "For more time" text unchanged from that table.
+const ORDER = ['1065', '5472', '1040nr-a', '1040nr-b', 'de-corp', 'de'];
+const MORE: Record<string, string> = {
+  '1065': 'Form 7004', '5472': 'Form 7004, by fax or mail', '1040nr-a': 'Form 4868', '1040nr-b': 'Form 4868',
+  'de-corp': 'not covered here', de: 'not covered here',
+};
+const rows = ORDER.map((id) => DEADLINES.find((d) => d.id === id)!);
 ---
 <div class="dc" id="dc">
-  <fieldset>
+  <fieldset id="dc-list">
     <legend>Tick the filings that apply to you</legend>
-    {DEADLINES.map((d) => (
-      <label><input type="checkbox" autocomplete="off" value={d.id}> <span>{d.name}</span></label>
-    ))}
-    <label class="sel"><span>Wyoming annual report, if your LLC was formed there before 2027</span>
-      <select id="dc-wy" autocomplete="off">
-        <option value="">Not a Wyoming LLC</option>
-        {months.map((m, i) => <option value={i + 1}>Formed in {m}</option>)}
-      </select>
-    </label>
-    <label><input type="checkbox" id="dc-ext" autocomplete="off"> <span>I will send Form 7004: add the extended dates too</span></label>
+    <ul class="dc-rows">
+      {rows.map((d) => (
+        <li class="dc-row">
+          <label>
+            <input type="checkbox" autocomplete="off" value={d.id}>
+            <span class="dc-name">{d.name}</span>
+            <strong class="dc-date">{longDate(d.date)}</strong>
+            <span class="dc-more">For more time: {MORE[d.id]}</span>
+          </label>
+          <a class="dc-g" href={googleLink(d)} target="_blank" rel="noopener" aria-label={`Add ${d.name} to Google Calendar (opens a new tab)`}>Add to Google Calendar</a>
+        </li>
+      ))}
+      <li class="dc-row dc-wy">
+        <label for="dc-wy" class="dc-sel">
+          <span class="dc-name">Wyoming annual report, if your LLC was formed there before 2027</span>
+          <strong class="dc-date" id="dc-wy-date">First day of your anniversary month</strong>
+          <span class="dc-more">For more time: not covered here</span>
+        </label>
+        <select id="dc-wy" autocomplete="off">
+          <option value="">Not a Wyoming LLC</option>
+          {months.map((m, i) => <option value={i + 1}>Formed in {m}</option>)}
+        </select>
+        <a class="dc-g" id="dc-wy-g" href="#" target="_blank" rel="noopener" hidden>Add to Google Calendar</a>
+      </li>
+    </ul>
+    <label class="dc-ext"><input type="checkbox" id="dc-ext" autocomplete="off"> <span>I will send Form 7004: add the extended dates too</span></label>
   </fieldset>
-  <button type="button" class="btn">Download calendar file (.ics)</button>
-  <p class="status micro" role="status"></p>
-  <noscript><p class="notice">Turn on JavaScript to build the calendar file. All the dates are in the table above.</p></noscript>
+  <button type="button" class="btn" id="dc-go">Download calendar file (.ics)</button>
+  <p class="hint">The file is made in your browser. Each date is an all-day event with a reminder 14 days before. Nothing is sent or saved.</p>
+  <div class="dc-done" id="dc-done" role="status" hidden>
+    <p class="dc-done-t">Calendar file created with these dates:</p>
+    <ul></ul>
+    <p>Open the file to add the dates to Google Calendar, Outlook or Apple Calendar. On Android, find it in Downloads, or use the Google Calendar link next to each filing.</p>
+  </div>
+  <noscript><p class="notice">Turn on JavaScript to build the calendar file. All the dates are in the list above.</p></noscript>
 </div>
 
 <script>
-  import { DEADLINES, wyoming, toIcs } from '../data/calendar';
+  import { DEADLINES, wyoming, toIcs, googleLink, longDate } from '../data/calendar';
+  import { setFieldError, clearFieldErrors, focusFirstError } from '../scripts/field-error';
   const root = document.getElementById('dc')!;
-  const status = root.querySelector('.status')!;
-  root.addEventListener('change', () => (status.textContent = ''));
-  root.querySelector('button')!.addEventListener('click', () => {
+  const list = document.getElementById('dc-list')!;
+  const done = document.getElementById('dc-done')!;
+  const wySelect = root.querySelector<HTMLSelectElement>('#dc-wy')!;
+  const wyLink = root.querySelector<HTMLAnchorElement>('#dc-wy-g')!;
+  const syncWy = () => {
+    const month = Number(wySelect.value);
+    root.querySelector('#dc-wy-date')!.textContent = month ? longDate(wyoming(month).date) : 'First day of your anniversary month';
+    wyLink.hidden = !month;
+    if (month) {
+      wyLink.href = googleLink(wyoming(month));
+      wyLink.setAttribute('aria-label', 'Add Wyoming LLC annual report to Google Calendar (opens a new tab)');
+    }
+  };
+  root.addEventListener('change', () => { clearFieldErrors(root); done.hidden = true; syncWy(); });
+  addEventListener('pageshow', syncWy);
+  root.querySelector('#dc-go')!.addEventListener('click', () => {
+    clearFieldErrors(root);
     const ids = [...root.querySelectorAll<HTMLInputElement>('input[value]:checked')].map((b) => b.value);
     const items = DEADLINES.filter((d) => ids.includes(d.id));
-    const month = Number(root.querySelector<HTMLSelectElement>('#dc-wy')!.value);
+    const month = Number(wySelect.value);
     if (month) items.push(wyoming(month));
     if (!items.length) {
-      status.textContent = 'Tick at least one filing, or pick your Wyoming month.';
+      done.hidden = true;
+      setFieldError(list, 'Tick at least one filing, or pick your Wyoming month.');
+      focusFirstError(root);
       return;
     }
     const ext = root.querySelector<HTMLInputElement>('#dc-ext')!.checked;
@@ -44,16 +90,49 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = 'Calendar file created. Open it to add the dates to Google Calendar, Outlook or Apple Calendar.';
+    // Success panel: the dates that went into the file (D-50).
+    const lines = items.flatMap((d) => [
+      `${d.name}: ${longDate(d.date)}`,
+      ...(ext && d.extended ? [`${d.name}, extended: ${longDate(d.extended)}`] : []),
+    ]);
+    done.querySelector('ul')!.replaceChildren(...lines.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    done.hidden = false;
   });
 </script>
 
 <style>
-  .dc { max-width: 760px; margin-top: 20px; }
-  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 12px; margin: 0 0 20px; min-width: 0; }
+  .dc { max-width: 760px; margin-top: 32px; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 16px; margin: 0 0 20px; min-width: 0; }
   legend { font-weight: 700; color: var(--navy); padding: 0 6px; }
-  label { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
-  input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--navy); }
-  .sel { flex-direction: column; gap: 6px; }
-  select { font: 600 16px var(--sans); padding: 8px; border: 1px solid #9aa6b8; border-radius: 10px; max-width: 100%; }
+  .dc-rows { list-style: none; margin: 0; padding: 0; }
+  .dc-row { max-width: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; cursor: pointer; }
+  input { width: 20px; height: 20px; margin: 0; align-self: start; margin-top: 3px; accent-color: var(--navy); }
+  .dc-name { grid-column: 2; }
+  .dc-date { grid-column: 3; color: var(--navy); white-space: nowrap; text-align: right; }
+  .dc-more { grid-column: 2 / -1; font-size: 14px; color: var(--slate); }
+  .dc-g { display: inline-block; margin: 4px 0 0 32px; font-size: 14px; font-weight: 700; }
+  .dc-g[hidden] { display: none; }
+  .dc-sel { cursor: default; }
+  .dc-sel .dc-name { grid-column: 1 / 3; }
+  .dc-sel .dc-more { grid-column: 1 / -1; }
+  select { display: block; margin-top: 8px; font: 600 16px var(--sans); padding: 8px; border: 1px solid #9aa6b8; border-radius: 10px; max-width: 100%; min-height: 44px; }
+  .dc-wy .dc-g:not([hidden]) { margin-left: 0; display: block; }
+  .dc-ext { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0 0; }
+  .dc-ext input { flex: none; margin-top: 3px; }
+  .hint { margin-top: 12px; color: var(--slate); font-size: 15px; }
+  .dc-done { margin-top: 20px; padding: 18px 20px; border: 2px solid var(--navy); border-radius: 12px; background: var(--mist); }
+  .dc-done[hidden] { display: none; }
+  .dc-done-t { font-weight: 700; color: var(--navy); }
+  .dc-done ul { margin: 8px 0 0; padding-left: 20px; }
+  .dc-done li { margin-top: 4px; font-weight: 600; }
+  .dc-done p:last-child { margin-top: 10px; font-size: 15px; }
+  @media (max-width: 600px) {
+    fieldset { padding: 8px 14px 14px; }
+    label { grid-template-columns: 20px minmax(0, 1fr); }
+    .dc-date { grid-column: 2; text-align: left; font-size: 18px; white-space: normal; }
+    .dc-sel .dc-date { grid-column: 1 / -1; }
+    .dc-g { min-height: 40px; display: inline-flex; align-items: center; }
+    .dc-wy .dc-g:not([hidden]) { display: flex; }
+  }
 </style>

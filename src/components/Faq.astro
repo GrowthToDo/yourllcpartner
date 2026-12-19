@@ -1,5 +1,8 @@
 ---
-interface Props { items: [string, string][] }
-const { items } = Astro.props;
+// accordion: first question open, the rest closed (design review D-30). Answers stay in the HTML, so FAQ schema still matches.
+interface Props { items: [string, string][]; accordion?: boolean }
+const { items, accordion = false } = Astro.props;
 ---
-<div class="faq">{items.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+{accordion
+  ? <div class="faq">{items.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+  : <div class="faq">{items.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>}

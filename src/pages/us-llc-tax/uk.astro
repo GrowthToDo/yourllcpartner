@@ -3,8 +3,10 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import MidCta from '../../components/MidCta.astro';
 import SourceNote from '../../components/SourceNote.astro';
+import CountryToc from '../../components/CountryToc.astro';
 import { waLink, OFFER_ON, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE } from '../../config';
 import { services } from '../../data/services';
+import { country } from '../../data/countries';
 
 const f5472 = services.find((s) => s.slug === 'form-5472-filing')!;
 const f7004 = services.find((s) => s.slug === 'form-7004-extension')!;
@@ -17,13 +19,14 @@ const gbp = (p: string) => Math.round(Number(p.replace('$', '')) / 1.25);
 // Source text: YourLLCPartner/marketing/country-pages/uk-draft-2026-12-15.md (v3, in review).
 // Keep every text block below easy to edit. Visuals are HTML/CSS only. Styles use the cpu- prefix.
 
-const path = '/us-llc-tax/uk/';
+const C = country('uk');
+const path = C.path;
 const wa = waLink('Hi Gautham, I live in the UK and own a US LLC on my own. Money moved in 2026: yes / no / not sure. Do I need Form 5472?');
 const waTwo = waLink('Hi Gautham, I live in the UK and own a US LLC with __ other owner(s). I need help with Form 1065 for 2026.');
 const waEnd = waLink('Hi Gautham, I live in the UK and own a US LLC. It has __ owner(s). Do I need Form 5472 for 2026?');
 
-const title = 'US LLC Tax Filing for UK Residents: Form 5472 and HMRC';
-const description = 'UK resident with a US LLC? Form 5472 is due 15 April 2027 for single-owner LLCs. See what HMRC says today, what is only announced, and our price.';
+const title = C.title;
+const description = C.description;
 
 // Eleven accountant questions in three groups. Used on the page, the printable sheet and the copy button.
 const qGroups: { head: string; start: number; items: string[] }[] = [
@@ -96,15 +99,17 @@ const offAxis = [
 <Base
   title={title}
   description={description}
-  crumbs={[{ name: 'US LLC filing from the UK', href: path }]}
+  crumbs={C.crumbs}
   schema={schema}
 >
   <!-- HERO -->
-  <div class="wrap cpu-hero">
+  <div class="wrap ctry-hero">
     <div>
       <h1>UK resident with a US LLC: what to file with the IRS, and what HMRC says</h1>
-      <p class="sub">If you alone own a US LLC and live in the UK, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong> for 2026. That holds with no sales. It is due by <strong>15 April 2027</strong>. The IRS takes this form by fax or post only, not online. The form looks at money moving between you and your LLC, not at profit.</p>
-      <p class="cpu-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      <div class="ctry-answer">
+        <p class="sub">If you alone own a US LLC and live in the UK, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong> for 2026. That holds with no sales. It is due by <strong>15 April 2027</strong>. The IRS takes this form by fax or post only, not online. The form looks at money moving between you and your LLC, not at profit.</p>
+        <p class="ctry-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
+      </div>
       <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>From {PO}</strong> for the first 27 LLCs to accept our quote, then {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} <a href="#price">Full price and terms below</a>.</p>
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#price">See price and steps</a></div>
       <p class="micro">Gautham replies within two working days.</p>
@@ -112,7 +117,7 @@ const offAxis = [
       <p class="micro"><em>For people who live in the UK, are not US citizens, green card holders or US residents, and own the LLC in their own name. Last checked against official sources: 15 December 2026.</em></p>
       <p>This page covers the US filing. For UK tax, ask a UK accountant. The questions to take are <a href="#accountant-questions">near the end</a>.</p>
     </div>
-    <aside class="card cpu-glance" aria-label="The filing at a glance">
+    <aside class="card ctry-glance" aria-label="The filing at a glance">
       <p class="tag">At a glance</p>
       <dl>
         <div><dt>Forms</dt><dd>Form 5472 + pro forma Form 1120</dd></div>
@@ -126,21 +131,20 @@ const offAxis = [
     </aside>
   </div>
 
-  <nav class="wrap cpu-toc" aria-label="On this page">
-    <span>On this page</span>
-    <a href="#hmrc">HMRC in short</a>
-    <a href="#board">Law or announced</a>
-    <a href="#irs">What the IRS wants</a>
-    <a href="#forms">1040-NR or 5472</a>
-    <a href="#years">US and UK years</a>
-    <a href="#hmrc-view">How HMRC sees it</a>
-    <a href="#corp-tax">Corporation Tax</a>
-    <a href="#formation">Check a filing</a>
-    <a href="#two-owners">Two owners</a>
-    <a href="#price">Price and steps</a>
-    <a href="#checklist">Checklist</a>
-    <a href="#faq">Questions</a>
-  </nav>
+  <CountryToc items={[
+    ['#hmrc', 'HMRC in short'],
+    ['#board', 'Law or announced'],
+    ['#irs', 'What the IRS wants'],
+    ['#forms', '1040-NR or 5472'],
+    ['#years', 'US and UK years'],
+    ['#hmrc-view', 'How HMRC sees it'],
+    ['#corp-tax', 'Corporation Tax'],
+    ['#formation', 'Check a filing'],
+    ['#two-owners', 'Two owners'],
+    ['#price', 'Price and steps'],
+    ['#checklist', 'Checklist'],
+    ['#faq', 'Questions'],
+  ]} />
 
   <!-- HMRC IN ONE PARAGRAPH -->
   <section id="hmrc" class="cpu-sec">
@@ -228,17 +232,17 @@ const offAxis = [
         <div class="card cpu-count">
           <h3>These usually count</h3>
           <ul>
-            <li><span class="cpu-ico in" aria-hidden="true">&darr;</span>money you put into the LLC</li>
-            <li><span class="cpu-ico out" aria-hidden="true">&uarr;</span>money you took out, including a transfer to your UK account</li>
-            <li><span class="cpu-ico set" aria-hidden="true">&#9998;</span>what was paid in 2026 to set the LLC up, even if you paid it yourself</li>
-            <li><span class="cpu-ico loan" aria-hidden="true">&#8644;</span>loans between you and the LLC, including an old one that is still unpaid</li>
+            <li><span class="cpu-ico in" aria-hidden="true" data-i="&darr;"></span>money you put into the&nbsp;LLC</li>
+            <li><span class="cpu-ico out" aria-hidden="true" data-i="&uarr;"></span>money you took out, including a transfer to your UK account</li>
+            <li><span class="cpu-ico set" aria-hidden="true" data-i="&#9998;"></span>what was paid in 2026 to set the LLC up, even if you paid it yourself</li>
+            <li><span class="cpu-ico loan" aria-hidden="true" data-i="&#8644;"></span>loans between you and the&nbsp;LLC, including an old one that is still unpaid</li>
           </ul>
         </div>
       </div>
 
       <h3 class="cpu-h3">One owner or more than one?</h3>
       <figure class="cpu-fig">
-        <div class="cpu-decide" role="img" aria-label="Decision chart. If you alone own the LLC: the IRS generally wants Form 5472 with a pro forma Form 1120 for 2026, due 15 April 2027, by fax or post. If money moved between you and the LLC, you put money in, you paid set-up costs in 2026, or a loan is open, you file; if none of that happened, you may have nothing to report. If two or more people own it: usually Form 1065, by 15 March 2027.">
+        <div class="cpu-decide ctry-flat" role="img" aria-label="Decision chart. If you alone own the LLC: the IRS generally wants Form 5472 with a pro forma Form 1120 for 2026, due 15 April 2027, by fax or post. If money moved between you and the LLC, you put money in, you paid set-up costs in 2026, or a loan is open, you file; if none of that happened, you may have nothing to report. If two or more people own it: usually Form 1065, by 15 March 2027.">
           <div class="cpu-q">Who owns the LLC?</div>
           <div class="cpu-branches" aria-hidden="true">
             <div class="cpu-branch">
@@ -640,20 +644,6 @@ const offAxis = [
 </Base>
 
 <style is:global>
-  .cpu-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:32px;padding-bottom:48px}
-  .cpu-hero p{margin-top:16px}
-  .cpu-hero .sub{margin-top:20px}
-  .cpu-hero h1{font-size:clamp(30px,4vw,46px)}
-  .cpu-two{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
-  .cpu-glance{position:sticky;top:96px}
-  .cpu-glance dl{margin:6px 0 0;display:grid;gap:0}
-  .cpu-glance dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .cpu-glance dt{font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-  .cpu-glance dd{margin:0;color:var(--ink);font-size:16px}
-  .cpu-toc{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px;border-block:1px solid var(--line);font-size:14px;max-width:none}
-  .cpu-toc span{font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
-  .cpu-toc a{font-weight:700;text-decoration:none}
-  .cpu-toc a:hover{text-decoration:underline}
   .cpu-sec{padding:72px 0}
   .cpu-sec .lead{max-width:66ch}
   .cpu-sec .lead.cpu-answer{max-width:70ch;color:var(--ink);font-size:20px;border-left:4px solid var(--gold);padding-left:18px;margin-top:20px}
@@ -828,12 +818,9 @@ const offAxis = [
     .cpu-steps li:not(:last-child)::after{display:none}
   }
   @media (max-width:860px){
-    .cpu-hero,.cpu-cols,.cpu-branches,.cpu-prices,.cpu-lanes,.cpu-pen-row,.cpu-sheet-cols,.cpu-strip,.cpu-tl-list{grid-template-columns:minmax(0,1fr)}
-    .cpu-hero{gap:28px}
-    .cpu-glance{position:static}
+    .cpu-cols,.cpu-branches,.cpu-prices,.cpu-lanes,.cpu-pen-row,.cpu-sheet-cols,.cpu-strip,.cpu-tl-list{grid-template-columns:minmax(0,1fr)}
     .cpu-sec{padding:52px 0}
     .cpu-yn{grid-template-columns:minmax(0,1fr)}
-    .cpu-glance dl div{grid-template-columns:96px 1fr}
     .cpu-strip li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%) rotate(135deg)}
     .cpu-sheet{padding:20px 16px}
     /* timeline: the scaled axis would be too tight, so the bars stack and the dated list carries the markers */

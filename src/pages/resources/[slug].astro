@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SourceNote from '../../components/SourceNote.astro';
+import GuideSources from '../../components/GuideSources.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { byKey } from '../../data/team';
 import MidCta from '../../components/MidCta.astro';
@@ -11,7 +13,14 @@ export async function getStaticPaths() {
   return (await getCollection('resources')).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings, remarkPluginFrontmatter: built } = await render(post);
+// Parts moved out of the Markdown at build time by src/plugins/guide-structure.mjs (design review D-06, D-40, D-41).
+const { closingHtml, sourceNotesHtml, disclaimerHtml } = (built ?? {}) as { closingHtml?: string; sourceNotesHtml?: string; disclaimerHtml?: string };
+// D-38: table of contents from the guide's own H2s (ids already exist).
+const toc = headings.filter((h) => h.depth === 2);
+// D-39: read time from the word count, about 220 words a minute (link targets and table pipes not counted).
+const words = (post.body ?? '').replace(/\]\([^)]*\)/g, ']').replace(/https?:\/\/\S+/g, '').replace(/[|#*_>`-]+/g, ' ').split(/\s+/).filter((w) => /\w/.test(w)).length;
+const minutes = Math.max(1, Math.round(words / 220));
 const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -26,16 +35,27 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
 <Base title={fullTitle} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
-    {person && (
-      <div class="byline">
-        <a href={`/about/team/#${person.key}`} class="byline-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></a>
-        <p>Written by <strong><a href={`/about/team/#${person.key}`}>{person.name}</a></strong><br><span>{person.role}, Your LLC Partner</span></p>
+    <ArticleMeta person={person} checked={fmt(d.updated)} minutes={minutes} />
+    {toc.length >= 3 && (
+      <details class="toc-m">
+        <summary>In this guide <span>({toc.length} sections)</span></summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    )}
+    {toc.length >= 3 && (
+      <div class="toc-rail">
+        <nav class="toc" aria-label="In this guide">
+          <p class="toc-h">In this guide</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
       </div>
     )}
     <Content />
     <MidCta hidden title="Want us to handle your 2026 filing?" wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
+    {closingHtml && <ClosingCta html={closingHtml} wa={midWa} />}
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
-    <SourceNote checked={fmt(d.updated)} links={d.sources} />
+    <GuideSources checked={fmt(d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
+    {disclaimerHtml && <p class="disclaimer" set:html={disclaimerHtml} />}
   </article>
   {!d.ownEnding && <CtaBand />}
 </Base>
@@ -44,8 +64,65 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
   const box = document.querySelector<HTMLElement>('article.post [data-mid-cta]');
   const hs = box ? [...box.parentElement!.querySelectorAll(':scope > h2')] : [];
   if (box && hs.length >= 4) { hs[Math.floor(hs.length / 2)].before(box); box.hidden = false; }
+
+  // D-38: highlight the section in view in the "In this guide" rail.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a, .toc-m a')];
+  const targets = [...new Set(links.map((a) => a.hash))].map((h) => document.getElementById(decodeURIComponent(h.slice(1)))).filter((x): x is HTMLElement => !!x);
+  if (targets.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      let cur: HTMLElement | null = null;
+      for (const t of targets) if (t.getBoundingClientRect().top < 140) cur = t;
+      for (const a of links) {
+        if (cur && a.hash === `#${cur.id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  // Phones: close the list after a jump so the section is in view.
+  for (const a of document.querySelectorAll('.toc-m a')) a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'));
 </script>
 <style is:global>
+  /* Design review 2026-12-19, guides: D-38 contents, D-41 answer box and notice, D-42 tables. */
+  .wrap.post{position:relative}
+  .post .answer{margin-top:28px;border-left:5px solid var(--gold);background:#fffaf0;border-radius:0 12px 12px 0;padding:4px 20px 18px}
+  .post .answer>p:first-child{margin-top:14px}
+  .post p.disclaimer{margin-top:24px;padding:12px 16px;background:var(--mist);border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.5;color:var(--slate)}
+  .post caption{caption-side:top;text-align:left;padding:0 0 10px;font-weight:700;color:var(--navy);font-size:15px}
+  .post thead th{background:var(--mist);font-size:14px;border-bottom:2px solid var(--line)}
+  .post th.num,.post td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .post tr.total>*{border-top:2px solid var(--navy)}
+  /* who-files dots on desktop only: on phones ::before carries the stacked-row label */
+  @media (min-width:601px){
+    .post td.who-we,.post td.who-you{position:relative;padding-left:30px}
+    .post td.who-we::before,.post td.who-you::before{content:"";position:absolute;left:12px;top:22px;width:9px;height:9px;border-radius:50%}
+    .post td.who-we::before{background:var(--gold)}
+    .post td.who-you::before{border:2px solid var(--slate);box-sizing:border-box}
+  }
+  .post td.who-we{font-weight:700;color:var(--navy)}
+  /* contents: list after the byline below 1100px, sticky right rail from 1100px */
+  .toc-m{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--mist);padding:0 18px}
+  .toc-m summary{cursor:pointer;font-weight:700;color:var(--navy);padding:14px 0;min-height:24px}
+  .toc-m summary span{font-weight:500;color:var(--slate)}
+  .toc-m ol{margin:0 0 14px;padding-left:22px}
+  .toc-m li{font-size:16px !important;margin-top:6px}
+  .toc-m a{padding-block:4px}
+  .toc-m a[aria-current]{font-weight:700}
+  .toc-rail{display:none}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{max-width:none;font-size:14px;line-height:1.4}
+  .toc a{display:block;padding:6px 0 6px 14px;border-left:2px solid var(--line);color:var(--slate);text-decoration:none}
+  .toc a:hover{color:var(--navy);text-decoration:underline}
+  .toc a[aria-current]{border-left-color:var(--gold);color:var(--navy);font-weight:700}
+  .toc-h{margin:0 0 10px;font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+  @media (min-width:1100px){
+    .toc-m{display:none}
+    .toc-rail{display:block;position:absolute;top:32px;bottom:56px;right:24px;width:250px}
+    .toc{position:sticky;top:96px;max-height:calc(100vh - 140px);overflow-y:auto}
+  }
   /* Phones: guide table cells never split a word mid-word (no automatic hyphenation: it split short words like "sim-ple").
      3+ column tables (class "stack", data-label added by src/plugins/table-labels.mjs) become stacked rows. */
   @media screen and (max-width:600px){
