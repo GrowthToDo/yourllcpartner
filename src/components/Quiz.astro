@@ -30,6 +30,8 @@
     if (a[2] === 'u' || a[4] !== 'y' || a[5] === 'u') return 'ask';
     return 'likely';
   };
+  // An answer that settles the result on its own (top of the screen() order): stop asking.
+  const settled = (a: string[]) => a[0] === 'n' || a[1] === 'y';
   // Why each question is asked, in the order of Q.
   const WHY = [
     'This check is for an LLC wholly owned by one person.',
@@ -44,14 +46,14 @@
   const record = () => {
     const [title, text] = R[screen(ans)];
     return ['Form 5472 first screen (not tax advice), yourllcpartner.com', `Result: ${title}. ${text.replace(/<[^>]+>/g, '')}`, '',
-      ...Q.map(([q], i) => `${i + 1}. ${q} ${WORD[ans[i]]}\n   Why asked: ${WHY[i]}`)].join('\n');
+      ...Q.slice(0, ans.length).map(([q], i) => `${i + 1}. ${q} ${WORD[ans[i]]}\n   Why asked: ${WHY[i]}`)].join('\n');
   };
   const box = document.getElementById('quiz')!;
   const ans: string[] = [];
   let counted = false;
   function render(focus = false) {
-    const n = ans.length, done = n === Q.length;
-    let h = `<div class="meta">${done ? 'Your result' : `Question ${n + 1} of ${Q.length}`}</div><div class="bar"><i style="width:${(n / Q.length) * 100}%"></i></div>`;
+    const n = ans.length, done = n === Q.length || settled(ans);
+    let h = `<div class="meta">${done ? 'Your result' : `Question ${n + 1} of ${Q.length}`}</div><div class="bar"><i style="width:${done ? 100 : (n / Q.length) * 100}%"></i></div>`;
     if (!done) {
       const [q, hint, unsure] = Q[n];
       h += `<p class="q" id="qt" tabindex="-1">${q}</p>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts"><button class="opt" data-v="y">Yes</button><button class="opt" data-v="n">No</button>${unsure ? '<button class="opt" data-v="u">Not sure</button>' : ''}</div>`;
@@ -64,7 +66,7 @@
       if (msg) h += `<a class="btn" href="${waLink(msg)}">${WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><p>Do not send documents or ID numbers in a message.</p>`;
       h += '<p><a href="/tools/form-5472-reportable-transactions/">List your reportable transactions</a> or <a href="/tools/llc-tax-deadlines/">add the deadline to your calendar</a>.</p>';
       if (msg) h += '<p>Paying someone to file? Read <a href="/resources/hire-us-llc-tax-preparer/">five questions to ask first</a>.</p>';
-      h += `<details><summary>Your answers and why we asked</summary><ol>${Q.map(([q], i) => `<li>${q} <strong>${WORD[ans[i]]}</strong>. ${WHY[i]}</li>`).join('')}</ol></details>`;
+      h += `<details><summary>Your answers and why we asked</summary><ol>${Q.slice(0, ans.length).map(([q], i) => `<li>${q} <strong>${WORD[ans[i]]}</strong>. ${WHY[i]}</li>`).join('')}</ol></details>`;
       h += '<button class="link" data-copy>Copy my answers and result</button><p role="status"></p></div><button class="link" data-back>Change my last answer</button>';
     }
     box.innerHTML = h;

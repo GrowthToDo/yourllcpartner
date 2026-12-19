@@ -1,0 +1,32 @@
+---
+// Quiet WhatsApp box for the middle of long pages and after tool results.
+// design review 2026-12-19, item D-06 (research/design-review-2026-12-19.md)
+interface Props {
+  title: string;
+  text?: string;
+  wa: string;
+  /** Optional second link [label, href]. */
+  link?: [string, string];
+  /** Start hidden (a script places and shows it). */
+  hidden?: boolean;
+  label?: string;
+}
+const { title, text = 'Message Gautham on WhatsApp. He replies within two working days.', wa, link, hidden = false, label = 'Get help' } = Astro.props;
+---
+<aside class="mid-cta" aria-label={label} hidden={hidden} data-mid-cta>
+  <p class="mid-t">{title}</p>
+  <p class="mid-x">{text}</p>
+  <div class="mid-a">
+    <a class="btn small" href={wa}>Message us on WhatsApp</a>
+    {link && <a href={link[1]}>{link[0]}</a>}
+  </div>
+</aside>
+<style>
+  .mid-cta { margin: 40px 0; padding: 20px 24px; background: var(--mist); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; max-width: 680px; }
+  .mid-cta[hidden] { display: none; }
+  .mid-cta p { margin: 0; }
+  .mid-t { font: 700 18px/1.35 var(--sans); color: var(--navy); }
+  .mid-x { margin-top: 6px !important; color: var(--ink); font-size: 16px; }
+  .mid-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+  .mid-a a:not(.btn) { font-weight: 600; }
+</style>

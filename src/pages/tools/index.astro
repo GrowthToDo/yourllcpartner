@@ -8,11 +8,12 @@ import { tools } from '../../data/tools';
     <h1>Free tools for non-US LLC owners</h1>
     <p class="sub">No sign-up. What you enter stays in your browser.</p>
     <ul class="grid">
-      {tools.map((t) => (
-        <li class="card">
+      {tools.map((t, i) => (
+        <li class={i === 0 ? 'card wide' : 'card'}>
+          {i === 0 && <p class="tag">Start here</p>}
           <h2 class="card-title">{t.name}</h2>
           <p>{t.summary}</p>
-          <a class="more" href={`/tools/${t.slug}/`}>Open {t.name}</a>
+          <a class="more" href={`/tools/${t.slug}/`} aria-label={`Open ${t.name}`}>Open the tool</a>
         </li>
       ))}
     </ul>
@@ -21,4 +22,5 @@ import { tools } from '../../data/tools';
 </Base>
 <style>
   .card-title { font: 700 19px var(--sans); }
+  @media (min-width: 861px) { .card.wide { grid-column: span 2; } }
 </style>

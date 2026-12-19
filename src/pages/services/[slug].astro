@@ -31,6 +31,7 @@ const schema = [
   },
   { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
+import TalkTo from '../../components/TalkTo.astro';
 ---
 <Base title={s.title} description={s.description} schema={schema} crumbs={[{ name: 'Services', href: '/services/' }, { name: s.name, href: path }]}>
   <div class="wrap page-head two">
@@ -40,6 +41,7 @@ const schema = [
       {s.slug === 'form-5472-filing' && SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>Or email us</a></div>
       <p class="micro">Gautham replies within two working days. Please do not send documents in your first message.</p>
+      <TalkTo />
     </div>
     <div class="card">
       <Price s={s} />
@@ -96,7 +98,7 @@ const schema = [
   <section class={s.guide ? 'alt' : undefined}>
     <div class="wrap">
       <h2>{s.factsTitle ?? 'What to know'}</h2>
-      <div class="table"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <div class="table facts"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
       <h2 style="margin-top:56px">Questions</h2>
       <Faq items={s.faq} />
       {s.related.length > 0 && <ul class="related">{s.related.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}

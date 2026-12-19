@@ -178,7 +178,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((name, i) => ({ na
       <p class="cps-gap">Under a 2020 resolution from its tax directorate (the DGT), a foreign entity's income can count as its members' income (<em lang="es">atribución de rentas</em>). The test is whether, in its home country, the members are taxed on that income instead of the entity, as soon as it is earned, and the income keeps its original type. The resolution does not name US LLCs, so your adviser has to apply it. Spain's <a href="https://www.consejogestores.org/?p=15612" rel="noopener">council of <em lang="es">gestores</em></a> discusses US LLCs under the same test (in Spanish).</p>
       <div class="cps-print-bar">
         <p>Copy these into a message to an <em lang="es">asesor fiscal</em> or a <em lang="es">gestor</em> who knows foreign income.</p>
-        <button type="button" class="btn small" id="cps-copy">Copy the questions</button>
+        <button type="button" class="btn small secondary" id="cps-copy">Copy the questions</button>
       </div>
       <p class="micro" id="cps-status" role="status" aria-live="polite"></p>
       <ol class="cps-ql">{questions.map((q) => <li set:html={q} />)}</ol>

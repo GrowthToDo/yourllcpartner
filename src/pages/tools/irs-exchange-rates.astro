@@ -4,6 +4,8 @@ import ExchangeConverter from '../../components/ExchangeConverter.astro';
 import RateSchedule from '../../components/RateSchedule.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
+import MidCta from '../../components/MidCta.astro';
 import Faq from '../../components/Faq.astro';
 import { RATES, YEARS } from '../../data/exchange-rates';
 import { BRAND } from '../../config';
@@ -49,6 +51,7 @@ const faqs: [string, string][] = [
       <p>In the text we checked, the instructions do not set a layout for the schedule, name a rate source or choose between a spot rate and a yearly average. The IRS general rule is the spot rate on the day you receive, pay or accrue the item (see below), so the schedule starts there. You can switch it to the IRS yearly average.</p>
     </div>
     <RateSchedule />
+    <MidCta label="Next step" title="Next step: send the schedule with your papers" text="We use it to prepare your 2026 Form 5472. Gautham replies on WhatsApp within two working days." wa={waLink('Hi Gautham, I made an exchange rate schedule with your tool. Can you file my 2026 Form 5472?')} link={['See Form 5472 filing', '/services/form-5472-filing/']} />
     <div class="prose">
       <p>Not sure what to list? Use the <a href="/tools/form-5472-reportable-transactions/">Form 5472 reportable transaction checker</a>.</p>
 

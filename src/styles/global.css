@@ -153,4 +153,58 @@ html{scroll-padding-top:80px}
 .post .fig img{display:block;width:100%;height:auto}
 .post figcaption{font-size:14px;color:var(--slate);background:var(--mist);border-top:1px solid var(--line);padding:10px 16px}
 .post table{margin-top:28px}
-@media (max-width:600px){.post table{min-width:0;table-layout:fixed;font-size:14px}.post th,.post td{padding:10px 8px}}
+@media (max-width:600px){.post table{min-width:0;font-size:14px}.post th,.post td{padding:10px 8px}}
+
+/* design pass: type rhythm, heading utility, touch targets */
+p,li,dd,td,blockquote{text-wrap:pretty}
+.h3{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:0}
+@media (max-width:768px){
+.logo{min-height:44px}
+.btn,.btn.small,.nav-cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.actions a:not(.btn),.card a.more,.cta a:not(.btn),.consent .linklike,.linklike{display:inline-flex;align-items:center;min-height:44px}
+.nav-menu summary{width:44px;height:44px}
+}
+/* printable-sheet name line must wrap on narrow screens */
+[class$="-sheet-top"] span{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:768px){[class*="-toc"] a{display:inline-flex;align-items:center;min-height:40px}}
+@media (max-width:768px){.site-foot li a,.source li a{display:inline-flex;align-items:center;min-height:40px}.site-foot li{margin:0}}
+/* link hit areas: 24px minimum height without moving the layout */
+.crumbs a,.byline a,.prose a,.card a:not(.btn),.source a{padding-block:3px}
+main p a,main li a,main span a,main td a,main dd a{padding-block:3px}
+li span,dd span,td span,p span{text-wrap:pretty}
+@media (max-width:768px){.nav-cta{gap:.3em}}
+
+/* design review batch 1 (2026-12-19), research/design-review-2026-12-19.md */
+/* D-15: one left edge. .wrap keeps its width and left edge; the reading measure moves to the children */
+.wrap.prose{max-width:1120px}
+.wrap.prose>*{max-width:760px}
+/* D-36: guide measure about 70 characters; D-39: byline no longer touches the H1 */
+.wrap.post>*{max-width:680px}
+@media (min-width:861px){.post p,.post li{font-size:18px;line-height:1.65}}
+.post .byline{margin-top:24px}
+/* D-37: space between multi-line list items */
+.prose :is(ul,ol):not(.ticks):not(.related):not(.card-trust)>li+li{margin-top:8px}
+/* D-47: a prose block after a tool or another block keeps its heading space */
+*+.prose>h2:first-child{margin-top:64px}
+/* D-17: two-column card grid; grouped price rows */
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.group-label{font:700 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-top:40px}
+.group-label+.grid.grouped{margin-top:14px}
+/* D-20: focus ring visible on light and dark surfaces (navy on light, gold on navy) */
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.cta :focus-visible,.site-foot :focus-visible{outline-color:var(--gold)}
+.cta .btn:focus-visible{outline-color:#fff}
+/* D-21: button feedback and a secondary style for utility actions */
+.btn{transition:background-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.cta .btn:hover{background:var(--mist)}
+.btn.secondary{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.secondary:hover{background:var(--mist)}
+.consent div:has(>button){display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+/* D-24: leads hold real content, so they use the body ink colour; .sub stays the quiet subtitle */
+.lead{color:var(--ink)}
+/* D-35: facts tables keep a readable line length */
+.table.facts{max-width:880px}
+.table.facts th{width:190px}
+@media (max-width:860px){.grid.cols-2{grid-template-columns:minmax(0,1fr)}}

@@ -12,7 +12,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
         </select>
       </label>
       <label>Tax year
-        <select id="rs-year">{YEARS.map((y) => <option value={y}>{y}</option>)}</select>
+        <select id="rs-year"><option value="2026" selected>2026</option>{YEARS.map((y) => <option value={y}>{y}</option>)}</select>
       </label>
       <label data-mode="irs" hidden>Currency
         <select id="rs-cur">{RATES.map(([country, currency], i) => <option value={i} selected={country === 'India'}>{country} ({currency})</option>)}</select>
@@ -42,10 +42,10 @@ import { RATES, YEARS } from '../data/exchange-rates';
         </label>
         <p id="rs-llc-print"></p>
         <div class="table" role="region" aria-label="Schedule of exchange rates used" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">Description</th><th scope="col">Currency</th><th scope="col">Foreign amount</th><th scope="col">Tax year</th><th scope="col">Rate per 1 USD</th><th scope="col">U.S. dollars</th><th scope="col" class="rs-x" aria-label="Remove"></th></tr></thead>
-            <tbody id="rs-body"></tbody>
-            <tfoot><tr><th scope="row" colspan="5">Total of listed rows</th><td id="rs-total"></td><td class="rs-x"></td></tr></tfoot>
+          <table role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Description</th><th scope="col" role="columnheader">Currency</th><th scope="col" role="columnheader">Foreign amount</th><th scope="col" role="columnheader">Tax year</th><th scope="col" role="columnheader">Rate per 1 USD</th><th scope="col" role="columnheader">U.S. dollars</th><th scope="col" role="columnheader" class="rs-x" aria-label="Remove"></th></tr></thead>
+            <tbody id="rs-body" role="rowgroup"></tbody>
+            <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader" colspan="5">Total of listed rows</th><td id="rs-total" role="cell" data-label="U.S. dollars"></td><td class="rs-x" role="cell"></td></tr></tfoot>
           </table>
         </div>
         <p class="hint">U.S. dollars = foreign amount divided by the rate. Each row is rounded to cents.</p>
@@ -78,14 +78,22 @@ import { RATES, YEARS } from '../data/exchange-rates';
   const sources = () => [...new Set(rows.map((r) => r.source))];
   const total = () => money(rows.reduce((sum, r) => sum + Math.round(r.usd * 100), 0) / 100);
   const cells = (r: Row) => [r.description, r.currency, amountText(r.amount), r.year, r.rate, money(r.usd)];
+  const LABELS = ['Description', 'Currency', 'Foreign amount', 'Tax year', 'Rate per 1 USD', 'U.S. dollars'];
   const node = (tag: string, value = '') => { const n = document.createElement(tag); n.textContent = value; return n; };
 
   function render() {
     el('rs-body').replaceChildren(...rows.map((r, i) => {
       const tr = node('tr');
-      tr.append(...cells(r).map((c) => node('td', c)));
+      tr.setAttribute('role', 'row');
+      tr.append(...cells(r).map((c, j) => {
+        const td = node('td', c);
+        td.setAttribute('role', 'cell');
+        td.dataset.label = LABELS[j];
+        return td;
+      }));
       const td = node('td');
       td.className = 'rs-x';
+      td.setAttribute('role', 'cell');
       const remove = node('button', 'Remove') as HTMLButtonElement;
       remove.type = 'button';
       remove.className = 'rs-remove';
@@ -104,6 +112,11 @@ import { RATES, YEARS } from '../data/exchange-rates';
   const showMode = () => {
     for (const l of document.querySelectorAll<HTMLElement>('#rs [data-mode]')) l.hidden = l.dataset.mode !== mode.value;
   };
+  // The IRS has not published yearly averages for 2026 yet (YEARS holds the published ones).
+  const NO_AVG = `The IRS has not published yearly average rates for 2026 yet. Use the spot rate on each transaction date, the IRS general rule. We add the 2026 averages when the IRS posts them.`;
+  const checkYear = () => { el('rs-msg').textContent = mode.value === 'irs' && !YEARS.includes(year.value as (typeof YEARS)[number]) ? NO_AVG : ''; };
+  mode.addEventListener('change', checkYear);
+  year.addEventListener('change', checkYear);
   mode.addEventListener('change', showMode);
   showMode();
 
@@ -113,6 +126,7 @@ import { RATES, YEARS } from '../data/exchange-rates';
     let currency = `${country} ${name}`;
     let rate: string = rates[YEARS.indexOf(year.value as (typeof YEARS)[number])];
     let source = IRS_SOURCE;
+    if (mode.value === 'irs' && !YEARS.includes(year.value as (typeof YEARS)[number])) return say(NO_AVG);
     if (mode.value === 'own') {
       currency = field('rs-name');
       rate = field('rs-rate');
@@ -184,6 +198,25 @@ import { RATES, YEARS } from '../data/exchange-rates';
   #rs-body td{font-variant-numeric:tabular-nums}
   .rs-remove{background:none;border:0;padding:0;font:700 14px var(--sans);color:var(--slate);text-decoration:underline;cursor:pointer}
   #rs-printout{display:none}
+  /* Phones: each schedule row becomes a labelled card; the total is one bold line. Screen only, so print is unchanged. */
+  @media screen and (max-width:600px){
+    #rs-sheet .table{overflow:visible}
+    #rs-sheet table,#rs-sheet tbody,#rs-sheet tfoot{display:block;width:100%;min-width:0}
+    #rs-sheet thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+    #rs-body tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+    #rs-body tr+tr{margin-top:12px}
+    #rs-body td{display:block;min-width:0;padding:8px 0;border:0;overflow-wrap:anywhere}
+    #rs-body td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--slate)}
+    #rs-body td:first-child{grid-column:1/-1;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+    #rs-body td:nth-child(6){grid-column:1/-1;font-size:18px;font-weight:700;color:var(--navy);border-top:1px solid var(--line)}
+    #rs-body td.rs-x{grid-column:1/-1;padding:0}
+    #rs-body td.rs-x::before{content:none}
+    .rs-remove{min-height:44px;min-width:44px}
+    #rs-sheet tfoot tr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--mist);font-weight:700;color:var(--navy)}
+    #rs-sheet tfoot th,#rs-sheet tfoot td{display:block;padding:0;border:0}
+    #rs-total{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #rs-sheet tfoot td.rs-x{display:none}
+  }
   @media print{
     body.rs-printing>*:not(#rs-printout){display:none!important}
     body.rs-printing #rs-printout{display:block;padding:0;font-size:12px}

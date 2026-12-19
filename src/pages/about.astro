@@ -38,6 +38,10 @@ const schema = [
       <h1>A small service for one kind of owner</h1>
       <p><strong>Your LLC Partner prepares US tax filings for founders who own a US LLC from outside the United States.</strong> Many founders set up the LLC and only later learn it carries yearly US filing duties. We prepare those filings for you.</p>
       <p>A person reads your documents, prepares the forms and shows them to you before anything is sent. We are small and new. When your case needs a CPA or EA, we say so.</p>
+      <a class="faces" href="#people">
+        <span class="faces-img">{people.map((p) => <img src={p.photo} alt="" width="48" height="48">)}</span>
+        <span>Gautham, Sushma and Sathyanand run it. <u>Meet&nbsp;the&nbsp;people</u></span>
+      </a>
     </div>
   </div>
 
@@ -86,7 +90,7 @@ const schema = [
       </div>
     </section>
 
-    <section class="sec wide">
+    <section class="sec wide" id="people">
       <h2>The people behind it</h2>
       <ul class="grid team">
         {people.map((p) => (
@@ -120,6 +124,13 @@ const schema = [
   .lead h1, .sec h2, .team h3 { text-wrap: balance; }
   .lead { max-width: 760px; }
   .lead h1 { margin-top: 12px; }
+  .faces { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; color: var(--ink); text-decoration: none; font-size: 16px; }
+  .faces u { color: var(--navy); font-weight: 600; }
+  .faces:hover u { text-decoration-thickness: 2px; }
+  .faces-img { display: flex; }
+  .faces-img img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .faces-img img + img { margin-left: -10px; }
+  #people { scroll-margin-top: 90px; }
   .lead p { margin-top: 14px; font-size: 19px; line-height: 1.6; }
   .about { padding-bottom: 72px; }
   .sec { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
