@@ -68,7 +68,7 @@ Some formation companies sell the filing inside a yearly package next to other s
 
 We prepare Form 5472 and the pro forma 1120 for a single-member LLC. You check and approve them. We fax them to the IRS and send you the fax transmission report. Our standard price is $249, from $349 when the LLC has loans, payments with your other companies, or imports. The full scope is on our [Form 5472 filing page](/services/form-5472-filing/); current offers are on the [pricing page](/pricing/).
 
-Your Form 5472 preparer is based in India and holds a PTIN. We do not represent you before the IRS, and we do not take missed years or penalty notices. [How we review a filing](/how-we-review/) lists our checks.
+Your Form 5472 preparer is based in India, holds a PTIN and signs the return as paid preparer. We do not represent you before the IRS, and we do not take missed years or penalty notices. [How we review a filing](/how-we-review/) lists our checks.
 
 ## The comparison, read on 17 December 2026
 
@@ -91,7 +91,7 @@ Each row is what that company's own page says, for a single-member LLC with one 
 | ExpressFormations (bundle) | Not on the page we read | Says "Yes" to missed previous years; no price |
 | Firstbase (bundle) | Not on the page we read | Not on the page we read |
 | Illuminous Accounting (CPA firm) | "Prepared and signed by a licensed US CPA" | Yes, extra late years priced |
-| **Us** | A preparer in India with a PTIN prepares it. You review, approve and sign. The IRS pages we read do not say what title a foreign owner signs under | No. Not offered |
+| **Us** | A preparer in India prepares it and signs as paid preparer, with a PTIN. You review, approve and sign as owner. The IRS pages we read do not say what title a foreign owner signs under | No. Not offered |
 
 ### How it is sent, and what remedy is in writing
 
