@@ -13,7 +13,7 @@ const current = (h: string) => (path.startsWith(h) ? 'page' : undefined);
 ---
 <header class="site-head">
   <div class="wrap nav">
-    <a class="logo" href="/">Your LLC Partner<i>.</i></a>
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0a1930"/><path d="M8 17l5 5 11-12" fill="none" stroke="#e8b04b" stroke-width="4"/></svg><span>Your LLC Partner<i>.</i></span></a>
     <nav class="nav-wide" aria-label="Main">
       <ul>{links.map(([n, h]) => <li><a href={h} aria-current={current(h)}>{n}</a></li>)}</ul>
     </nav>
