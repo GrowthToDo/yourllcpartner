@@ -162,7 +162,7 @@ Not by itself. Whether you must file depends on whether the LLC had a reportable
 
 ## When you do not need us
 
-You can do all of this yourself. We do not apply for EINs and we do not form companies. If you already have an EIN and a US LLC, we prepare Form 5472 and the pro forma 1120 for tax year 2026. [Message us on WhatsApp](https://wa.me/919400474785) or email [gautham@sellontube.com](mailto:gautham@sellontube.com) and we tell you what we need. See also [what to send before we file](/resources/us-llc-tax-documents/), the [Form 5472 guide](/resources/form-5472-foreign-owned-llc/) and [pricing](/pricing/).
+You can do all of this yourself. We do not apply for EINs and we do not form companies. If you already have an EIN and a US LLC, we prepare Form 5472 and the pro forma 1120 for tax year 2026. [Message us on WhatsApp](https://wa.me/919400474785) or email [gautham@sellontube.com](mailto:gautham@sellontube.com) and we tell you what we need. See also [what to send before we file](/resources/us-llc-tax-documents/), [short answers on foreign-owned LLC tax](/resources/foreign-owned-llc-tax-faq/), the [Form 5472 guide](/resources/form-5472-foreign-owned-llc/) and [pricing](/pricing/).
 
 ## Sources and dates
 
