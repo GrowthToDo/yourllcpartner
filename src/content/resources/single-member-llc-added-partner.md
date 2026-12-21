@@ -44,7 +44,7 @@ By default, a second owner turns your LLC into a partnership (26 CFR 301.7701-3(
 | The joining day | The LLC becomes a partnership and keeps its EIN | No election to file | [26 CFR 301.7701-3](https://www.law.cornell.edu/cfr/text/26/301.7701-3) |
 | From then to 31 December 2026 | Form 1065 with a Schedule K-1 for each partner | 15 March 2027 for a calendar year | [Form 1065 instructions](https://www.irs.gov/instructions/i1065) |
 
-We found no rule that says the first Form 1065 period starts on the joining day. That is our reading. Some partnerships that keep their books outside the US get until 15 June 2027: see [the 1065 guide](/resources/form-1065-foreign-partners/).
+We treat the joining day as the start of the first Form 1065 period. That is our reading; we found no rule that says so. Some partnerships that keep their books outside the US get until 15 June 2027: see [the 1065 guide](/resources/form-1065-foreign-partners/).
 
 ### Example: A Partner Joins on 10 June 2026
 
@@ -77,7 +77,7 @@ The catch: your LLC still exists. A corporation is not in existence "after it ce
 
 ### The Earlier Date for Each Joining Month
 
-Our count: the 15th day of the 4th month after the month your partner joined, moved past weekends and US holidays. "Passed" means passed by 18 January 2027. The 2025 Form 1120 instructions give June short years one month less, but that rule covers only tax years that began before 2026.
+Our count: the 15th day of the 4th month after the month your partner joined, moved past weekends and US holidays. "Passed" means passed by 18 January 2027. The 2025 Form 1120 instructions give June short years one month less, but 26 CFR 1.6072-2(a)(2) limits that rule to tax years that began before 2026.
 
 | Partner joined in 2026 | Earlier-reading due date |
 |---|---|
@@ -100,7 +100,7 @@ If your earlier date has passed, speak to a US CPA or enrolled agent now. We sel
 
 Form 7004 gives six more months to file, not to pay. File it by the regular due date of the return it extends:
 
-- **One-owner return:** enter the Form 1120 code, write "Foreign-owned U.S. DE" across the top, and fax or mail it to the number or address in the Form 5472 instructions. Sent by 15 April 2027, it protects you only under the first reading.
+- **One-owner return:** enter the Form 1120 code, write "Foreign-owned U.S. DE" across the top, and fax or mail it to the number or address in the Form 5472 instructions. If your earlier date is before 15 April 2027, a Form 7004 sent after it protects you only under the first reading.
 - **Form 1065:** filing by 15 March 2027 moves the date to 15 September 2027.
 
 ## Did Your Partner Buy In or Put Cash In?
