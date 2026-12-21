@@ -1,7 +1,11 @@
 ---
 // Scripted chat widget. Engine: public/chat/ylp-chat.js. Answers: src/data/chat.ts.
 import { chatData } from '../data/chat';
-const json = JSON.stringify(chatData).replace(/</g, '\\u003c');
+import { hiddenPaths, pointsAt } from '../data/release.mjs';
+// Chat buttons are data, not anchors: drop any that point at a guide not released yet.
+const hidden = hiddenPaths();
+const shown = (_: string, v: unknown) => (Array.isArray(v) ? v.filter((x) => !(x?.href && pointsAt(x.href, hidden))) : v);
+const json = JSON.stringify(chatData, shown).replace(/</g, '\\u003c');
 ---
 <script type="application/json" id="ylp-chat-data" is:inline set:html={json} />
 <script is:inline src="/chat/ylp-chat.js" defer></script>

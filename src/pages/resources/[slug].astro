@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { isReleased } from '../../data/release.mjs';
 import GuideSources from '../../components/GuideSources.astro';
 import ArticleMeta from '../../components/ArticleMeta.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
@@ -10,7 +11,7 @@ import MidCta from '../../components/MidCta.astro';
 import { waLink } from '../../config';
 
 export async function getStaticPaths() {
-  return (await getCollection('resources')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return (await getCollection('resources', (p) => isReleased(p.data.published))).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter: built } = await render(post);
@@ -25,7 +26,8 @@ const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Brand suffix only when the whole title fits in 60 characters (Google cuts longer ones).
-const fullTitle = d.title.length + 20 <= 60 ? `${d.title} | Your LLC Partner` : d.title;
+const searchTitle = d.metaTitle ?? d.title;
+const fullTitle = searchTitle.length + 20 <= 60 ? `${searchTitle} | Your LLC Partner` : searchTitle;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(`Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
 const person = d.author ? byKey(d.author) : null;
@@ -35,7 +37,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
 <Base title={fullTitle} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
-    <ArticleMeta person={person} checked={fmt(d.updated)} minutes={minutes} />
+    <ArticleMeta person={person} checked={fmt(d.checked ?? d.updated)} minutes={minutes} />
     {toc.length >= 3 && (
       <details class="toc-m">
         <summary>In this guide <span>({toc.length} sections)</span></summary>
@@ -54,7 +56,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
     <MidCta hidden title="Want us to handle your 2026 filing?" wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
     {closingHtml && <ClosingCta html={closingHtml} wa={midWa} />}
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
-    <GuideSources checked={fmt(d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
+    <GuideSources checked={fmt(d.checked ?? d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
     {disclaimerHtml && <p class="disclaimer" set:html={disclaimerHtml} />}
   </article>
   {!d.ownEnding && <CtaBand />}

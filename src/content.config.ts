@@ -6,9 +6,13 @@ const resources = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
+    /** Shorter title for <title> only, when the H1 is too long for search results. */
+    metaTitle: z.string().optional(),
     description: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date(),
+    /** Date the sources were read, when it differs from `updated` (scheduled guides). */
+    checked: z.coerce.date().optional(),
     service: z.object({ name: z.string(), href: z.string() }),
     /** Named author. Default: the organization. */
     author: z.enum(['gautham', 'sushma', 'sathyanand']).optional(),

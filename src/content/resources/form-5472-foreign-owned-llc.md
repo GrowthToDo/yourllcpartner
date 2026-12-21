@@ -32,6 +32,8 @@ Form 5472 is attached to a pro forma Form 1120. On that 1120 you give only the L
 
 For a calendar tax year 2026, the due date is 15 April 2027. If the owner has a US tax year, the LLC uses it.
 
+Formed your LLC this year? See [what your first filing includes](/resources/first-year-us-llc-filing/).
+
 ## How to send it
 
 It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Check the current instructions before you send.
