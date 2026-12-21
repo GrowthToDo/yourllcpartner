@@ -52,7 +52,7 @@ Two checks decide it.
 - [ ] Are you the only owner of the LLC today?
 - [ ] Did the number of owners change at any time since the LLC was formed?
 
-If an owner joined or left, tell us. A single-member LLC that gained a member, or the reverse, can move between Form 5472 and Form 1065. Tell us even if you are not sure. Not sure whether your LLC must file at all? Take the free [filing check](/tools/do-i-need-to-file/).
+If an owner joined or left, tell us. A single-member LLC that gained a member, or the reverse, can move between Form 5472 and Form 1065. If you [added a partner in 2026](/resources/single-member-llc-added-partner/), the year can need both. Tell us even if you are not sure. Not sure whether your LLC must file at all? Take the free [filing check](/tools/do-i-need-to-file/).
 
 ## The papers about your LLC
 

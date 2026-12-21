@@ -74,7 +74,7 @@ A late 1065 for 2026 costs $260 per partner for each month it is late, up to 12 
 
 The IRS label flips when the head count flips, with no election needed. The regulation says: "An eligible entity classified as a partnership becomes disregarded as an entity separate from its owner when the entity's membership is reduced to one member. A single member entity disregarded as an entity separate from its owner is classified as a partnership when the entity has more than one member." (26 CFR 301.7701-3(f)(2))
 
-**This post does not cover the return details for the year of the change.** We have not found an IRS source that says which return, or which part-year forms, an LLC files for the year an owner joins or leaves. So we do not guess here. If this happened to your LLC in 2026, tell us when you message us. We say early whether we can take your case. Your adviser may want the two IRS rulings listed under "For your adviser" below.
+**This post does not cover the return details for the year of the change.** For the year an owner joins, the LLC can need both a Form 5472 for the one-owner period (if something was reportable) and a Form 1065 for the partnership. If you [added a partner](/resources/single-member-llc-added-partner/), the IRS text we read does not say when that Form 5472 is due, so do not assume 15 April 2027. For the year an owner leaves, we have not found an IRS source that says which forms cover each part, so we do not guess. If this happened to your LLC in 2026, tell us when you message us. We say early whether we can take your case. Your adviser may want the two IRS rulings listed under "For your adviser" below.
 
 ## Husband and wife
 
