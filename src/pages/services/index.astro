@@ -10,11 +10,10 @@ const pick: [string, string][] = [
   [by('form-5472-filing').forWho[0], 'form-5472-filing'],
   [by('form-1065-filing').forWho[0], 'form-1065-filing'],
   [by('form-7004-extension').forWho[0], 'form-7004-extension'],
-  [by('1040-nr-filing').intro.split('. ')[0] + '.', '1040-nr-filing'],
 ];
 import TalkTo from '../../components/TalkTo.astro';
 ---
-<Base title="US LLC tax filing services for non-residents | Your LLC Partner" description="Tax filing services for non-US owners of US LLCs: Form 5472, extensions, Form 1065 and 1040-NR." crumbs={[{ name: 'Services', href: '/services/' }]}>
+<Base title="US LLC tax filing services for non-residents | Your LLC Partner" description="Tax filing services for non-US owners of US LLCs: Form 5472, extensions, and Form 1065." crumbs={[{ name: 'Services', href: '/services/' }]}>
   <div class="wrap page-head">
     <h1>US LLC tax filing for non-residents</h1>
     <p class="sub">Pick the filing you need. If you are unsure, start with the free check.</p>

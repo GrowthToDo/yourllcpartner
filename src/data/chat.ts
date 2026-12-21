@@ -109,11 +109,10 @@ For calendar tax year 2026, Form 1065 is due 15 March 2027.`,
 };
 A.NR1040 = {
   service: true, title: 'Personal return (1040-NR)',
-  text: `Some LLC owners must also file a personal US return, **Form 1040-NR**. Not every owner does: it depends on your US-source income and whether you are engaged in a US trade or business. We check that first.
-**Price:** ${price('1040-nr-filing')}, for simple cases with no treaty position. We give the final price in writing.
+  text: `Some LLC owners must also file a personal US return, **Form 1040-NR**. Not every owner does: it depends on your US-source income and whether you are engaged in a US trade or business. Ask us whether your case fits.
 For tax year 2026 it is due 15 April 2027 if you had US wages or have a US office, otherwise 15 June 2027.`,
   keywords: ['!1040', '1040-nr', '1040nr', '1040 nr', '!personal return', '!nonresident alien', '!individual tax return', 'personal tax return', 'personal us tax return', 'personal us return', 'personal us tax', 'personal tax', 'personal us return', 'personally', 'myself file', 'individual return', 'individual tax', 'nonresident return', 'non resident return', 'my own return', 'owner return', '4868'],
-  cta: [wa('Ask on WhatsApp', "Hi, do I need to file Form 1040-NR as an LLC owner?"), { label: 'About Form 1040-NR', href: page('1040-nr-filing') }],
+  cta: [wa('Ask on WhatsApp', "Hi, do I need to file Form 1040-NR as an LLC owner?"), { label: 'Read the 1040-NR guide', href: '/resources/form-1040-nr-llc-owner/' }],
   chips: [{ label: 'Form 5472 filing', go: 'F5472' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 
@@ -125,7 +124,6 @@ A.PRICE = {
 - Form 5472 with related dealings: from $349
 - Form 7004 extension: ${price('form-7004-extension')}, add-on
 - Form 1065, two or more owners: ${price('form-1065-filing')}
-- Form 1040-NR: ${price('1040-nr-filing')}
 You get the price and terms in writing before you pay.${OFFER_ON ? `\n${OFFER_HEADLINE}` : ''}`,
   keywords: ['price', 'pricing', 'cost', 'how much', 'fee', 'charge', 'rate card', 'kitna', 'kitne', 'paisa', 'paise', 'budget', 'expensive', 'cheap', 'affordable', 'quote', 'quotation', 'package', 'plan', 'your rate', 'what are your rate', 'what do you take', 'hidden', 'cheaper'],
   cta: [wa('Get a quote on WhatsApp', "Hi, I'd like a quote for my LLC filing."), { label: 'See pricing', href: '/pricing/' }],

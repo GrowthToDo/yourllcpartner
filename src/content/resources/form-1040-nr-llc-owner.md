@@ -4,7 +4,7 @@ description: "Own a US LLC from abroad? See who files Form 1040-NR, how LLC inco
 published: 2026-12-17
 updated: 2026-12-19
 author: "sathyanand"
-service: { name: "Form 1040-NR for owners", href: "/services/1040-nr-filing/" }
+service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:
   - ["IRS Instructions for Form 1120", "https://www.irs.gov/instructions/i1120"]
@@ -80,7 +80,7 @@ An extension does not give more time to pay. The Form 4868 instructions say it "
 - **Your US tax number.** The instructions ask for your "SSN or ITIN" on page 1. If you have neither and cannot get an SSN, you apply for an ITIN on Form W-7. In most cases, the W-7 instructions say to "complete and attach Form W-7 to the front of your tax return." They also say: "You can't electronically file (e-file) a return using an ITIN in the calendar year the ITIN is assigned." So a first return with a new ITIN is mailed. That conclusion is our reading of two IRS texts.
 - **Your US income records for the year.** The instructions refer to Forms W-2, 1099 and 1042-S.
 - **Proof of tax withheld**, if you claim it back. The instructions say: "You must attach acceptable proof of the withholding for which you are claiming a refund." That means a copy of the Form 1042-S (or Form 1099) "that shows the income and the amount of U.S. tax withheld."
-- **Your LLC's details**: its name, EIN and how it is taxed. We found no IRS text that lists these as gather items for the 1040-NR, but our preparer will ask.
+- **Your LLC's details**: its name, EIN and how it is taxed. We found no IRS text that lists these as gather items for the 1040-NR, but a preparer will ask.
 
 ## When it goes beyond a simple case
 
@@ -90,7 +90,7 @@ Treaty rules differ by country. Our [Canada page](/us-llc-tax/canada/) covers ho
 
 ## How we help
 
-We start with a check of whether you need to file at all. If your case is simple, our preparer prepares and signs Form 1040-NR, and you approve it before we file. Our scope matches our [Form 1040-NR page](/services/1040-nr-filing/): simple cases with no treaty position, and no representation before the IRS. We tell you if you need a CPA or EA instead. For the price, ask us on WhatsApp. If you are comparing preparers, read [what to ask before you hire one](/resources/hire-us-llc-tax-preparer/).
+Ask us on WhatsApp whether your case fits. If you are comparing preparers, read [what to ask before you hire one](/resources/hire-us-llc-tax-preparer/).
 
 ## You may not need us
 
