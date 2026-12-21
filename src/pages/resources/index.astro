@@ -11,7 +11,7 @@ const GROUPS: [string, string[]][] = [
   ['Form 5472 filing', ['form-5472-no-income', 'form-5472-reportable-transactions', 'pro-forma-1120', 'form-5472-deadline-extension', 'form-5472-penalty', 'file-form-5472-yourself']],
   ['Two or more owners, and your own return', ['form-1065-foreign-partners', 'forms-8804-8805', 'form-1040-nr-llc-owner']],
   ['Dates and state fees', ['us-llc-compliance-calendar', 'delaware-llc-annual-tax']],
-  ['Choosing help', ['hire-us-llc-tax-preparer', 'form-5472-filing-cost', 'form-5472-filing-options']],
+  ['Choosing help', ['hire-us-llc-tax-preparer', 'form-5472-filing-cost', 'form-5472-filing-options', 'who-files-form-5472-stripe-atlas-firstbase-doola']],
 ];
 const placed = new Set(GROUPS.flatMap(([, ids]) => ids));
 const rest = posts.filter((p) => !placed.has(p.id)).map((p) => p.id);
