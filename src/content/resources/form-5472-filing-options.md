@@ -71,9 +71,9 @@ What we do not do: we do not take missed years or penalty notices, and we cannot
 | ForeignLLCTax | Tool | $49; $99 bundle | – | You |
 | Form5472 Prep | Filing service | $149; express $199 | +$99 a year | PTIN holder reviews |
 | 5472Direct | Filing service | $149 you fax; $199 they fax | 2023 to 2025 only so far | Named US tax professional |
-| form5472.tax | Filing service | $299 | No price | "Tax specialist" reviews |
-| US LLC Filings | Filing service | $299; 24 hours $399 | Varies | "Specialist team" |
-| 1040 Abroad | Filing service | $300 | Yes | "Experts" |
+| form5472.tax | Filing service | $299 | No price | A "tax specialist" reviews |
+| US LLC Filings | Filing service | $299; 24 hours $399 | Varies | A "specialist team" |
+| 1040 Abroad | Filing service | $300 | Yes | "experts" |
 | Globalization Guide | Filing service | $325 | $325 a year | The founder |
 | Laramie Ledger Tax | Filing service | $349; 48 hours +$149 | $449 a year | PTIN holder |
 | Nonresident Tax | Filing service | $399 | $750 a year | Drafted from your records |
@@ -108,7 +108,7 @@ A dash means the page we read does not say. The company may say it elsewhere, su
 |---|---|---|
 | ForeignLLCTax (tool) | You send it. The page offers a "Step-by-Step IRS Submission Guide" | – |
 | Form5472 Prep | Fax. Timestamped receipt: "proof of what was sent and when, not an IRS acceptance notice" | "100% money-back guarantee if we fail to submit"; handles the IRS response at no charge if a penalty comes from its preparation error |
-| 5472Direct | Fax by them ($199) or by you ($149). Its receipt "shows that the fax reached the IRS fax number" | 30-day refund until forms are opened or faxed; a "penalty defense guarantee" for its own errors (terms on its site) |
+| 5472Direct | Fax by them ($199) or by you ($149). With their fax, you get a "dated fax receipt" and the forms as sent | 30-day refund until forms are opened or faxed; a "penalty defense guarantee" for its own errors (terms on its site) |
 | 1040 Abroad | "submission by fax". Proof not described | No refund terms. Help with IRS correspondence about the filing is included |
 | form5472.tax | "Filed with the IRS, with written confirmation". Fax or mail not stated | A refund policy on a separate page we did not read |
 | Globalization Guide | Fax. "fax confirmation as proof" | – |
