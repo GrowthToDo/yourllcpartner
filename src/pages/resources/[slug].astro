@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { isReleased } from '../../data/release.mjs';
 import GuideSources from '../../components/GuideSources.astro';
 import ArticleMeta from '../../components/ArticleMeta.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
@@ -10,7 +11,7 @@ import MidCta from '../../components/MidCta.astro';
 import { waLink } from '../../config';
 
 export async function getStaticPaths() {
-  return (await getCollection('resources')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return (await getCollection('resources', (p) => isReleased(p.data.published))).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter: built } = await render(post);
@@ -25,7 +26,8 @@ const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Brand suffix only when the whole title fits in 60 characters (Google cuts longer ones).
-const fullTitle = d.title.length + 20 <= 60 ? `${d.title} | Your LLC Partner` : d.title;
+const searchTitle = d.metaTitle ?? d.title;
+const fullTitle = searchTitle.length + 20 <= 60 ? `${searchTitle} | Your LLC Partner` : searchTitle;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(`Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
 const person = d.author ? byKey(d.author) : null;

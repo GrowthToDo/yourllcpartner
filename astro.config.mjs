@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import tableLabels from './src/plugins/table-labels.mjs';
 import guideStructure from './src/plugins/guide-structure.mjs';
+import releaseGate from './src/plugins/release-gate.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // lastmod for guides = the frontmatter `updated` date (the date official sources were last checked).
@@ -18,6 +19,7 @@ export default defineConfig({
   site: 'https://yourllcpartner.com',
   trailingSlash: 'always',
   integrations: [
+    releaseGate(),
     sitemap({
       serialize(item) {
         const d = lastmod.get(item.url);
