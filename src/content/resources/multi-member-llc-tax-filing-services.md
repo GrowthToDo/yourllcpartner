@@ -163,7 +163,7 @@ Form 7004 asks for more time. The IRS says: "The automatic extension period for 
 
 One exception matters if your books are kept outside the US and Puerto Rico. Treas. Reg. 1.6081-5 gives such a partnership until the 15th day of the 6th month. For tax year 2026 that is 15 June 2027, by our count. It covers filing and paying. The return needs a statement showing that the partnership qualifies. We have not checked whether your LLC does. Our promise does not change: we plan for 15 March.
 
-The penalty for a late return is $260 for each partner for each month or part of a month. Rev. Proc. 2025-32, section 4, sets that amount for returns required to be filed in 2027. The live 2025 edition of the Form 1065 instructions shows a lower amount. That amount is for returns due in 2026. The 12-month maximum also comes from that edition. We found no 2026 edition yet, so we will re-check when it appears.
+The penalty for a late return is $260 for each partner for each month or part of a month. Rev. Proc. 2025-32, section 4, sets that amount for returns required to be filed in 2027. The live 2025 edition of the Form 1065 instructions shows a lower amount. That amount is for returns due in 2026. The 12-month maximum also comes from that edition. The 2026 edition is still a draft, so we will re-check when it is final. See [what changes on the 2026 Form 1065](/resources/form-1065-2026-changes/).
 
 **Late penalty at $260 per partner per month**
 
