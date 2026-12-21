@@ -71,7 +71,7 @@ Firstbase sells formation (Start) separately from tax filing. Its Firstbase One 
 
 - **Start** is the formation package. Its list has company formation, EIN setup and other setup items, and no tax filing. It also says a registered agent is required (listed at $299 a year per state) and a US address (from $35 a month if you buy it from Firstbase).
 - **Tax Filing** for a non-US owned single-member LLC is listed at $899 a year. It lists Form 5472, the pro forma 1120, 1099 forms and an extension "if needed".
-- **Firstbase One** is a bundle at $2,388 a year. [Its page](https://www.firstbase.io/platform) says its tax filing handles "5472 for foreign-owned companies". The pricing card shows a $1,799 tax filing line for "your LLC or C-Corp", so confirm that the bundle covers the single-member forms. Firstbase says the bundle is $2,388 a year for most customers, with the first year's price secured and custom pricing for very large businesses.
+- **Firstbase One** is a bundle at $2,388 a year. [Its page](https://www.firstbase.io/platform) says its tax filing handles "5472 for foreign-owned companies". The pricing card shows a $1,799 tax filing line for "your LLC or C-Corp", so confirm that the bundle covers the single-member forms. Firstbase says the bundle is $2,388 a year for most customers, with the first year's price secured. Later years can cost more if your monthly expenses grow, and very large businesses get custom pricing.
 
 Conditions worth knowing:
 
