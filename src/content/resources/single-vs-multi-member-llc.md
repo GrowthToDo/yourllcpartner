@@ -52,6 +52,8 @@ Two things to know:
 - **The form is only required if something is reportable.** Money you put into the LLC or took out can count. The instructions say: "Generally, a reporting corporation must file Form 5472 if it had a reportable transaction with a foreign or domestic related party." Our [free check](/tools/do-i-need-to-file/) and the [reportable transactions checker](/tools/form-5472-reportable-transactions/) help you see whether you have one. The full list, with examples, is in [what counts as a reportable transaction](/resources/form-5472-reportable-transactions/). The mostly blank return is explained in [the pro forma 1120 guide](/resources/pro-forma-1120/).
 - **You cannot e-file it.** It goes by fax or mail. The instructions say: "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
 
+One owner and choosing a filer? Compare [single-member LLC filing services for non-US owners](/resources/single-member-llc-tax-filing-services/).
+
 ## Two or more owners: Form 1065 with K-1s
 
 A partnership files Form 1065 and gives each partner a Schedule K-1, by 15 March. The 1065 instructions say: "Entities formed as LLCs that are classified as partnerships for federal income tax purposes have the same filing requirements as domestic partnerships."

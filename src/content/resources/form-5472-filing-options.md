@@ -40,6 +40,8 @@ This guide covers a single-member LLC owned by a person who is not a US person, 
 
 Prices for every provider below are in our [Form 5472 filing cost guide](/resources/form-5472-filing-cost/).
 
+Not sure Form 5472 is the only return you need? See [which services cover a single-member LLC](/resources/single-member-llc-tax-filing-services/).
+
 ## The six options
 
 ### 1. Do it yourself
