@@ -12,7 +12,6 @@ sources:
   - ["IRS Schedule K-1 (Form 1065) (2026)", "https://www.irs.gov/pub/irs-pdf/f1065sk1.pdf"]
   - ["IRS Schedule B-1 (Form 1065)", "https://www.irs.gov/pub/irs-pdf/f1065sb1.pdf"]
   - ["IRS Instructions for Form 1065 (2025)", "https://www.irs.gov/pub/irs-pdf/i1065.pdf"]
-  - ["IRS Instructions for Form 1065 (2026, draft)", "https://www.irs.gov/pub/irs-dft/i1065--dft.pdf"]
   - ["IRS Instructions for Schedules K-2 and K-3 (2025)", "https://www.irs.gov/pub/irs-pdf/i1065s23.pdf"]
   - ["IRS Instructions for Forms 8804, 8805 and 8813", "https://www.irs.gov/instructions/i8804"]
   - ["IRS Instructions for Form 7004", "https://www.irs.gov/instructions/i7004"]
