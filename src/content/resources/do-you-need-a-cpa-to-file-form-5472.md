@@ -67,7 +67,7 @@ A simple year means one owner, no corporate tax election, no US office or staff,
 | Enrolled agent | Yes, with a PTIN | All matters, including audits, collections and appeals | IRS notices and tax questions |
 | Attorney | Yes, with a PTIN | All matters, including audits, collections and appeals | Legal disputes and structure questions |
 | Annual Filing Season Program holder | Yes, with a PTIN | Limited: exams of returns they prepared and signed; not appeals or collections | A simple return, with some help in an exam |
-| PTIN only | The IRS says yes; see the older rule above | The IRS says no | A simple year where you need the forms done |
+| PTIN only | The IRS says yes; see the older rule above | The IRS says no, for returns after 2015 | A simple year where you need the forms done |
 
 The Annual Filing Season Program is a voluntary IRS course program. The [Form 2848 instructions](https://www.irs.gov/pub/irs-pdf/i2848.pdf) let these holders represent you only in an examination, before certain IRS staff such as revenue agents. They need a certificate for both the year the return was prepared and signed and the year of the representation.
 
@@ -104,7 +104,7 @@ The application for that, [Form 8946](https://www.irs.gov/pub/irs-pdf/f8946.pdf)
 
 ## Who Signs the Pro Forma 1120?
 
-A foreign-owned single-member LLC that is not taxed as a corporation, and had a reportable transaction, sends Form 5472 with a mostly blank Form 1120, called a [pro forma 1120](/resources/pro-forma-1120/). The Form 5472 instructions list what to fill in on it: the name, the address and items B and E. They also say to write "Foreign-owned U.S. DE" across the top. They do not mention a signature.
+A foreign-owned single-member LLC that is not taxed as a corporation, and had a reportable transaction in the year, sends Form 5472 with a mostly blank Form 1120, called a [pro forma 1120](/resources/pro-forma-1120/). The Form 5472 instructions list what to fill in on it: the name, the address and items B and E. They also say to write "Foreign-owned U.S. DE" across the top. They do not mention a signature.
 
 The Form 1120 instructions say an officer signs a corporate return, and generally a paid preparer signs the preparer section. We found no IRS text that says how those two rules apply to a pro forma. Ask your preparer who signs which line before it is sent.
 
