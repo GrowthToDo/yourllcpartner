@@ -170,7 +170,7 @@ const allServices: Service[] = [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
-    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/']],
+    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/'], ['Form 1065 line by line', '/resources/form-1065-line-by-line-foreign-partners/']],
   },
   {
     slug: '1040-nr-filing', name: 'Form 1040-NR for owners',

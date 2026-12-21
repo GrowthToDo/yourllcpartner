@@ -143,7 +143,7 @@ Our service does not cover these forms. Our [Form 8804 and 8805 guide](/resource
 
 ## Who signs a Form 1065?
 
-A partner or LLC member signs the return. The IRS instructions say: "Form 1065 isn't considered to be a return unless it's signed by a partner or LLC member."
+A partner or LLC member signs the return (see [Form 1065 line by line](/resources/form-1065-line-by-line-foreign-partners/)). The IRS instructions say: "Form 1065 isn't considered to be a return unless it's signed by a partner or LLC member."
 
 A paid preparer has a separate part. The instructions say the preparer must use a PTIN, not an SSN, and must sign the preparer space. The IRS applies this to any provider.
 

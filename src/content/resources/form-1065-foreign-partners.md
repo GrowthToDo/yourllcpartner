@@ -56,7 +56,7 @@ Our own process does not change. If your documents reach us after 1 March, we fi
 
 ## What Is a K-1, and When Do Partners Get It?
 
-A Schedule K-1 shows one partner's share of the LLC's income, deductions and credits. The instructions say: "Complete a Schedule K-1 for each partner." The partnership attaches a copy of each K-1 to the return it files and gives a copy to each partner.
+A Schedule K-1 shows one partner's share of the LLC's income, deductions and credits. For the boxes on it and on the rest of the return, see [Form 1065 line by line](/resources/form-1065-line-by-line-foreign-partners/). The instructions say: "Complete a Schedule K-1 for each partner." The partnership attaches a copy of each K-1 to the return it files and gives a copy to each partner.
 
 The regulation sets the date. The partnership must give the statement "on or before the day on which the partnership return for that taxable year is required to be filed (determined with regard to extensions)." So partners get their K-1 by the due date, or by the extended date if the partnership has an extension.
 
@@ -76,7 +76,8 @@ In plain words:
 
 - Tell the partner early. Do not wait for the filing week.
 - Certain people who cannot get an SSN can apply for an ITIN on Form W-7. Ask a US tax professional whether your partner qualifies.
-- We found no IRS sentence on the penalty for a missing partner number, and no IRS rule on filing without one. Ask a US tax professional before you leave the box blank.
+- If you e-file and the partner is not required to obtain a US number, the [IRS says](https://www.irs.gov/businesses/what-can-be-entered-in-schedules-k-1-and-k-3-in-place-of-foreignus) to enter 000-00-0000 for an individual or 00-0000000 for an entity. Some partners are required to have one, and then zeros are not the answer. See [the no-number section of our line by line guide](/resources/form-1065-line-by-line-foreign-partners/#what-if-a-partner-has-no-ssn-or-itin).
+- We found no IRS sentence on the penalty for a missing partner number.
 
 The K-1 also has a "Foreign partner" box. The instructions say to check it for a nonresident alien individual, a foreign partnership, a foreign corporation, or a foreign estate, trust or government. Check it for each foreign partner.
 
@@ -141,7 +142,7 @@ It depends on your count of returns. The 2025 instructions say partnerships must
 
 ### My partner has no ITIN. Can we file anyway?
 
-Ask a US tax professional before you file without it. The instructions tell the partnership to notify the partner that a US number is needed, and say certain people can apply for an ITIN on Form W-7. Start early.
+If the partner is not required to obtain one and you e-file, the IRS says to enter zeros in the number box. Otherwise ask a US tax professional first. The instructions tell the partnership to notify the partner that a US number is needed, and say certain people can apply for an ITIN on Form W-7. Start early.
 
 ### How long does Form 7004 extend the 1065?
 
