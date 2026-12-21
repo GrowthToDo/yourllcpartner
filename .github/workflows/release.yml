@@ -1,0 +1,33 @@
+name: Release scheduled guides
+
+on:
+  schedule:
+    - cron: '30 3 * * *' # daily, 03:30 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: force rebuild
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/release.mjs
+        env:
+          FORCE: ${{ inputs.force }}

@@ -39,6 +39,8 @@ This post is about an LLC with one owner who is not a US citizen or tax resident
 
 [Our free check](/tools/do-i-need-to-file/) takes seven questions, and your answers stay in your browser. If it says you do not need to file, do not pay someone just because they say you must. For the full rules, read [who must file Form 5472](/resources/form-5472-foreign-owned-llc/).
 
+If 2026 is your LLC's first year, start with the [first-year list](/resources/first-year-us-llc-filing/).
+
 One more check: ask the company that formed your LLC, in writing, whether it files your taxes. Forming an LLC and filing for it are separate jobs.
 
 If you alone own the LLC, you can also [compare what each single-member filing service charges](/resources/single-member-llc-tax-filing-services/).

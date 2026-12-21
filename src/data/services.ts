@@ -93,6 +93,7 @@ const allServices: Service[] = [
     ],
     sources: [S.i5472, S.i1120, S.i7004],
     related: [
+      ['Formed your LLC in 2026? What you file first', '/resources/first-year-us-llc-filing/'],
       ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
       ['Best Form 5472 filing service? 12 compared', '/resources/form-5472-filing-options/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
@@ -169,7 +170,7 @@ const allServices: Service[] = [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
-    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/']],
+    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/']],
   },
   {
     slug: '1040-nr-filing', name: 'Form 1040-NR for owners',
