@@ -8,7 +8,7 @@ const [main, ...others] = services;
 const relatedText = 'Hi Gautham, my US LLC has loans or dealings with my family or my other companies. Can you quote my 2026 Form 5472?';
 import TalkTo from '../components/TalkTo.astro';
 ---
-<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004, Form 1065 and 1040-NR, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004 and Form 1065, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
     <h1>Clear prices, in writing, before you pay</h1>
     <p class="sub">For founders outside the US who own a US LLC.</p>
@@ -23,7 +23,7 @@ import TalkTo from '../components/TalkTo.astro';
     <ul class="grid grouped rows-4">
       {others.map((s) => <li class="card raised"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Get a written quote</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
     </ul>
-    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065 and Form 1040-NR. Comparing prices? See <a href="/resources/form-5472-filing-options/">12 Form 5472 filing services compared</a>.</div>
+    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}We confirm your case fits before we quote Form 1065. Comparing prices? See <a href="/resources/form-5472-filing-options/">12 Form 5472 filing services compared</a>.</div>
   </div>
   <section class="alt">
     <div class="wrap">

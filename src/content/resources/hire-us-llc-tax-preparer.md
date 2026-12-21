@@ -41,6 +41,8 @@ This post is about an LLC with one owner who is not a US citizen or tax resident
 
 One more check: ask the company that formed your LLC, in writing, whether it files your taxes. Forming an LLC and filing for it are separate jobs.
 
+If you alone own the LLC, you can also [compare what each single-member filing service charges](/resources/single-member-llc-tax-filing-services/).
+
 ## Five questions to ask a Form 5472 preparer
 
 | Ask | A good answer | A warning sign |

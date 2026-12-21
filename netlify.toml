@@ -19,3 +19,8 @@
   from = "/services/llc-annual-report"
   to = "/tools/llc-tax-deadlines/"
   status = 301
+
+[[redirects]]
+  from = "/services/1040-nr-filing"
+  to = "/resources/form-1040-nr-llc-owner/"
+  status = 301

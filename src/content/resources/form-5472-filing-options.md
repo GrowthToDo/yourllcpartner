@@ -45,6 +45,8 @@ This guide is for the 2027 filing season: the return covers tax year 2026 and is
 
 We read each page on 17 December 2026 and re-checked prices on 21 December 2026. We did not buy any service or test anyone's quality, so these picks rest on stated prices and terms only. "Look at" means start there, not that it is right for you.
 
+Not sure Form 5472 is the only return you need? See [which services cover a single-member LLC](/resources/single-member-llc-tax-filing-services/).
+
 ## Why founders pick Your LLC Partner
 
 Your LLC Partner is new: 2027 is our first filing season under our own name. The team is not new. Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles.

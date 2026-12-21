@@ -22,7 +22,11 @@ export interface Service {
   checked?: string;
 }
 
-export const services: Service[] = [
+/** Slugs on pause: hidden from Pricing, Services, Footer and the service pages. Owner decision 2026-12-21:
+ *  we do not price or sell the 1040-NR until Sushma's agreement is settled. To resume, empty this list
+ *  and delete the redirect in netlify.toml. */
+const PAUSED = ['1040-nr-filing'];
+const allServices: Service[] = [
   {
     slug: 'form-5472-filing', checked: '14 December 2026', name: 'Form 5472 filing',
     title: 'Form 5472 Filing for Non-US LLC Owners: Prepared, Checked, Faxed',
@@ -92,7 +96,7 @@ export const services: Service[] = [
       ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
       ['Best Form 5472 filing service? 12 compared', '/resources/form-5472-filing-options/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
-      ['Do you also need a personal US return?', '/services/1040-nr-filing/'],
+      ['Do you also need a personal US return?', '/resources/form-1040-nr-llc-owner/'],
       ['More than one owner? See Form 1065', '/services/form-1065-filing/'],
     ],
   },
@@ -198,3 +202,5 @@ export const services: Service[] = [
     related: [['Your LLC’s own filing: see Form 5472', '/services/form-5472-filing/']],
   },
 ];
+
+export const services: Service[] = allServices.filter((s) => !PAUSED.includes(s.slug));

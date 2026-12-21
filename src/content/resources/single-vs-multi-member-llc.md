@@ -52,6 +52,8 @@ Two things to know:
 - **The form is only required if something is reportable.** Money you put into the LLC or took out can count. The instructions say: "Generally, a reporting corporation must file Form 5472 if it had a reportable transaction with a foreign or domestic related party." Our [free check](/tools/do-i-need-to-file/) and the [reportable transactions checker](/tools/form-5472-reportable-transactions/) help you see whether you have one. The full list, with examples, is in [what counts as a reportable transaction](/resources/form-5472-reportable-transactions/). The mostly blank return is explained in [the pro forma 1120 guide](/resources/pro-forma-1120/).
 - **You cannot e-file it.** It goes by fax or mail. The instructions say: "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
 
+One owner and choosing a filer? Compare [single-member LLC filing services for non-US owners](/resources/single-member-llc-tax-filing-services/).
+
 ## Two or more owners: Form 1065 with K-1s
 
 A partnership files Form 1065 and gives each partner a Schedule K-1, by 15 March. The 1065 instructions say: "Entities formed as LLCs that are classified as partnerships for federal income tax purposes have the same filing requirements as domestic partnerships."
@@ -109,7 +111,7 @@ Our [Form 7004 extension service](/services/form-7004-extension/) comes with our
 
 **One owner, [Form 5472](/services/form-5472-filing/).** $249 standard price; the [pricing page](/pricing/) shows the current offer. Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties. We send the form by fax after you read and approve it.
 
-**Two or more owners, [Form 1065](/services/form-1065-filing/).** Prepared and reviewed by our team, from $499 (see [pricing](/pricing/)). We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+**Two or more owners, [Form 1065](/services/form-1065-filing/).** Prepared and reviewed by our team, from $499 (see [pricing](/pricing/); compare services in our [multi-member LLC guide](/resources/multi-member-llc-tax-filing-services/)). We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 
 **Documents after 1 March?** We file Form 7004 by 15 March 2027. That extends the time to file the 1065, generally to 15 September 2027. It does not extend time to pay tax, and the refund promise does not apply to late documents.
 
