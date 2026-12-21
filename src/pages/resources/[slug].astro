@@ -25,7 +25,8 @@ const d = post.data;
 const path = `/resources/${post.id}/`;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Brand suffix only when the whole title fits in 60 characters (Google cuts longer ones).
-const fullTitle = d.title.length + 20 <= 60 ? `${d.title} | Your LLC Partner` : d.title;
+const searchTitle = d.metaTitle ?? d.title;
+const fullTitle = searchTitle.length + 20 <= 60 ? `${searchTitle} | Your LLC Partner` : searchTitle;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(`Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
 const person = d.author ? byKey(d.author) : null;

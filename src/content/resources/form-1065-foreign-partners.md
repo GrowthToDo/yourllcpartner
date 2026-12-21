@@ -56,7 +56,7 @@ Our own process does not change. If your documents reach us after 1 March, we fi
 
 ## What is a K-1, and when do partners get it?
 
-A Schedule K-1 shows one partner's share of the LLC's income, deductions and credits. The instructions say: "Complete a Schedule K-1 for each partner." The partnership attaches a copy of each K-1 to the return it files and gives a copy to each partner.
+A Schedule K-1 shows one partner's share of the LLC's income, deductions and credits. For the boxes on it and on the rest of the return, see [Form 1065 line by line](/resources/form-1065-line-by-line-foreign-partners/). The instructions say: "Complete a Schedule K-1 for each partner." The partnership attaches a copy of each K-1 to the return it files and gives a copy to each partner.
 
 The regulation sets the date. The partnership must give the statement "on or before the day on which the partnership return for that taxable year is required to be filed (determined with regard to extensions)." So partners get their K-1 by the due date, or by the extended date if the partnership has an extension.
 
