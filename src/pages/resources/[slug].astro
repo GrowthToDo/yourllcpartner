@@ -36,7 +36,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
 <Base title={fullTitle} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>
   <article class="wrap page-head prose post">
     <h1>{d.title}</h1>
-    <ArticleMeta person={person} checked={fmt(d.updated)} minutes={minutes} />
+    <ArticleMeta person={person} checked={fmt(d.checked ?? d.updated)} minutes={minutes} />
     {toc.length >= 3 && (
       <details class="toc-m">
         <summary>In this guide <span>({toc.length} sections)</span></summary>
@@ -55,7 +55,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
     <MidCta hidden title="Want us to handle your 2026 filing?" wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
     {closingHtml && <ClosingCta html={closingHtml} wa={midWa} />}
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
-    <GuideSources checked={fmt(d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
+    <GuideSources checked={fmt(d.checked ?? d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
     {disclaimerHtml && <p class="disclaimer" set:html={disclaimerHtml} />}
   </article>
   {!d.ownEnding && <CtaBand />}
