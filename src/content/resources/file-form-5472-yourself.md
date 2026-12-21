@@ -185,7 +185,7 @@ If you decide to pay someone, compare [what Form 5472 filing costs](/resources/f
 
 ### Do I need a CPA to file Form 5472?
 
-No; the Form 5472 instructions do not require one, and [what to check before you hire a preparer](/resources/hire-us-llc-tax-preparer/) covers who can do what.
+No; the Form 5472 instructions do not require one, and [what to check before you hire a preparer](/resources/hire-us-llc-tax-preparer/) covers who can do what. To decide, read [when a CPA is worth paying for](/resources/do-you-need-a-cpa-to-file-form-5472/).
 
 ### Can I e-file Form 5472 for my single-member LLC?
 

@@ -45,6 +45,16 @@ for (let i = 0; i < 40; i++) {
 }
 
 const live = missing.filter((u) => !waiting.includes(u));
+// A newly released guide must carry its own title and canonical address.
+const unescape = (s) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+for (const u of live) {
+  const { text } = await get(u);
+  const want = posts().find((p) => u.endsWith(`/${p.slug}/`)).title;
+  const title = unescape(text.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  const ok = title.startsWith(want) && text.includes(`<link rel="canonical" href="${u}">`);
+  console.log(`${ok ? 'checked' : 'FAILED title or canonical'}: ${u}`);
+  if (!ok) process.exitCode = 1;
+}
 if (live.length) {
   const r = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',

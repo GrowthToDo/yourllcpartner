@@ -32,6 +32,8 @@ Form 5472 is attached to a pro forma Form 1120. On that 1120 you give only the L
 
 For a calendar tax year 2026, the due date is 15 April 2027. If the owner has a US tax year, the LLC uses it.
 
+Formed your LLC this year? See [what your first filing includes](/resources/first-year-us-llc-filing/).
+
 ## How to send it
 
 It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Check the current instructions before you send.
@@ -42,4 +44,4 @@ The IRS can charge $25,000 when the form is not filed when due. A substantially 
 
 ## Paying someone to file it
 
-Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/). To compare prices and options, see [Form 5472 filing cost](/resources/form-5472-filing-cost/) and [Form 5472 filing options](/resources/form-5472-filing-options/). To do it yourself, see [how to file Form 5472 yourself](/resources/file-form-5472-yourself/). For short answers on other filings, see the [foreign-owned LLC tax FAQ](/resources/foreign-owned-llc-tax-faq/).
+<span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Your formation plan may or may not include this filing: check [what Atlas, Firstbase and doola list](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span> Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/). To compare prices and options, see [Form 5472 filing cost](/resources/form-5472-filing-cost/) and [Form 5472 filing options](/resources/form-5472-filing-options/). To do it yourself, see [how to file Form 5472 yourself](/resources/file-form-5472-yourself/). For short answers on other filings, see the [foreign-owned LLC tax FAQ](/resources/foreign-owned-llc-tax-faq/).

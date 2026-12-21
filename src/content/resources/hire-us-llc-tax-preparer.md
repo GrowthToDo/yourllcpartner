@@ -39,6 +39,8 @@ This post is about an LLC with one owner who is not a US citizen or tax resident
 
 [Our free check](/tools/do-i-need-to-file/) takes seven questions, and your answers stay in your browser. If it says you do not need to file, do not pay someone just because they say you must. For the full rules, read [who must file Form 5472](/resources/form-5472-foreign-owned-llc/).
 
+If 2026 is your LLC's first year, start with the [first-year list](/resources/first-year-us-llc-filing/).
+
 One more check: ask the company that formed your LLC, in writing, whether it files your taxes. Forming an LLC and filing for it are separate jobs.
 
 If you alone own the LLC, you can also [compare what each single-member filing service charges](/resources/single-member-llc-tax-filing-services/).
@@ -133,7 +135,7 @@ If the failure continues for more than 90 days after the IRS notifies you, more 
 
 ### Do I need a CPA to file Form 5472?
 
-No. The IRS instructions for Form 5472 do not say a CPA must prepare it. A paid preparer needs a PTIN. If you want someone who can also represent you before the IRS in all matters, choose an attorney, CPA or enrolled agent. This answer covers Form 5472 only. If your LLC has more than one owner, see our [Form 1065 page](/services/form-1065-filing/).
+No. The IRS instructions for Form 5472 do not say a CPA must prepare it. A paid preparer needs a PTIN. If you want someone who can also represent you before the IRS in all matters, choose an attorney, CPA or enrolled agent. This answer covers Form 5472 only. If your LLC has more than one owner, see our [Form 1065 page](/services/form-1065-filing/). To decide which you need, read [do you need a CPA for Form 5472](/resources/do-you-need-a-cpa-to-file-form-5472/).
 
 ### Can I file Form 5472 myself?
 

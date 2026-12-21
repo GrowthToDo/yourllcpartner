@@ -149,7 +149,7 @@ Illuminous Accounting is one CPA firm that publishes a price: from US$425 per ye
 
 ### 5. A formation company's bundle
 
-Some formation companies sell the filing inside a yearly package next to other services. Firstbase lists $899 a year for its package for a non-US-owned single-member LLC; its page footer is dated 2025, so we could not confirm the price is current for tax year 2026. ExpressFormations lists $399 a year, and says its Pro and Enterprise plans include it. If you only need the filing, compare the bundle with a flat-price service.
+Some formation companies sell the filing inside a yearly package next to other services. Firstbase lists $899 a year for its package for a non-US-owned single-member LLC; its page footer is dated 2025, so we could not confirm the price is current for tax year 2026. ExpressFormations lists $399 a year, and says its Pro and Enterprise plans include it. If you only need the filing, compare the bundle with a flat-price service. <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Formed with Atlas, Firstbase or doola? See [who files your Form 5472](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span>
 
 ### 6. Us
 

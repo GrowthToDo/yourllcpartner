@@ -13,9 +13,13 @@ export function posts(dir = './src/content/resources') {
   return readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
     .map((f) => {
-      const date = readFileSync(`${dir}/${f}`, 'utf8').match(/^published:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+      const text = readFileSync(`${dir}/${f}`, 'utf8');
+      // The browser title is `metaTitle` when a guide sets one, else `title`.
+      const field = (k) => text.match(new RegExp(`^${k}:\\s*["']?(.*?)["']?\\s*$`, 'm'))?.[1];
+      const title = field('metaTitle') ?? field('title');
+      const date = text.match(/^published:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
       if (!date) throw new Error(`${f}: no "published: YYYY-MM-DD" line`);
-      return { slug: f.slice(0, -3), date };
+      return { slug: f.slice(0, -3), date, title };
     });
 }
 

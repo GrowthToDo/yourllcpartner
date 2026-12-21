@@ -8,11 +8,11 @@ const byId = new Map(posts.map((p) => [p.id, p]));
 
 // Guides grouped by the job a founder has in mind. Every guide must sit in one group.
 const GROUPS: [string, string[]][] = [
-  ['Start here', ['foreign-owned-llc-tax-faq', 'single-vs-multi-member-llc', 'form-5472-foreign-owned-llc', 'us-llc-tax-documents', 'ein-foreign-owned-llc']],
+  ['Start here', ['first-year-us-llc-filing', 'foreign-owned-llc-tax-faq', 'single-vs-multi-member-llc', 'form-5472-foreign-owned-llc', 'us-llc-tax-documents', 'ein-foreign-owned-llc']],
   ['Form 5472 filing', ['form-5472-no-income', 'form-5472-reportable-transactions', 'pro-forma-1120', 'form-5472-deadline-extension', 'form-5472-penalty', 'file-form-5472-yourself']],
-  ['Two or more owners, and your own return', ['form-1065-foreign-partners', 'form-1065-2026-changes', 'form-1065-line-by-line-foreign-partners', 'forms-8804-8805', 'form-1040-nr-llc-owner']],
+  ['Two or more owners, and your own return', ['single-member-llc-added-partner', 'form-1065-foreign-partners', 'form-1065-2026-changes', 'form-1065-line-by-line-foreign-partners', 'forms-8804-8805', 'form-1040-nr-llc-owner']],
   ['Dates and state fees', ['us-llc-compliance-calendar', 'delaware-llc-annual-tax']],
-  ['Choosing help', ['hire-us-llc-tax-preparer', 'form-5472-filing-cost', 'form-5472-filing-options']],
+  ['Choosing help', ['hire-us-llc-tax-preparer', 'do-you-need-a-cpa-to-file-form-5472', 'form-5472-filing-cost', 'form-5472-filing-options', 'who-files-form-5472-stripe-atlas-firstbase-doola']],
 ];
 const placed = new Set(GROUPS.flatMap(([, ids]) => ids));
 const rest = posts.filter((p) => !placed.has(p.id)).map((p) => p.id);
