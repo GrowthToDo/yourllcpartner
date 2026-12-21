@@ -94,7 +94,7 @@ Money you lent to the LLC, payments from the LLC to your family or your other co
 Yes. We found no credential requirement in the IRS instructions for filing Form 5472, and no IRS rule that requires a CPA. The hard parts are the fax route, deciding which transactions to report, and keeping proof. If you use a paid preparer, read [what to ask before you hire one](/resources/hire-us-llc-tax-preparer/).
 
 ### 20. Does the IRS require a CPA to file Form 5472?
-Not to file Form 5472; we found no rule in the IRS instructions that requires one. A CPA, EA or attorney can represent you before the IRS in audits, collections and appeals; other preparers cannot in all matters. If you need tax advice or IRS representation, see one of them.
+Not to file Form 5472; we found no rule in the IRS instructions that requires one. A CPA, EA or attorney can represent you before the IRS in audits, collections and appeals; other preparers cannot in all matters. If you need tax advice or IRS representation, see one of them. To choose, compare [CPA, EA or preparer](/resources/do-you-need-a-cpa-to-file-form-5472/).
 
 ### 21. Who prepares my filing?
 Our team prepares it. You review and approve every filing before we send it. Read our [review process](/how-we-review/).

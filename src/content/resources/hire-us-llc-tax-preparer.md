@@ -135,7 +135,7 @@ If the failure continues for more than 90 days after the IRS notifies you, more 
 
 ### Do I need a CPA to file Form 5472?
 
-No. The IRS instructions for Form 5472 do not say a CPA must prepare it. A paid preparer needs a PTIN. If you want someone who can also represent you before the IRS in all matters, choose an attorney, CPA or enrolled agent. This answer covers Form 5472 only. If your LLC has more than one owner, see our [Form 1065 page](/services/form-1065-filing/).
+No. The IRS instructions for Form 5472 do not say a CPA must prepare it. A paid preparer needs a PTIN. If you want someone who can also represent you before the IRS in all matters, choose an attorney, CPA or enrolled agent. This answer covers Form 5472 only. If your LLC has more than one owner, see our [Form 1065 page](/services/form-1065-filing/). To decide which you need, read [do you need a CPA for Form 5472](/resources/do-you-need-a-cpa-to-file-form-5472/).
 
 ### Can I file Form 5472 myself?
 
