@@ -136,7 +136,7 @@ Do not wait until April to apply. If you apply by mail, the IRS says to complete
 
 Form 5472 and the pro forma 1120 go in under your LLC's name and EIN. The return carries the EIN, so we ask for the IRS letter with your EIN, and for the SS-4 if you have it, before we start.
 
-If you apply late, your filing waits on the EIN. For a calendar-year LLC, the pro forma 1120 is due on the 15th day of the 4th month after the year ends, which is 15 April 2027 for tax year 2026. Start the EIN well before that. After the EIN, find out [who files your Form 5472](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).
+If you apply late, your filing waits on the EIN. For a calendar-year LLC, the pro forma 1120 is due on the 15th day of the 4th month after the year ends, which is 15 April 2027 for tax year 2026. Start the EIN well before that. <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">After the EIN, find out [who files your Form 5472](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span>
 
 *Checked 2026-12-17:* [IRS Instructions for Form SS-4](https://www.irs.gov/instructions/iss4) (Form 5472 filing by a foreign-owned US disregarded entity). Due date: [IRS Instructions for Form 1120](https://www.irs.gov/instructions/i1120) ("15th day of the 4th month") and [Form 5472](https://www.irs.gov/instructions/i5472).
 
