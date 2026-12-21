@@ -6,6 +6,8 @@ const resources = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
+    /** Shorter title for <title> only, when the H1 is too long for search results. */
+    metaTitle: z.string().optional(),
     description: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date(),
