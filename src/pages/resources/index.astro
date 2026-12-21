@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { isReleased } from '../../data/release.mjs';
 import CtaBand from '../../components/CtaBand.astro';
-const posts = await getCollection('resources');
+const posts = await getCollection('resources', (p) => isReleased(p.data.published));
 const byId = new Map(posts.map((p) => [p.id, p]));
 
 // Guides grouped by the job a founder has in mind. Every guide must sit in one group.

@@ -17,4 +17,5 @@ npm run build    # production build
 ## Content
 - Services: `src/data/services.ts`
 - Articles: `src/content/resources/*.md`
+- A guide with a `published` date after today (UTC) is left out of the production build and links to it show as plain text. Previews and local dev show it. `.github/workflows/release.yml` rebuilds on the day (manual run: Actions → Release scheduled guides → force rebuild). `/build.txt` shows the live commit.
 - Every deadline, fee or penalty needs an official source URL and the date checked.
