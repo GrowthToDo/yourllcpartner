@@ -24,7 +24,7 @@ const price = (slug: string) => {
 const page = (slug: string) => `/services/${slug}/`;
 const wa = (label: string, text: string): Link => ({ label, href: waLink(text) });
 const mail: Link = { label: 'Email us', href: `mailto:${EMAIL}` };
-const quote5472 = wa('Get a quote on WhatsApp', "Hi, I'd like a quote for Form 5472 for my LLC.");
+const ask5472 = wa('Ask on WhatsApp', "Hi, I need Form 5472 filed for my LLC. What do you need from me to start?");
 const askWa = wa('Message us on WhatsApp', 'Hi, I have a question about my LLC filing.');
 
 const DEFAULT_CHIPS: Chip[] = [
@@ -70,7 +70,7 @@ A.F5472 = {
 We prepare Form 5472 with the pro forma Form 1120 for tax year 2026. You check and approve it, then we fax it to the IRS and send you the fax report.
 **Price:** ${price('form-5472-filing')}, when your only dealings with the LLC are money in and money out. From $349 with loans, related companies or imports.`,
   keywords: ['!5472', 'form 5472', 'pro forma', 'proforma', '1120', 'single member', 'single-member', 'smllc', 'sole owner', 'only owner', 'foreign owned', 'foreign-owned', 'disregarded entity', 'yearly filing', 'annual filing', 'annual tax filing', 'tax filing', 'file my llc', 'file for my llc', 'file taxes for my llc', 'llc tax return', 'llc return', 'llc taxes', 'tax return', 'file my taxes', 'what is included', "what's included", 'whats included'],
-  cta: [quote5472, { label: 'What is included', href: page('form-5472-filing') }],
+  cta: [ask5472, { label: 'What is included', href: page('form-5472-filing') }],
   chips: [
     { label: 'Do I need to file?', go: 'NEED' },
     { label: 'When is it due?', go: 'DEADLINE' },
@@ -82,7 +82,7 @@ A.REL = {
   text: `If you lent money to the LLC, or the LLC paid your family or your other company, or bought from them, those are related dealings.
 **Form 5472 with related dealings** is from $349. We read your bank statements and confirm the price in writing before you pay.`,
   keywords: ['!loan', '!lent', 'lend', 'owner draw', 'capital i put', 'capital contribution', 'money i put', 'put in money', 'borrow', 'related party', 'related parties', 'related company', 'related dealing', 'my other company', 'my indian company', 'my company in', 'parent company', 'family member', 'my family', 'my own company', 'own company', 'inventory from', 'bought inventory', 'lent money', 'loaned', 'loan to my llc', 'import', 'bought from', 'paid my', 'transfer pricing'],
-  cta: [wa('Get a quote on WhatsApp', "Hi, I'd like a quote for Form 5472 with related dealings."), { label: 'See pricing', href: '/pricing/' }],
+  cta: [wa('Ask on WhatsApp', "Hi, I need Form 5472 filed, and my LLC has related dealings. What do you need from me to start?"), { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'Check my transactions', go: 'NEED' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 A.X7004 = {
@@ -126,7 +126,7 @@ A.PRICE = {
 - Form 1065, two or more owners: ${price('form-1065-filing')}
 You get the price and terms in writing before you pay.${OFFER_ON ? `\n${OFFER_HEADLINE}` : ''}`,
   keywords: ['price', 'pricing', 'cost', 'how much', 'fee', 'charge', 'rate card', 'kitna', 'kitne', 'paisa', 'paise', 'budget', 'expensive', 'cheap', 'affordable', 'quote', 'quotation', 'package', 'plan', 'your rate', 'what are your rate', 'what do you take', 'hidden', 'cheaper'],
-  cta: [wa('Get a quote on WhatsApp', "Hi, I'd like a quote for my LLC filing."), { label: 'See pricing', href: '/pricing/' }],
+  cta: [wa('Ask on WhatsApp', "Hi, I need my LLC filing done. What do you need from me to start?"), { label: 'See pricing', href: '/pricing/' }],
   chips: [
     { label: 'Offer terms', go: 'OFFER' },
     { label: 'Payment and refund', go: 'PAY' },
@@ -139,7 +139,7 @@ A.OFFER = {
     ? `${OFFER_HEADLINE}\n${OFFER_TERMS}\nForm 5472 filing: ${price('form-5472-filing')}.`
     : 'There is no offer running now. Our prices are on the pricing page.',
   keywords: ['offer', 'discount', 'promo', 'promotion', 'coupon', 'coupon code', 'promo code', 'deal', 'launch', 'first 27', '27 llc', '27 place', 'new year', 'early bird', 'special price', 'spot left', 'place left', 'founding'],
-  cta: [quote5472, { label: 'See pricing', href: '/pricing/' }],
+  cta: [ask5472, { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'All prices', go: 'PRICE' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 A.PAY = {
@@ -175,7 +175,7 @@ A.DEADLINE = {
 - Form 1040-NR: 15 April 2027 with US wages or a US office, otherwise 15 June 2027
 A Form 7004 extension must be sent by the original due date. Our deadlines page lists the IRS sources and state dates.`,
   keywords: ['!deadline', '!due date', '~due', 'before it becomes late', 'how many days do i have', 'date to file', 'cutoff for', 'last date', 'when to file', 'when do i file', 'when should i file', 'when is it', 'by when', 'what date', 'time left', 'how much time', '~april', '~march', '~june', 'tax season', 'cutoff', 'cut off', 'time limit'],
-  cta: [{ label: 'See all deadlines', href: '/tools/llc-tax-deadlines/' }, quote5472],
+  cta: [{ label: 'See all deadlines', href: '/tools/llc-tax-deadlines/' }, ask5472],
   chips: [{ label: 'Extension (Form 7004)', go: 'X7004' }, { label: 'Penalty for not filing', go: 'PENALTY' }],
 };
 A.PENALTY = {
@@ -184,7 +184,7 @@ A.PENALTY = {
 For Form 1065 returns due in 2027, the late penalty is $260 for each partner for each month or part of a month, up to 12 months.
 Sources: IRS Instructions for Form 5472 and IRS Revenue Procedure 2025-32.`,
   keywords: ['!penalty', '!penalties', '!fine', 'fined', 'how bad', 'cancel my llc', 'irs cancel', 'if i skip', 'late penalty', 'penalty for late', 'how much penalty', 'late fee', 'fined', '25000', '25 000', '$25', '25k', 'what happens if', 'if i dont file', 'if i do not file', 'not filing', 'dont file', 'skip filing', 'consequence', 'punish', 'jail', 'trouble'],
-  cta: [{ label: 'IRS source', href: S.i5472[1] }, quote5472],
+  cta: [{ label: 'IRS source', href: S.i5472[1] }, ask5472],
   chips: [{ label: 'When is it due?', go: 'DEADLINE' }, { label: 'Missed earlier years', go: 'LATE' }],
 };
 
