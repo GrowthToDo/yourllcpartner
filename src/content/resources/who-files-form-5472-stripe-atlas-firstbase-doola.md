@@ -2,7 +2,7 @@
 title: "Atlas, Firstbase, doola: Who Files 5472?"
 description: "Does Stripe Atlas, Firstbase or doola file Form 5472? What each company lists for a non-US owned LLC, with prices and dates."
 published: 2027-01-04
-updated: 2027-01-04
+updated: 2026-12-21
 author: "gautham"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
