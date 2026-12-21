@@ -28,6 +28,8 @@ It does not give more time to pay any tax. It also does not extend your personal
 
 Missing the date without an extension has a cost. See [the Form 5472 penalty guide](/resources/form-5472-penalty/).
 
+Not sure your formation company files Form 5472? [Check here before April](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).
+
 ## Keep the proof
 
 Keep the fax transmission report or mailing receipt. It shows when you sent the form.
