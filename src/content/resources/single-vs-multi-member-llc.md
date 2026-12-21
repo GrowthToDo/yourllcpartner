@@ -109,7 +109,7 @@ Our [Form 7004 extension service](/services/form-7004-extension/) comes with our
 
 **One owner, [Form 5472](/services/form-5472-filing/).** $249 standard price; the [pricing page](/pricing/) shows the current offer. Send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties. We send the form by fax after you read and approve it.
 
-**Two or more owners, [Form 1065](/services/form-1065-filing/).** Prepared and reviewed by our team, from $499 (see [pricing](/pricing/)). We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
+**Two or more owners, [Form 1065](/services/form-1065-filing/).** Prepared and reviewed by our team, from $499 (see [pricing](/pricing/); compare services in our [multi-member LLC guide](/resources/multi-member-llc-tax-filing-services/)). We confirm your case fits and give you the final price in writing. Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 
 **Documents after 1 March?** We file Form 7004 by 15 March 2027. That extends the time to file the 1065, generally to 15 September 2027. It does not extend time to pay tax, and the refund promise does not apply to late documents.
 
