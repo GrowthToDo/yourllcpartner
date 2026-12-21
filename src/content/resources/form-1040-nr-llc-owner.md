@@ -57,6 +57,8 @@ Two limits:
 
 If your LLC has more than one owner, it files [Form 1065](/resources/form-1065-foreign-partners/) instead, and each partner's share flows to their own return. Our guide to [Forms 8804 and 8805](/resources/forms-8804-8805/) covers the partnership forms that can apply to foreign partners.
 
+Choosing who files both? We list [single-member LLC tax filing services and their prices](/resources/single-member-llc-tax-filing-services/).
+
 ## When is Form 1040-NR due for 2026?
 
 | Situation | Tax year 2026 due date | Source |
