@@ -99,7 +99,7 @@ If they fax it, ask for the transmission report. If they mail it, ask what posti
 
 Ask to read the return before it goes, and for a copy of everything that was sent. The IRS also tells taxpayers to use a preparer who gives them a copy.
 
-On price, ask what costs extra. Extensions, loans between you and the LLC, and payments to your other companies are common places for a quote to grow. Get the final figure in writing before you agree. [Ours are on one page.](/pricing/) To see what twelve providers list, read [Form 5472 filing cost](/resources/form-5472-filing-cost/).
+On price, ask what costs extra. Extensions, loans between you and the LLC, and payments to your other companies are common places for a quote to grow. Get the final figure in writing before you agree. [Ours are on one page.](/pricing/) To see what twelve providers list, read [Form 5472 filing cost](/resources/form-5472-filing-cost/). To see who signs and what each one promises, with a pick for each need, read [best Form 5472 filing service](/resources/form-5472-filing-options/).
 
 ## Copy this message and send it to any preparer
 
