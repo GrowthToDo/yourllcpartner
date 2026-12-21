@@ -31,7 +31,7 @@ sources:
 - Automatic penalty relief replaces First Time Abate, and it needs three clean years.
 - The 2026 instructions are still a draft.
 
-It applies to a US LLC with two or more owners, taxed as a partnership. New to the form? Start with [Form 1065 with foreign partners](/resources/form-1065-foreign-partners/).
+It applies to a US LLC with two or more owners, taxed as a partnership. New to the form? Start with [Form 1065 with foreign partners](/resources/form-1065-foreign-partners/). Filling it in? See [Form 1065 line by line](/resources/form-1065-line-by-line-foreign-partners/).
 
 ## What Changed on the 2026 Form 1065
 
