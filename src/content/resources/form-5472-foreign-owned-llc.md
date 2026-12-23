@@ -50,7 +50,12 @@ The IRS can charge $25,000 when the form is not filed when due. A substantially 
 - [Form 5472 deadline and how to extend it with Form 7004](/resources/form-5472-deadline-extension/)
 - [Form 5472 penalty: $25,000 and how it grows](/resources/form-5472-penalty/)
 - [How to file Form 5472 yourself](/resources/file-form-5472-yourself/)
+- Setting up and staying compliant: [get an EIN from abroad](/resources/ein-foreign-owned-llc/), [Delaware annual tax](/resources/delaware-llc-annual-tax/), [the annual compliance calendar](/resources/us-llc-compliance-calendar/)
 - Owners abroad: [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/), [United Arab Emirates](/us-llc-tax/uae/)
+
+<span data-needs="/resources/first-year-us-llc-filing/">Formed your LLC in 2026? Read [I formed my US LLC in 2026: what do I file?](/resources/first-year-us-llc-filing/)</span>
+
+<span data-needs="/resources/do-you-need-a-cpa-to-file-form-5472/">Wondering whether a CPA must sign it? Read [do you need a CPA to file Form 5472?](/resources/do-you-need-a-cpa-to-file-form-5472/)</span>
 
 ## Paying someone to file it
 

@@ -22,6 +22,8 @@ sources:
 
 A US LLC with one owner who lives outside the US files Form 5472 with a pro forma Form 1120, due 15 April 2027 for tax year 2026. An LLC with two or more owners files Form 1065 with a Schedule K-1 for each partner, due 15 March 2027. The number of owners decides which one you file, unless the LLC chose to be taxed as a corporation.
 
+<span data-needs="/resources/single-member-llc-added-partner/">Added a partner during 2026? See [what to file now](/resources/single-member-llc-added-partner/).</span>
+
 For the multi-member side, see [Form 1065 for a US LLC with foreign partners](/resources/form-1065-foreign-partners/).
 
 ## The two forms side by side

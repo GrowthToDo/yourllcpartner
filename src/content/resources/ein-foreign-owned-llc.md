@@ -15,6 +15,8 @@ sources:
 
 If you live outside the US and your US LLC needs an EIN, you usually apply by phone, fax or mail with Form SS-4. The IRS online tool is built for businesses based in the US. We do not apply for EINs for anyone. This guide explains the IRS steps.
 
+Once you have the EIN, the [annual compliance calendar for a foreign-owned US LLC](/resources/us-llc-compliance-calendar/) shows what falls due each year.
+
 If you lost your EIN, find it on old papers first. If you cannot, the IRS can send a "Letter 147C" that confirms the number.
 
 An EIN is the 9-digit number the IRS gives your LLC. It is not your personal tax number. You need it on Form 5472 and on the pro forma 1120 that goes with it.

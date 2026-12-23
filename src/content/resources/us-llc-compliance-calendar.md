@@ -19,6 +19,8 @@ sources:
 
 A foreign-owned US LLC has two kinds of yearly dates: federal tax forms due to the IRS, and fees due to the state where the LLC was formed. For tax year 2026 the federal dates are 15 March 2027 (Form 1065) and 15 April 2027 (Form 5472 with the pro forma 1120). The state dates depend on the state. This page puts them in one table and says who files each one.
 
+No EIN yet? See [how to get an EIN for a US LLC when you live abroad](/resources/ein-foreign-owned-llc/). For short answers on which filing is yours, see the [foreign-owned LLC tax FAQ](/resources/foreign-owned-llc-tax-faq/).
+
 We file the federal forms only. We do not file state reports, and we do not sell registered agent service. The table says so on each row, so you know which dates are yours to handle.
 
 ## The calendar for tax year 2026
