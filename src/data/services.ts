@@ -29,8 +29,8 @@ const PAUSED = ['1040-nr-filing'];
 const allServices: Service[] = [
   {
     slug: 'form-5472-filing', checked: '14 December 2026', name: 'Form 5472 filing',
-    title: 'Form 5472 Filing for Non-US LLC Owners | Your LLC Partner',
-    description: 'Form 5472 and pro forma 1120 for non-US owners of a single-member US LLC. We prepare it, you approve it, we fax it and send you the transmission report.',
+    title: 'Form 5472 Filing Service for Non-Resident LLC Owners',
+    description: 'Form 5472 and pro forma 1120 for a foreign-owned single-member US LLC. We prepare it, you approve it, we fax it and send you the transmission report.',
     h1: 'Form 5472 + pro forma 1120, prepared and filed for your US LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
     intro: 'No sales in 2026? Your LLC may still have to file. Do not want to fill Form 5472 alone? We prepare it, you check it, we fax it. For non-US owners of a single-member US LLC.',

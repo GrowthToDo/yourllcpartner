@@ -1,6 +1,6 @@
 ---
 title: "Form 1065 Line-by-Line for Foreign-Owned Multi-Member LLCs (2027 Filing)"
-metaTitle: "Form 1065 for Foreign-Owned LLCs: 2026 Line by Line"
+metaTitle: "2026 Form 1065 Line by Line for Foreign-Owned LLCs"
 description: "Own a US LLC with others and live abroad? Fill in the 2026 Form 1065 line by line: Schedule B questions, the partnership representative and each K-1."
 published: 2026-12-21
 updated: 2026-12-21
