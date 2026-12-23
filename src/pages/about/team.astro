@@ -8,7 +8,7 @@ import { waLink } from '../../config';
 const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
 const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, ...((p.linkedin || p.x) && { sameAs: [p.linkedin, p.x && `https://x.com/${p.x}`].filter(Boolean) }), worksFor: { '@id': new URL('/#org', Astro.site).href } }));
 ---
-<Base title="Who prepares your filing | Your LLC Partner" description="The people behind Your LLC Partner and what they do." crumbs={[{ name: 'About', href: '/about/' }, { name: 'Team', href: '/about/team/' }]} schema={schema}>
+<Base title="Who prepares your filing | Your LLC Partner" description="The people behind Your LLC Partner: who answers your messages, who prepares your Form 5472 or Form 1065, and what each person does." crumbs={[{ name: 'About', href: '/about/' }, { name: 'Team', href: '/about/team/' }]} schema={schema}>
   <div class="wrap page-head prose">
     <h1>Who prepares your filing</h1>
     <p>Your LLC Partner is a small team. Meet the people behind it.</p>

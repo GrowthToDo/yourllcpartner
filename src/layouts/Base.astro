@@ -25,7 +25,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const trail = crumbs ? [{ name: 'Home', href: '/' }, ...crumbs] : null;
 const graph = [
-  { '@type': 'Organization', '@id': abs('/#org'), name: BRAND, url: abs('/'), logo: abs('/favicon.svg') },
+  { '@type': 'Organization', '@id': abs('/#org'), name: BRAND, url: abs('/'), logo: abs('/logo-512.png') },
   ...(trail
     ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })) }]
     : []),
