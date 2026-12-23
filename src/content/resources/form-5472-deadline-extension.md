@@ -32,7 +32,7 @@ The "with Form 7004" dates are our calculation from the IRS words "generally 6 m
 
 The Form 5472 instructions say: "A foreign-owned U.S. DE required to file Form 5472 can request an extension of time to file by filing Form 7004 ... The DE must file Form 7004 by the regular due date of the return."
 
-In order:
+Steps:
 
 1. Have the LLC's name, address and EIN ready.
 2. Fill in Form 7004.
@@ -56,11 +56,11 @@ The Form 5472 instructions say a DE sends Form 7004 to "the fax number or mailin
 - Fax (300 DPI or higher) to 855-887-7737, or
 - Mail to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201.
 
-They add: "For these entities, do not use the regular filing address listed in the Instructions for Form 7004." The ordinary Form 7004 addresses sit in the same instructions, so it is an easy mistake. The Form 5472 instructions tell a foreign-owned DE to fax or mail it.
+They add: "For these entities, do not use the regular filing address listed in the Instructions for Form 7004." The ordinary Form 7004 addresses sit in the same instructions, so people mix them up.
 
 ## No signature, and no reply
 
-The Form 7004 instructions say: "No signature is required on this form." They also say the IRS "will no longer send a notification that your extension has been approved". The IRS notifies you only if the request is disallowed. So silence after you send is normal.
+The Form 7004 instructions say: "No signature is required on this form." They also say the IRS "will no longer send a notification that your extension has been approved". The IRS notifies you only if the request is disallowed. Silence after you send is normal.
 
 Keep the fax transmission report or the mailing receipt. It shows when you sent the form. A fax report is not an IRS acceptance.
 
@@ -78,13 +78,13 @@ A multi-member LLC files Form 1065, not Form 5472. On Form 7004 the Form 1065 co
 
 *Example. Invented for this page. Not a client.*
 
-Raj owns a Delaware single-member LLC from India. His papers will not be ready by 15 April 2027, so he sends Form 7004 first. He enters code 12 in Part I, line 1. He writes "Foreign-owned U.S. DE" across the top. He fills in the LLC's name, address and EIN, and calendar year 2026 on line 5a. He faxes it to 855-887-7737 before 15 April and keeps the fax report. The IRS sends no approval. The new date is generally 15 October 2027, by our calculation. He still files Form 5472 and the pro forma Form 1120 by then.
+Raj owns a Delaware single-member LLC from India. His papers will not be ready by 15 April 2027, so he sends Form 7004 first. He enters code 12 in Part I, line 1. He writes "Foreign-owned U.S. DE" across the top. He fills in the LLC's name, address and EIN, and calendar year 2026 on line 5a. He faxes it to 855-887-7737 before 15 April and keeps the fax report. The IRS sends no approval. By our calculation the new date is generally 15 October 2027. He still files Form 5472 and the pro forma Form 1120 by then.
 
 ## What if you miss the date?
 
 The Form 7004 instructions say: "Generally, a penalty is charged if a return is filed after the due date (including extensions) unless you can show reasonable cause for not filing on time."
 
-For Form 5472 the instructions say: "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed." A substantially incomplete form counts as not filed. [The Form 5472 penalty guide](/resources/form-5472-penalty/) explains how it grows. For earlier years that you missed, ask a US CPA or EA.
+For Form 5472 the instructions say: "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed." The instructions treat a substantially incomplete form as not filed. [The Form 5472 penalty guide](/resources/form-5472-penalty/) explains how it grows. For earlier years that you missed, ask a US CPA or EA.
 
 <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Not sure your formation company files Form 5472? [Check here before April](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span>
 

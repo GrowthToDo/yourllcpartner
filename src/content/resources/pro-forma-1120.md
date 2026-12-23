@@ -26,7 +26,7 @@ The IRS Instructions for Form 5472 (12/2026) say: "While a foreign-owned U.S. DE
 
 ## Who files one
 
-A foreign-owned US single-member LLC files it in any year it must file Form 5472. That needs a reportable transaction with a related party in the year. [What counts as a reportable transaction](/resources/form-5472-reportable-transactions/) lists examples with IRS quotes. [Form 5472 with no income](/resources/form-5472-no-income/) covers the "nothing happened" case.
+A foreign-owned US single-member LLC files it in any year it must file Form 5472. The LLC must have had a reportable transaction with a related party that year. [What counts as a reportable transaction](/resources/form-5472-reportable-transactions/) lists examples with IRS quotes. [Form 5472 with no income](/resources/form-5472-no-income/) covers the "nothing happened" case.
 
 This page does not cover two other situations:
 
@@ -69,7 +69,7 @@ The Form 5472 instructions give two ways:
 - Fax (300 DPI or higher) to 855-887-7737, or
 - Mail to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201.
 
-They add: "These filers do not use the mailing addresses provided in the Instructions for Form 1120." So the normal Form 1120 address is wrong for this pair. The instructions tell a foreign-owned DE to fax or mail the forms. A fax report shows what you sent and when. It is not an IRS acceptance.
+They add: "These filers do not use the mailing addresses provided in the Instructions for Form 1120." So the normal Form 1120 address is wrong for this pair. A fax report shows what you sent and when. It is not an IRS acceptance.
 
 ## Due date and extension
 
@@ -90,7 +90,7 @@ Mei owns a Delaware single-member LLC from Canada. Her page one shows the LLC's 
 - **Skipping Item B.** The instructions say a corporation without an EIN must apply for one.
 - **Sending Form 5472 alone.** The instructions require the pro forma Form 1120 with Form 5472 attached.
 
-Missing the filing carries a $25,000 penalty per the Form 5472 instructions. [The penalty guide](/resources/form-5472-penalty/) explains how it grows.
+The Form 5472 instructions set a $25,000 penalty for failing to file. [The penalty guide](/resources/form-5472-penalty/) explains how it grows.
 
 ## Common questions
 
@@ -100,7 +100,7 @@ A cover Form 1120 that a foreign-owned single-member LLC files with Form 5472. T
 
 ### Do I owe income tax when I file a pro forma 1120?
 
-The instructions ask for the name, address and items B and E. They do not ask for income figures on this return. They do not say you owe nothing, so ask a US CPA or EA about your own tax position.
+The instructions ask for the name, address and items B and E. They do not ask for income figures on this return, and they do not say you owe nothing. Ask a US CPA or EA about your own tax position.
 
 ### Do I need an EIN for it?
 
