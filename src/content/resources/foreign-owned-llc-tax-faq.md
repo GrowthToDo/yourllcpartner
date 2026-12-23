@@ -19,6 +19,10 @@ sources:
 
 A US LLC with one foreign owner usually files Form 5472 with a pro forma Form 1120 for each year in which it had a reportable transaction with its owner, even with no profit. A US LLC with two or more owners usually files Form 1065. For tax year 2026 the first is due 15 April 2027 and the second 15 March 2027. This page answers common questions in a few lines each. Every IRS fact was checked against the IRS page linked next to it on 17 December 2026. Dates we worked out ourselves are marked.
 
+<span data-needs="/resources/first-year-us-llc-filing/">Formed your LLC in 2026? Read [I formed my US LLC in 2026: what do I file?](/resources/first-year-us-llc-filing/)</span>
+
+<span data-needs="/resources/single-member-llc-added-partner/">Added a partner in 2026? Read [what to file now](/resources/single-member-llc-added-partner/).</span>
+
 This page covers the coming filing season only (tax year 2026). It is general information, not legal or tax advice.
 
 ## Which filing is yours? (decision table)

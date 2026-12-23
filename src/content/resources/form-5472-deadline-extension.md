@@ -12,6 +12,8 @@ sources:
 
 For a calendar tax year 2026, Form 5472 with its pro forma 1120 is due on 15 April 2027.
 
+Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/).
+
 ## Asking for more time
 
 Send Form 7004 by the regular due date. For a foreign-owned single-member LLC:

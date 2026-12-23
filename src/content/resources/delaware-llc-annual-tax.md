@@ -15,6 +15,8 @@ sources:
 
 A Delaware LLC owes the State of Delaware a flat annual tax of $400. It is due on 1 June after the calendar year ends. The tax for 2026 is due 1 June 2027. You file no annual report for it. You pay it to the Division of Corporations.
 
+This fee is one line in the [annual compliance calendar for a foreign-owned US LLC](/resources/us-llc-compliance-calendar/). No EIN yet? See [how to get an EIN for a US LLC when you live abroad](/resources/ein-foreign-owned-llc/).
+
 This post covers the state tax only. The IRS filing for a foreign-owned LLC, Form 5472, is a separate job with a separate due date: 15 April 2027.
 
 **The short answer:** pay $400 to Delaware by 1 June. If you pay late, you owe a $200 penalty plus 1.5% interest for each month or part of a month. If you never pay, the LLC loses good standing, and Delaware cancels its certificate of formation after 3 years.
