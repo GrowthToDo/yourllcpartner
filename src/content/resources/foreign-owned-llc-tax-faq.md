@@ -148,6 +148,7 @@ Each IRS page above was fetched on 17 December 2026 and read as raw text. The Fo
 - [Documents you need before your filing](/resources/us-llc-tax-documents/)
 - [Form 5472 deadline and how to extend it with Form 7004](/resources/form-5472-deadline-extension/)
 - [What the pro forma 1120 is](/resources/pro-forma-1120/)
+- Guides by country: [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/) and [United Arab Emirates](/us-llc-tax/uae/)
 - [Read this before you hire someone to file your US LLC taxes](/resources/hire-us-llc-tax-preparer/)
 
 Not sure which filing you need? Message us on [WhatsApp](https://wa.me/919400474785) with your LLC type and we reply within two working days, or use the free [Do I need to file?](/tools/do-i-need-to-file/) check. Please do not send documents or ID numbers in a message.
