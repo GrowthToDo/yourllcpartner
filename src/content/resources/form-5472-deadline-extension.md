@@ -1,6 +1,7 @@
 ---
 title: "Form 5472 deadline and how to extend it with Form 7004"
-description: "The 2027 due date for Form 5472 and how a foreign-owned LLC asks for more time."
+metaTitle: "Form 5472 Deadline 2027 and Extension With Form 7004"
+description: "Form 5472 for 2026 is due 15 April 2027. Form 7004, sent by that date, generally adds six months. How to ask, what it does not extend, and the proof to keep."
 published: 2026-12-12
 updated: 2026-12-12
 author: "sathyanand"

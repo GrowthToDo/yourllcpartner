@@ -1,6 +1,7 @@
 ---
 title: "Pro forma 1120 for a foreign-owned LLC: what goes on it"
-description: "What the pro forma Form 1120 is, which items to fill, and how it travels with Form 5472."
+metaTitle: "Pro Forma 1120: What It Is and What to Fill In"
+description: "A pro forma 1120 is the cover return a foreign-owned single-member LLC sends with Form 5472. Which items to fill, where it goes, and the 15 April 2027 date."
 published: 2026-12-12
 updated: 2026-12-12
 author: "gautham"

@@ -10,8 +10,8 @@ import Faq from '../../components/Faq.astro';
 import { RATES, YEARS } from '../../data/exchange-rates';
 import { BRAND } from '../../config';
 
-const title = 'IRS Average Exchange Rates, 2021 to 2025';
-const description = 'IRS yearly average exchange rates for 2021 to 2025, with a converter, a worked example and a printable schedule of rates for Form 5472.';
+const title = 'IRS Yearly Average Exchange Rates 2025, With Converter';
+const description = 'IRS yearly average exchange rates, 2021 to 2025. For 2025: 87.133 Indian rupees, 1.398 Canadian dollars, 0.759 pounds per US dollar. Free converter.';
 const popular = ['Euro Zone', 'United Kingdom', 'India', 'Canada', 'Australia', 'United Arab Emirates', 'Singapore', 'Mexico']
   .map((c) => RATES.find((r) => r[0] === c)!);
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -112,6 +112,7 @@ const faqs: [string, string][] = [
         <li><a href="/resources/form-5472-reportable-transactions/">Form 5472 reportable transactions explained</a>, to see which amounts need converting.</li>
         <li><a href="/resources/pro-forma-1120/">Pro forma Form 1120 guide</a>, the return Form 5472 attaches to.</li>
         <li><a href="/services/form-5472-filing/">Form 5472 filing service</a>, if you want us to prepare it.</li>
+        <li>Live outside the US? Read <a href="/us-llc-tax/india/">US LLC tax filing from India</a>, <a href="/us-llc-tax/canada/">US LLC tax for Canadian residents</a> or <a href="/us-llc-tax/uk/">US LLC tax for UK residents</a>.</li>
       </ul>
     </div>
     <SourceNote checked="19 December 2026" links={[

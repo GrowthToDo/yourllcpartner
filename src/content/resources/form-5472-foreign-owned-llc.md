@@ -1,6 +1,7 @@
 ---
 title: "Form 5472 for a foreign-owned single-member LLC"
-description: "Who must file Form 5472, what counts as a reportable transaction, when it is due and how to send it."
+metaTitle: "Form 5472 for Foreign-Owned LLCs: Who Files, Due Date"
+description: "Form 5472 for a foreign-owned single-member US LLC: who files, what is reportable, the 15 April 2027 due date, how to fax it, and the $25,000 penalty."
 published: 2026-12-12
 updated: 2026-12-12
 author: "sathyanand"
@@ -51,7 +52,7 @@ The IRS can charge $25,000 when the form is not filed when due. A substantially 
 - [Form 5472 penalty: $25,000 and how it grows](/resources/form-5472-penalty/)
 - [How to file Form 5472 yourself](/resources/file-form-5472-yourself/)
 - Setting up and staying compliant: [get an EIN from abroad](/resources/ein-foreign-owned-llc/), [the documents checklist](/resources/us-llc-tax-documents/), [Delaware annual tax](/resources/delaware-llc-annual-tax/), [the annual compliance calendar](/resources/us-llc-compliance-calendar/)
-- Owners abroad: [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/), [United Arab Emirates](/us-llc-tax/uae/)
+- Owners abroad: [US LLC tax for Canadian residents](/us-llc-tax/canada/), [US LLC tax filing from India](/us-llc-tax/india/), [US LLC tax for UK residents](/us-llc-tax/uk/), [US LLC tax for residents of Spain](/us-llc-tax/spain/), [US LLC tax for UAE residents](/us-llc-tax/uae/)
 
 <span data-needs="/resources/first-year-us-llc-filing/">Formed your LLC in 2026? Read [I formed my US LLC in 2026: what do I file?](/resources/first-year-us-llc-filing/)</span>
 

@@ -12,7 +12,7 @@ const schema = [{
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="Form 5472 reportable transactions: checker and lines" description={description} schema={schema} crumbs={[{ name: 'Form 5472 reportable transactions checker', href: '/tools/form-5472-reportable-transactions/' }]}>
+<Base title="Form 5472 Reportable Transactions Checker (Free Tool)" description={description} schema={schema} crumbs={[{ name: 'Form 5472 reportable transactions checker', href: '/tools/form-5472-reportable-transactions/' }]}>
   <div class="wrap page-head">
     <h1>Form 5472 reportable transactions checker</h1>
     <p class="sub">Tick what happened during the tax year and get a list, with form lines, to hand to a preparer. This is for a US LLC with one foreign owner that has not chosen to be taxed as a corporation. This is a first screen, not tax advice.</p>
@@ -56,6 +56,7 @@ const schema = [{
       <h2>What to do next</h2>
       <ul>
         <li><a href="/tools/do-i-need-to-file/">Do I need to file Form 5472?</a> Check the LLC itself first.</li>
+        <li><a href="/resources/form-5472-reportable-transactions/">What counts as a reportable transaction</a>, with examples and IRS quotes.</li>
         <li><a href="/tools/llc-tax-deadlines/">US LLC tax deadlines 2027</a>, with a calendar file.</li>
         <li><a href="/services/form-5472-filing/">Form 5472 filing service</a> for the 2026 tax year.</li>
       </ul>
