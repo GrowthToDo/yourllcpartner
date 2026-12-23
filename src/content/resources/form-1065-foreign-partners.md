@@ -118,6 +118,15 @@ Partners in two countries? [Message us on WhatsApp](https://wa.me/919400474785) 
 
 Not sure which form applies? Try [our free check](/tools/do-i-need-to-file/).
 
+## More on Form 1065
+
+- [New 2026 Form 1065: what changes for foreign-owned multi-member LLCs](/resources/form-1065-2026-changes/)
+- [Form 1065 line by line for foreign-owned multi-member LLCs](/resources/form-1065-line-by-line-foreign-partners/)
+- [Forms 8804 and 8805 for a US LLC with foreign partners](/resources/forms-8804-8805/)
+- [Form 1040-NR for US LLC owners abroad](/resources/form-1040-nr-llc-owner/)
+- [Single or multi-member LLC: Form 5472 or 1065?](/resources/single-vs-multi-member-llc/)
+- [Best Form 1065 filing service for multi-member LLCs](/resources/multi-member-llc-tax-filing-services/)
+
 ## Common Questions
 
 ### Does a US LLC with two foreign owners file Form 1065?

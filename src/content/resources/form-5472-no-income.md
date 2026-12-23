@@ -14,6 +14,8 @@ sources:
 
 Maybe. Whether you file Form 5472 with no income depends on whether money moved between you and your LLC in 2026, not on income. If your LLC had no reportable transaction in 2026, the IRS does not require Form 5472 for 2026. If you put money in or took money out, you probably have to file, even with zero sales. Loans, property and services between you and the LLC can count too.
 
+Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/).
+
 ## Do I file Form 5472 if my LLC had no income?
 
 Not on that fact alone. The IRS rule does not mention income. It asks whether the LLC had a reportable transaction with a related party during the year. You, the foreign owner, are a related party. Another company you own may be one too.

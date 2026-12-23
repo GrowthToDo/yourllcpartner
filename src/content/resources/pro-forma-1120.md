@@ -12,6 +12,8 @@ sources:
 
 A pro forma 1120 is a cover return. It exists so that a foreign-owned single-member LLC has a return to attach Form 5472 to. It does not make your LLC a corporation for income tax.
 
+Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/).
+
 ## What to fill in
 
 - The LLC's name and address.

@@ -42,6 +42,16 @@ It cannot be e-filed. Fax it to 855-887-7737, or mail it to Internal Revenue Ser
 
 The IRS can charge $25,000 when the form is not filed when due. A substantially incomplete form counts as not filed. Keep the records behind your figures. How the penalty grows is in [the Form 5472 penalty guide](/resources/form-5472-penalty/).
 
+## More on Form 5472
+
+- [Form 5472 with no income: do you still file?](/resources/form-5472-no-income/)
+- [Form 5472 reportable transactions: what counts](/resources/form-5472-reportable-transactions/)
+- [What goes on the pro forma 1120](/resources/pro-forma-1120/)
+- [Form 5472 deadline and how to extend it with Form 7004](/resources/form-5472-deadline-extension/)
+- [Form 5472 penalty: $25,000 and how it grows](/resources/form-5472-penalty/)
+- [How to file Form 5472 yourself](/resources/file-form-5472-yourself/)
+- Owners abroad: [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/), [United Arab Emirates](/us-llc-tax/uae/)
+
 ## Paying someone to file it
 
 <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Your formation plan may or may not include this filing: check [what Atlas, Firstbase and doola list](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span> Before you pay, read [five questions to ask a Form 5472 preparer](/resources/hire-us-llc-tax-preparer/). To compare prices and options, see [Form 5472 filing cost](/resources/form-5472-filing-cost/) and [Form 5472 filing options](/resources/form-5472-filing-options/). To do it yourself, see [how to file Form 5472 yourself](/resources/file-form-5472-yourself/). For short answers on other filings, see the [foreign-owned LLC tax FAQ](/resources/foreign-owned-llc-tax-faq/).
