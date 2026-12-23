@@ -15,7 +15,7 @@ const resources = defineCollection({
     checked: z.coerce.date().optional(),
     service: z.object({ name: z.string(), href: z.string() }),
     /** Named author. Default: the organization. */
-    author: z.enum(['gautham', 'sushma', 'sathyanand']).optional(),
+    author: z.enum(['gautham', 'sathyanand']).optional(),
     /** Share image, 1200x630, as a path under /public. */
     image: z.string().optional(),
     /** The post ends with its own call to action, so the template adds none. */

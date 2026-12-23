@@ -23,7 +23,7 @@ export interface Service {
 }
 
 /** Slugs on pause: hidden from Pricing, Services, Footer and the service pages. Owner decision 2026-12-21:
- *  we do not price or sell the 1040-NR until Sushma's agreement is settled. To resume, empty this list
+ *  we do not price or sell the 1040-NR until the preparer's agreement is settled. To resume, empty this list
  *  and delete the redirect in netlify.toml. */
 const PAUSED = ['1040-nr-filing'];
 const allServices: Service[] = [

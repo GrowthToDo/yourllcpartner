@@ -6,7 +6,7 @@ import GuideSources from '../../components/GuideSources.astro';
 import ArticleMeta from '../../components/ArticleMeta.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { byKey } from '../../data/team';
+import { byKey, profileHref } from '../../data/team';
 import MidCta from '../../components/MidCta.astro';
 import { waLink } from '../../config';
 
@@ -31,7 +31,7 @@ const fullTitle = searchTitle.length + 20 <= 60 ? `${searchTitle} | Your LLC Par
 const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(`Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
 const person = d.author ? byKey(d.author) : null;
-const author = person ? { '@type': 'Person', name: person.name, url: abs(`/about/team/#${person.key}`), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
+const author = person ? { '@type': 'Person', name: person.name, ...(profileHref(person) && { url: abs(profileHref(person)!) }), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
 const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author, ...(d.image && { image: abs(d.image) }), publisher: { '@id': abs('/#org') } }];
 ---
 <Base title={fullTitle} description={d.description} image={d.image} ogType="article" schema={schema} crumbs={[{ name: 'Resources', href: '/resources/' }, { name: d.title, href: path }]}>

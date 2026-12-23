@@ -3,7 +3,7 @@ title: "Form 5472 Reportable Transactions: What Counts"
 description: "Contributions, distributions, loans and payments to your other companies count on Form 5472. Sales to customers do not. Examples, form lines and IRS quotes."
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:

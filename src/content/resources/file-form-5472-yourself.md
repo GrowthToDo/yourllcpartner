@@ -3,7 +3,7 @@ title: "How to File Form 5472 Yourself (Fax or Mail): 7 Steps"
 description: "Yes, you can file Form 5472 yourself. 7 steps: EIN, reportable list, Form 5472, pro forma 1120, signature, fax to 855-887-7737 or mail, and proof."
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
@@ -28,7 +28,7 @@ The 7 steps:
 6. Send both by fax to 855-887-7737 or by mail to the IRS in Ogden.
 7. Keep proof of what you sent.
 
-I am Sushma, and I prepare these forms for foreign-owned LLCs. Below is each step, with the points where I would be careful. This post is for a US LLC with one owner who is not a US person and which has not chosen to be taxed as a corporation. An LLC with two or more owners usually files [Form 1065](/services/form-1065-filing/) instead; [single vs multi-member LLC](/resources/single-vs-multi-member-llc/) explains the difference.
+We prepare these forms for foreign-owned LLCs. Below is each step, with the points where we would be careful. This post is for a US LLC with one owner who is not a US person and which has not chosen to be taxed as a corporation. An LLC with two or more owners usually files [Form 1065](/services/form-1065-filing/) instead; [single vs multi-member LLC](/resources/single-vs-multi-member-llc/) explains the difference.
 
 ## First, check that you have to file
 
@@ -158,7 +158,7 @@ If the failure continues for more than 90 days after the IRS notifies you, an ad
 
 ## When doing it yourself is fine
 
-I would not push you toward paying anyone if all of this fits:
+We would not push you toward paying anyone if all of this fits:
 
 - You are the only owner, and the LLC has not elected corporate tax treatment.
 - The LLC already has an EIN.

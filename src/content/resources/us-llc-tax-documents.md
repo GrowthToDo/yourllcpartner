@@ -3,7 +3,7 @@ title: "Documents You Need Before Your US LLC Tax Filing (Checklist)"
 description: "The papers a foreign-owned US LLC needs before Form 5472 or Form 1065: EIN letter, SS-4, statements, owner details, and how to send them safely."
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:
@@ -23,7 +23,7 @@ Gather six things before anyone files your LLC's return.
 
 Send nothing until you have signed our consent form and received our upload instructions.
 
-I am Sushma. I run operations and delivery at Your LLC Partner. This guide lists what we ask for.
+This guide lists what we ask for.
 
 ## At a glance
 

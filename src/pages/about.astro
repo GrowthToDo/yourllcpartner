@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { people } from '../data/team';
+import { listedPeople as people } from '../data/team';
 import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, EMAIL, WA_DISPLAY, BRAND, waLink } from '../config';
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
@@ -32,7 +32,7 @@ const schema = [
   },
 ];
 ---
-<Base title="About Your LLC Partner | Who We Are and What We Do" description="Your LLC Partner prepares US tax filings for founders who own a US LLC from outside the US. Meet the three people who started it and see how we work." crumbs={[{ name: 'About', href: '/about/' }]} schema={schema}>
+<Base title="About Your LLC Partner | Who We Are and What We Do" description="Your LLC Partner prepares US tax filings for founders who own a US LLC from outside the US. See how we work." crumbs={[{ name: 'About', href: '/about/' }]} schema={schema}>
   <div class="wrap page-head">
     <div class="lead">
       <h1>A small service for one kind of owner</h1>
@@ -40,7 +40,7 @@ const schema = [
       <p>A person reads your documents, prepares the forms and shows them to you before anything is sent. We are small and new. When your case needs a CPA or EA, we say so.</p>
       <a class="faces" href="#people">
         <span class="faces-img">{people.map((p) => <img src={p.photo} alt="" width="48" height="48">)}</span>
-        <span>Gautham, Sushma and Sathyanand run it. <u>Meet&nbsp;the&nbsp;people</u></span>
+        <span>A small team runs it. <u>Meet&nbsp;the&nbsp;people</u></span>
       </a>
     </div>
   </div>
@@ -69,9 +69,8 @@ const schema = [
     <section class="sec">
       <h2>How we started</h2>
       <div class="body">
-        <p>In late 2026, Gautham, Sushma and Sathyanand sat down to pick one service to build a business around. We set three tests: Sushma can deliver it well, people already want it, and we can reach the people who want it.</p>
-        <p>Form 5472 filing for foreign-owned US LLCs passed all three. Many founders open a US LLC to get a US bank account or take payments, and many do not know the LLC then has yearly filing duties with the IRS. Sushma has prepared Form 5472 filings before. So we built a service around them.</p>
-        <p>All three of us started it. Each of us still does a different part of the work.</p>
+        <p>In late 2026, we sat down to pick one service to build a business around. We set three tests: we can deliver it well, people already want it, and we can reach the people who want it.</p>
+        <p>Form 5472 filing for foreign-owned US LLCs passed all three. Many founders open a US LLC to get a US bank account or take payments, and many do not know the LLC then has yearly filing duties with the IRS. So we built a service around them.</p>
       </div>
     </section>
 
@@ -79,7 +78,7 @@ const schema = [
       <h2>Facts about us</h2>
       <div class="body wide-body">
         <dl class="facts">
-          <dt>Founded</dt><dd>Late 2026, by Gautham, Sushma Teja and Sathyanand S.</dd>
+          <dt>Founded</dt><dd>Late 2026.</dd>
           <dt>Based in</dt><dd>India. For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</dd>
           <dt>Filing season</dt><dd>Tax year 2026, due April 2027.</dd>
           <dt>Who you talk to</dt><dd>Gautham, on WhatsApp (<a href={waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')}>{WA_DISPLAY}</a>) or by email at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reply within two working days.</dd>
@@ -109,7 +108,7 @@ const schema = [
           </li>
         ))}
       </ul>
-      <p class="more">Every guide on this site carries the name, photo and role of the person who wrote it.</p>
+      <p class="more">Every guide on this site carries the name and role of the person who wrote it.</p>
       <div class="next">
         <a class="next-link" href="/about/team/">Meet the team <span aria-hidden="true">→</span></a>
         <a class="next-link" href="/how-we-review/">See how we review a filing <span aria-hidden="true">→</span></a>

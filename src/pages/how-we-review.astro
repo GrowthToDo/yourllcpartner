@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, waLink } from '../config';
-import { people } from '../data/team';
+import { listedPeople } from '../data/team';
 const checks = [
   'You are the only owner, and whether you are a US person.',
   'Whether the LLC chose to be taxed as a corporation.',
@@ -26,8 +26,8 @@ const groups: [string, number, number][] = [['You and the LLC', 0, 6], ['Money a
   <div class="wrap page-head prose">
     <h1>How we review your filing</h1>
     <a class="team-strip" href="/about/team/">
-      <span class="faces">{people.map((p) => <img src={p.photo} alt="" width="44" height="44" loading="lazy">)}</span>
-      <span>Gautham, Sushma and Sathyanand run it. <u>Meet&nbsp;the&nbsp;team</u></span>
+      <span class="faces">{listedPeople.map((p) => <img src={p.photo} alt="" width="44" height="44" loading="lazy">)}</span>
+      <span>Meet the team. <u>See&nbsp;who&nbsp;we&nbsp;are</u></span>
     </a>
     <h2>Who prepares it</h2>
     <p>For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</p>
