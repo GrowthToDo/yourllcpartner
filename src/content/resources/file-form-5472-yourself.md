@@ -18,7 +18,7 @@ sources:
 
 Yes. You can file Form 5472 yourself. We found no IRS rule that a preparer or CPA must file it. You get an EIN, work out your reportable transactions, fill in Form 5472 and a pro forma Form 1120, and fax or mail them to the IRS by 15 April 2027.
 
-Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/).
+Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/). Gather the papers first with the [documents checklist](/resources/us-llc-tax-documents/).
 
 The 7 steps:
 

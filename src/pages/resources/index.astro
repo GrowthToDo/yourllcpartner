@@ -10,7 +10,8 @@ const byId = new Map(posts.map((p) => [p.id, p]));
 const GROUPS: [string, string[]][] = BASE_GROUPS.map(([n, ids]) => [n, [...ids]]);
 const placed = new Set(GROUPS.flatMap(([, ids]) => ids));
 const rest = posts.filter((p) => !placed.has(p.id)).map((p) => p.id);
-if (rest.length) GROUPS.push(['More guides', rest]);
+// Fail the build when a guide sits in no group: add its slug to src/data/guide-groups.ts.
+if (rest.length) throw new Error(`Guide(s) not in any group: ${rest.join(', ')}. Add to src/data/guide-groups.ts.`);
 
 const QUICK = 500; // words; shorter guides are labelled "Quick answer"
 const words = (s = '') => s.split(/\s+/).filter(Boolean).length;

@@ -14,6 +14,8 @@ sources:
 
 Gather six things before anyone files your LLC's return.
 
+Living abroad? We wrote country guides for owners in [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/) and [United Arab Emirates](/us-llc-tax/uae/).
+
 1. The EIN letter.
 2. Form SS-4, if you have it.
 3. The formation certificate.
