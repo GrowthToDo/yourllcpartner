@@ -3,7 +3,7 @@ title: "How to Get an EIN for a US LLC When You Live Abroad"
 description: "A foreign owner of a US LLC often cannot use the IRS online EIN tool. How the fax and mail routes work, how to fill Form SS-4, and what if you lost your EIN."
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
   - ["IRS Instructions for Form SS-4 (rev. 12/2026)", "https://www.irs.gov/instructions/iss4"]

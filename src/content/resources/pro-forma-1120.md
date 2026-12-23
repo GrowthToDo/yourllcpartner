@@ -3,7 +3,7 @@ title: "Pro forma 1120 for a foreign-owned LLC: what goes on it"
 description: "What the pro forma Form 1120 is, which items to fill, and how it travels with Form 5472."
 published: 2026-12-12
 updated: 2026-12-12
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
   - ["IRS Instructions for Form 5472", "https://www.irs.gov/instructions/i5472"]

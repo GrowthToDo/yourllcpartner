@@ -1,17 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { people } from '../../data/team';
+import { listedPeople as people } from '../../data/team';
 import { waLink } from '../../config';
 
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
 const schema = people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, ...((p.linkedin || p.x) && { sameAs: [p.linkedin, p.x && `https://x.com/${p.x}`].filter(Boolean) }), worksFor: { '@id': new URL('/#org', Astro.site).href } }));
 ---
-<Base title="Who prepares your filing | Your LLC Partner" description="The three people behind Your LLC Partner: who answers your questions, who prepares your forms and what each of them does." crumbs={[{ name: 'About', href: '/about/' }, { name: 'Team', href: '/about/team/' }]} schema={schema}>
+<Base title="Who prepares your filing | Your LLC Partner" description="The people behind Your LLC Partner and what they do." crumbs={[{ name: 'About', href: '/about/' }, { name: 'Team', href: '/about/team/' }]} schema={schema}>
   <div class="wrap page-head prose">
     <h1>Who prepares your filing</h1>
-    <p>Your LLC Partner is a small team. These are the three people you deal with.</p>
+    <p>Your LLC Partner is a small team. Meet the people behind it.</p>
   </div>
   <div class="wrap">
     <ul class="grid team">

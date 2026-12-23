@@ -3,7 +3,7 @@ title: "Single vs Multi-Member LLC: Form 5472 or 1065?"
 description: "One foreign owner files Form 5472 with a pro forma 1120 by 15 April. Two or more owners file Form 1065 with K-1s by 15 March. What changes when an owner joins?"
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:

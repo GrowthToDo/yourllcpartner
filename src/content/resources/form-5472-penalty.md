@@ -3,7 +3,7 @@ title: "Form 5472 Penalty: $25,000 and How It Grows"
 description: "The Form 5472 penalty is $25,000 when a foreign-owned US LLC files late or the wrong way. See how it grows after an IRS notice and how to avoid it for 2026."
 published: 2026-12-17
 updated: 2026-12-17
-author: "sushma"
+author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
 sources:

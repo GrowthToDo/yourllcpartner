@@ -1,14 +1,15 @@
 ---
 // One author and date line under a guide's H1: photo, name, role, checked date, read time.
 // design review 2026-12-19, item D-39. `checked` must come from real data (a guide's `updated`).
-import type { Person } from '../data/team';
+import { profileHref, type Person } from '../data/team';
 interface Props { person: Person | null; checked: string; minutes: number }
 const { person, checked, minutes } = Astro.props;
+const href = person ? profileHref(person) : null;
 ---
 <div class="ameta">
-  {person && <a href={`/about/team/#${person.key}`} class="ameta-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></a>}
+  {person && (href ? <a href={href} class="ameta-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></a> : <span class="ameta-photo"><img src={person.photo} alt={`Photo of ${person.name}`} width="56" height="56"></span>)}
   <div>
-    {person && <p class="ameta-who">Written by <a href={`/about/team/#${person.key}`}>{person.name}</a><span class="ameta-sep">, </span><span class="ameta-role">{person.role}, Your LLC Partner</span></p>}
+    {person && <p class="ameta-who">Written by {href ? <a href={href}>{person.name}</a> : <strong>{person.name}</strong>}<span class="ameta-sep">, </span><span class="ameta-role">{person.role}, Your LLC Partner</span></p>}
     <p class="ameta-when">Checked against official sources: <span class="nw">{checked}</span> <span aria-hidden="true">·</span> <span class="nw">{minutes} min read</span></p>
   </div>
 </div>
