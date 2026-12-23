@@ -7,7 +7,7 @@ export const WAITLIST_URL =
 export const NOINDEX: boolean = false;
 export const SHOW_EXPERIENCE_LINE: boolean = true;
 export const EXPERIENCE_LINE =
-  'Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years.';
+  'Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles.';
 
 export const waLink = (text: string) =>
   WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}` : '/contact/';

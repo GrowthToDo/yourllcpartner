@@ -29,7 +29,7 @@ const PAUSED = ['1040-nr-filing'];
 const allServices: Service[] = [
   {
     slug: 'form-5472-filing', checked: '14 December 2026', name: 'Form 5472 filing',
-    title: 'Form 5472 Filing for Non-US LLC Owners: Prepared, Checked, Faxed',
+    title: 'Form 5472 Filing for Non-US LLC Owners | Your LLC Partner',
     description: 'Form 5472 and pro forma 1120 for non-US owners of a single-member US LLC. We prepare it, you approve it, we fax it and send you the transmission report.',
     h1: 'Form 5472 + pro forma 1120, prepared and filed for your US LLC',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
@@ -103,7 +103,7 @@ const allServices: Service[] = [
   },
   {
     slug: 'form-7004-extension', checked: '14 December 2026', name: 'Form 5472 extension (Form 7004)',
-    title: 'Form 5472 Extension (Form 7004) for Foreign-Owned LLCs | Your LLC Partner',
+    title: 'Form 7004 Extension for Non-US LLC Owners | Your LLC Partner',
     description: 'Not ready by 15 April? We send Form 7004 to extend the time to file your LLC’s Form 5472, generally by 6 months. With our Form 5472 filing.',
     h1: 'Form 5472 extension (Form 7004)',
     summary: 'More time to file Form 5472 with pro forma 1120, sent with Form 7004. With our Form 5472 filing.',
@@ -140,7 +140,7 @@ const allServices: Service[] = [
   },
   {
     slug: 'form-1065-filing', name: 'Form 1065 for multi-member LLCs',
-    title: 'Form 1065 for US LLCs with Non-US Partners | Your LLC Partner',
+    title: 'Form 1065 for LLCs with Non-US Partners | Your LLC Partner',
     description: 'Form 1065 and Schedules K-1 for simple multi-member US LLCs whose owners live outside the US.',
     h1: 'Form 1065 for US LLCs with non-US partners',
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',

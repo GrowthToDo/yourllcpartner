@@ -28,7 +28,7 @@ const schema = [
   {
     '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: abs(path),
     provider: { '@id': abs('/#org') },
-    offers: { '@type': 'Offer', price: shownPrice, priceCurrency: 'USD' },
+    offers: { '@type': 'Offer', price: shownPrice, priceCurrency: 'USD', ...(OFFER_ON && s.offer && { priceValidUntil: '2027-03-15' }) },
   },
   { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
