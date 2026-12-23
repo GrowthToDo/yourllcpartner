@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideHub from '../../components/GuideHub.astro';
+const live = ['form-5472-filing-cost', 'form-5472-filing-options', 'who-files-form-5472-stripe-atlas-firstbase-doola'];
+const soon = [
+  'Firstbase vs Your LLC Partner: Form 5472 filing',
+  'doola vs Your LLC Partner: Form 5472 filing',
+  'Stripe Atlas vs filing Form 5472 yourself',
+  '5472Direct vs Your LLC Partner',
+  'Nonresident Tax vs Your LLC Partner',
+  'Form 5472 preparer vs formation company: who should file?',
+];
+const title = 'Compare Form 5472 Filing Services for Non-US LLC Owners';
+const description = 'Side-by-side comparisons of Form 5472 and Form 1065 filing services for non-US LLC owners: prices, what is included, and the date we read each page.';
+const schema = [{ '@type': 'CollectionPage', name: title, description, url: new URL('/compare/', Astro.site).href, isPartOf: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={title} description={description} schema={schema} crumbs={[{ name: 'Compare', href: '/compare/' }]}>
+  <GuideHub
+    h1="Compare Form 5472 filing services"
+    sub="Side-by-side looks at who files Form 5472 and Form 1065 for non-US LLC owners. We read each company's public page, record the price and the date we read it, and say what we did not find."
+    live={live}
+    soon={soon}
+    soonIntro="We are writing these now. Each will name its sources and the date we read them."
+    other={{ label: 'alternatives to a provider or a plan', href: '/alternatives/' }}
+  />
+</Base>

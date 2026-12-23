@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideHub from '../../components/GuideHub.astro';
+const live = ['single-member-llc-tax-filing-services', 'multi-member-llc-tax-filing-services', 'hire-us-llc-tax-preparer', 'file-form-5472-yourself'];
+const soon = [
+  'doola alternatives for Form 5472 filing',
+  'Firstbase alternatives for Form 5472 filing',
+  'Stripe Atlas alternatives for Form 5472 filing',
+  '5472Direct alternatives',
+  'Nonresident Tax alternatives',
+  'Greenback alternatives for Form 1065 filing',
+];
+const title = 'Alternatives for Filing Your US LLC Taxes From Abroad';
+const description = 'Other ways to get Form 5472 or Form 1065 filed for a non-US owned LLC: another provider, a formation company plan, or filing it yourself. Sources and dates included.';
+const schema = [{ '@type': 'CollectionPage', name: title, description, url: new URL('/alternatives/', Astro.site).href, isPartOf: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={title} description={description} schema={schema} crumbs={[{ name: 'Alternatives', href: '/alternatives/' }]}>
+  <GuideHub
+    h1="Alternatives for filing your US LLC taxes"
+    sub="Other ways to get Form 5472 or Form 1065 filed when you own a US LLC from abroad: a different provider, a formation company's plan, or filing it yourself."
+    live={live}
+    soon={soon}
+    soonIntro="We are writing these now. Each will name its sources and the date we read them."
+    other={{ label: 'side-by-side comparisons', href: '/compare/' }}
+  />
+</Base>

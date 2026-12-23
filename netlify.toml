@@ -6,6 +6,16 @@
   NODE_VERSION = "22"
 
 [[redirects]]
+  from = "/alternative"
+  to = "/alternatives/"
+  status = 301
+
+[[redirects]]
+  from = "/comparisons"
+  to = "/compare/"
+  status = 301
+
+[[redirects]]
   from = "/tools/deadlines"
   to = "/tools/llc-tax-deadlines/"
   status = 301

@@ -1,0 +1,44 @@
+---
+// Hub page for a set of guides: live guides as links, planned topics as plain "Coming soon" cards.
+// Planned topics carry no link, no date and no claim about the named company.
+import { getCollection } from 'astro:content';
+import { isReleased } from '../data/release.mjs';
+import CtaBand from './CtaBand.astro';
+export interface Props { h1: string; sub: string; live: string[]; soon: string[]; soonIntro: string; other: { label: string; href: string } }
+const { h1, sub, live, soon, soonIntro, other } = Astro.props;
+const posts = await getCollection('resources', (p) => isReleased(p.data.published));
+const byId = new Map(posts.map((p) => [p.id, p]));
+const cards = live.filter((id) => byId.has(id)).map((id) => ({ href: `/resources/${id}/`, title: byId.get(id)!.data.title, text: byId.get(id)!.data.description }));
+---
+<div class="wrap page-head">
+  <h1>{h1}</h1>
+  <p class="sub">{sub}</p>
+  <h2 class="hub-h">Read now</h2>
+  <ul class="grid cols-2">
+    {cards.map((c) => (
+      <li class="card">
+        <h3 class="card-title"><a href={c.href}>{c.title}</a></h3>
+        <p>{c.text}</p>
+      </li>
+    ))}
+  </ul>
+  <h2 class="hub-h">Coming soon</h2>
+  <p class="group-sub">{soonIntro}</p>
+  <ul class="grid cols-2">
+    {soon.map((t) => (
+      <li class="card soon">
+        <p class="tag">Coming soon</p>
+        <h3 class="card-title">{t}</h3>
+      </li>
+    ))}
+  </ul>
+  <p class="hub-more">Also see <a href={other.href}>{other.label}</a>, or all our <a href="/resources/">guides</a>. How we read sources: <a href="/how-we-review/">how we review</a>.</p>
+</div>
+<CtaBand />
+<style>
+  .hub-h { font-size: 24px; margin: 40px 0 0; }
+  .group-sub { margin: 6px 0 0; color: var(--slate); }
+  .card-title { font: 700 19px/1.3 var(--sans); margin: 0; }
+  .soon { border-style: dashed; background: transparent; }
+  .hub-more { margin-top: 40px; }
+</style>
