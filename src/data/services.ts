@@ -56,7 +56,7 @@ const allServices: Service[] = [
     notFor: ['Earlier years that were due and not filed', 'IRS letters or penalty notices', 'An LLC with a US office or US staff', 'Income tax advice'],
     guide: [
       ['What is Form 5472?', [
-        'Form 5472 is an IRS information return. A US LLC that is wholly owned by one non-US person, and is not taxed as a corporation, files it with a pro forma Form 1120. Together they report the dealings between the LLC and its owner or other related parties.',
+        'Form 5472 is an IRS information return. A US LLC that is wholly owned by one non-US person, and is not taxed as a corporation, files it with a <a href="/resources/pro-forma-1120/">pro forma Form 1120</a>. Together they report the dealings between the LLC and its owner or other related parties.',
         'It reports transactions, not profit. An LLC that made no money can still have something to report.',
       ]],
       ['Who must file, even with zero sales', [
@@ -65,7 +65,7 @@ const allServices: Service[] = [
         'Not sure? Answer seven questions in our free <a href="/tools/do-i-need-to-file/">filing check</a>.',
       ]],
       ['What counts as a reportable transaction', [
-        'Money you put into the LLC or take out of it. Loans between you and the LLC, and interest on them. Payments between the LLC and another company you own. Amounts paid to form or close the LLC.',
+        'Money you put into the LLC or take out of it. Loans between you and the LLC, and interest on them. Payments between the LLC and another company you own. Amounts paid to form or close the LLC. See <a href="/resources/form-5472-reportable-transactions/">examples of reportable transactions</a>.',
         'Our free <a href="/tools/form-5472-reportable-transactions/">reportable transactions checker</a> sorts your own items. When you use our service, we check your bank statements and find them for you. An LLC with no money in or out in 2026 skips this step.',
       ]],
     ],
@@ -73,7 +73,7 @@ const allServices: Service[] = [
     factsTitle: 'Due date, penalty and how it is sent',
     facts: [
       ['Due date', '15 April 2027 for calendar tax year 2026. The LLC uses its owner’s US tax year if the owner has one.'],
-      ['Penalty', 'The IRS can charge $25,000 when Form 5472 is not filed when due and in the way the IRS prescribes.'],
+      ['Penalty', 'The IRS can charge $25,000 when Form 5472 is not filed when due and in the way the IRS prescribes. <a href="/resources/form-5472-penalty/">Read the penalty guide</a>.'],
       ['How it is sent', 'By fax or mail. A foreign-owned single-member LLC cannot e-file it.'],
       ['More time', 'Form 7004, sent by 15 April 2027, generally gives 6 more months to file.'],
     ],

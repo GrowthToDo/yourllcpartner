@@ -12,7 +12,7 @@ const description = 'LLC tax filing deadlines for 2027: Form 1065 on 15 March, F
 const faqs: [string, string][] = [
   ['What is the extended deadline for an LLC tax return?', 'Form 7004 generally gives six months. For calendar year 2026 that is 15 September 2027 for Form 1065 and 15 October 2027 for Form 5472 with the pro forma 1120. File Form 7004 by the regular due date. The extension is for filing, not for paying any tax due.'],
   ['Do Delaware and Wyoming have their own LLC dates?', 'Yes. A Delaware LLC pays its $400 annual tax by 1 June, for the prior year. A Wyoming LLC files its annual report by the first day of its anniversary month. Neither date changes the federal dates above.'],
-  ['What happens if I miss the Form 5472 date?', 'The IRS can charge a penalty for a late or incomplete Form 5472. Amounts differ by year; the penalty guide linked below has the figures.'],
+  ['What happens if I miss the Form 5472 date?', 'The IRS Instructions for Form 5472 set a $25,000 penalty when the form is not filed when due and in the manner prescribed. The penalty guide linked below explains how it can grow.'],
 ];
 const schema = [{
   '@type': 'WebApplication', name: 'US LLC deadline calendar 2027', url: new URL(Astro.url.pathname, Astro.site).href, description,
@@ -29,7 +29,7 @@ const schema = [{
 
     <div class="prose">
       <h2>When must Form 5472 be filed?</h2>
-      <p>With the return it is attached to, by that return's due date, including extensions. A foreign-owned single-member LLC attaches it to a pro forma Form 1120. For calendar year 2026 that is 15 April 2027. With a timely <a href="/services/form-7004-extension/">Form 7004</a>, the extension is generally six months, to 15 October 2027. See <a href="/resources/form-5472-deadline-extension/">how to extend Form 5472</a>.</p>
+      <p>With the return it is attached to, by that return's due date, including extensions. A foreign-owned single-member LLC attaches it to a <a href="/resources/pro-forma-1120/">pro forma Form 1120</a>. For calendar year 2026 that is 15 April 2027. With a timely <a href="/services/form-7004-extension/">Form 7004</a>, the extension is generally six months, to 15 October 2027. See <a href="/resources/form-5472-deadline-extension/">how to extend Form 5472</a>.</p>
 
       <h2>My tax year at home runs April to March. Which year applies?</h2>
       <p>The LLC uses the tax year its owner uses for US tax filing. If the owner has no US tax year, the LLC uses the calendar year. So a tax year you use only for filing in your own country does not set the date.</p>
