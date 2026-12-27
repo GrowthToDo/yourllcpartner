@@ -100,7 +100,7 @@ import TalkTo from '../../components/TalkTo.astro';
   <section class={s.guide ? 'alt' : undefined}>
     <div class="wrap">
       <h2>{s.factsTitle ?? 'What to know'}</h2>
-      <div class="table facts"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <div class="table facts"><table><tbody>{s.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td set:html={v} /></tr>)}</tbody></table></div>
       <h2 style="margin-top:56px">Questions</h2>
       <Faq items={s.faq} accordion />
       {s.related.length > 0 && <ul class="rel-cards">{s.related.map(([t, h]) => <li><a href={h}><span class="rt">{t}</span></a></li>)}</ul>}

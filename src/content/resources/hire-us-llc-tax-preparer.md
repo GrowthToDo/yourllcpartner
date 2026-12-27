@@ -129,7 +129,7 @@ We read public reviews of companies that form US LLCs or file for them. Many fou
 
 The IRS instructions say: "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed." A late form is not the only risk. The instructions add: "Filing a substantially incomplete Form 5472 constitutes a failure to file Form 5472." Not keeping the required records can bring the penalty too.
 
-If the failure continues for more than 90 days after the IRS notifies you, more $25,000 penalties can follow. We do not handle penalty notices or missed years. For those, speak to a US CPA, enrolled agent or attorney.
+If the failure continues for more than 90 days after the IRS notifies you, more $25,000 penalties can follow. Our [Form 5472 penalty guide](/resources/form-5472-penalty/) explains how the amount can grow. We do not handle penalty notices or missed years. For those, speak to a US CPA, enrolled agent or attorney.
 
 ## Common questions about hiring a Form 5472 preparer
 
