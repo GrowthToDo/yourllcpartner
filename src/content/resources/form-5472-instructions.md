@@ -12,9 +12,12 @@ sources:
   - ["IRS Form 5472 (Rev. December 2026)", "https://www.irs.gov/pub/irs-pdf/f5472.pdf"]
   - ["IRS Instructions for Form 1120 (2025 edition)", "https://www.irs.gov/instructions/i1120"]
   - ["IRS Instructions for Form 7004", "https://www.irs.gov/instructions/i7004"]
+  - ["26 CFR 1.6038A-2 (Cornell LII copy)", "https://www.law.cornell.edu/cfr/text/26/1.6038A-2"]
+  - ["26 CFR 1.59A-2 (Cornell LII copy)", "https://www.law.cornell.edu/cfr/text/26/1.59A-2"]
+  - ["26 CFR 1.443-1 (Cornell LII copy)", "https://www.law.cornell.edu/cfr/text/26/1.443-1"]
 ---
 
-**The short answer:** a US LLC with one non-US owner fills in Parts I, II, III, IV and VII of Form 5472. It ticks the Part V box and attaches a statement if money moved between the owner and the LLC. It skips line 43. The form goes behind a pro forma Form 1120, by fax or mail.
+**The short answer:** a US LLC with one non-US owner fills in Parts I, II, III, IV and VII of Form 5472. It ticks the Part V box and attaches a statement if you put money in, took money out, or paid to form or close the LLC. Loans go in Part IV. It skips line 43. The form goes behind a pro forma Form 1120, by fax or mail.
 
 This guide is for an LLC that has one owner who is not a US person, and that has not chosen to be taxed as a corporation. The IRS calls it a "foreign-owned U.S. disregarded entity", or DE. Two or more owners? Read [Form 1065 line by line](/resources/form-1065-line-by-line-foreign-partners/) instead.
 
@@ -54,10 +57,10 @@ The form calls your LLC the "reporting corporation". That name is for this form 
 
 | Line | What to enter |
 |---|---|
-| Top of form | The start and end of the tax year. If you have no US tax year of your own, it is the calendar year |
+| Top of form | The start and end of the tax year. Use the tax year you use for your own US tax filings. If you have none, use the calendar year |
 | 1a | The LLC's name and address |
 | 1b | The LLC's EIN. No EIN yet? See [how to get one from abroad](/resources/ein-foreign-owned-llc/) |
-| 1c | Total assets. The IRS text leaves a gap here. See below |
+| 1c | The LLC's total assets at year end. See below |
 | 1d, 1e | What the LLC does, and its activity code. The codes are listed in the Form 1120 instructions |
 | 1f | The total value of the foreign related party transactions on this form. See below |
 | 1g | How many Forms 5472 you file for the year, including this one |
@@ -66,20 +69,24 @@ The form calls your LLC the "reporting corporation". That name is for this form 
 | 1j | Tick it if this is the LLC's first Form 5472 |
 | 1k | The number of Parts VIII attached |
 | 1l, 1m | Country and date of incorporation. For a US LLC we read these as the United States and the formation date |
-| 1n | Countries where the LLC files an income tax return as a resident. The instructions do not explain it for a DE |
+| 1n | Countries where the LLC files an income tax return as a resident. If the LLC files none, write "None" (our reading) |
 | 1o | The main countries where the LLC does business. Do not write "worldwide" |
 | 2 | Tick it if a foreign person owned at least 50%. A sole foreign owner owns 100% |
 | 3 | Tick it. "Check this box if you are a foreign-owned U.S. DE." |
 
 ### Line 1f: include your Part V amounts
 
-This one is easy to get wrong. For a foreign-owned DE, line 1f covers Parts IV, V and VI. The instructions say to enter "the total value in U.S. dollars of all foreign related party transactions reported in Parts IV and VI (and if the reporting corporation is a foreign-owned U.S. DE, Part V) of this Form 5472."
+For a foreign-owned DE, line 1f covers Parts IV, V and VI. The instructions say to enter "the total value in U.S. dollars of all foreign related party transactions reported in Parts IV and VI (and if the reporting corporation is a foreign-owned U.S. DE, Part V) of this Form 5472."
 
 So money you put in and money you took out count in line 1f, even though Part V has no dollar lines. The next sentence of the instructions describes the total using Parts IV and VI only. We follow the sentence that names foreign-owned DEs.
 
+Leave line 1f empty on a form for a US related party.
+
 ### Line 1c: total assets
 
-The instructions tell a US corporation to copy total assets from Form 1120, page 1, item D. But the IRS asks a foreign-owned DE to fill in only its name, address and items B and E on that page. We found no IRS text that says what a DE enters on line 1c. Work out the LLC's year-end total, which for many small LLCs is the bank balance, and ask a preparer if you hold more than cash.
+The instructions tell a US corporation to copy total assets from Form 1120, page 1, item D. But the IRS asks a foreign-owned DE to fill in only its name, address and items B and E on that page. So item D stays empty on the 1120, but line 1c still asks for the figure.
+
+The Form 1120 instructions ask for total assets "at the end of the tax year. If there are no assets at the end of the tax year, enter -0-." Our reading is that a DE follows the same rule on line 1c. For many small LLCs that is the bank balance on 31 December. Ask a preparer if the LLC owns more than cash.
 
 ## Part II: The Foreign Owner
 
@@ -103,7 +110,7 @@ Part II asks for the "25% foreign shareholder". For a one-owner LLC, that is you
 
 ## Part III: The Related Party
 
-Part III names the person or company on the other side of the dealings. For most one-owner LLCs that is you again, so you repeat your details. The instructions are clear: "All filers must complete Part III even if the related party has been identified in Part II as a 25% foreign shareholder."
+Part III names the person or company on the other side of the dealings. For most one-owner LLCs that is you again, so you repeat your details. The instructions say: "All filers must complete Part III even if the related party has been identified in Part II as a 25% foreign shareholder."
 
 | Line | What to enter |
 |---|---|
@@ -115,9 +122,9 @@ Part III names the person or company on the other side of the dealings. For most
 | 8f | Main countries where it does business |
 | 8g | Countries where it files an income tax return as a resident |
 
-Line 8e has three boxes: related to the reporting corporation, related to the 25% foreign shareholder, and 25% foreign shareholder. The instructions do not explain them. Our reading is that a sole owner ticks "25% foreign shareholder" and "Related to reporting corporation".
+Line 8e has three boxes: related to the reporting corporation, related to the 25% foreign shareholder, and 25% foreign shareholder. The instructions have no note for line 8e. Our reading is that a sole owner ticks "25% foreign shareholder" and "Related to reporting corporation".
 
-The instructions also do not say what an owner with no business of their own writes on lines 8c and 8d.
+Lines 8c and 8d ask about the related party's business. The instructions do not cover an owner with no separate business. Do not leave 8c empty: describe your work, or write that you have no separate business (our reading).
 
 ## Part IV: Money Dealings With a Foreign Related Party
 
@@ -139,18 +146,19 @@ The other lines cover stock in trade, other property, rent, insurance, loan guar
 
 Rules that apply to every line:
 
+- **English.** Write the form and every attachment in English.
 - **US dollars.** "State all amounts in U.S. dollars and attach a schedule showing the exchange rates used."
 - **Unpaid amounts.** "Paid" and "received" include amounts owed but not yet paid.
-- **Small amounts.** If the total with one party is $50,000 or less, you may write "$50,000 or less".
+- **Small amounts.** If an amount in a transaction, or in a series of transactions, is $50,000 or less in total, you may write "$50,000 or less".
 - **Estimates.** Allowed when you cannot find the real figure. An estimate must be 75% to 125% of the actual amount. Tick the estimates box.
 
 **Loans use balances, not payments.** Enter the opening balance on line 17a and the closing balance on line 17b. You may enter the monthly average on 17b instead and skip 17a. Lines 31a and 31b work the same way.
 
-**Money you put in or took out does not go here.** Unless it was a loan, it goes in Part V. If Part IV has nothing to report, we found no IRS text on whether to enter zeros or leave it blank.
+**Money you put in or took out does not go here.** Unless it was a loan, it goes in Part V. If you have nothing to report in Part IV, we found no IRS text on zeros or blanks. The form says Part IV "must be completed" for a foreign person, so our reading is that 0 on lines 22 and 36 is safer than an empty Part IV.
 
 ## Part V: Money In, Money Out and Formation Costs
 
-This is the part written for LLCs like yours. It has one box and no dollar lines. The instructions say:
+Part V applies only to foreign-owned DEs. It has one box and no dollar lines. The instructions say:
 
 > You must check the box in Part V if you are a foreign-owned DE that had any other transaction, as defined by Regulations section 1.482-1(i)(7) not already entered in Part IV. These transactions include amounts paid or received in connection with the formation, dissolution, acquisition, and disposition of the entity, including contributions to, and distributions from, the entity. Describe these on an attached statement.
 
@@ -188,27 +196,29 @@ The instructions say: "All reporting corporations must complete the additional i
 | 39 | Was the foreign parent corporation in a cost sharing arrangement? | No |
 | 40a, 40b | Did the LLC pay interest or royalties that cannot be deducted under section 267A? | No |
 | 41a to 41d | Is the LLC claiming a section 250 deduction on dealings with this party? | No, then skip 41b to 41d |
-| 42a, 42b | Any related party loan with interest inside, or outside, the IRS safe range? | No to both |
+| 42a, 42b | Any related party loan with interest inside, or outside, the IRS safe-haven range (100% to 130% of the applicable federal rate)? | No to both |
 | 43a, 43b | Related party debt questions | Do not complete |
 
 The right-hand column is an example for a simple LLC, not an answer for yours. If you had a loan, imports, interest or royalties, read those lines in full or ask a preparer.
 
-**Leave line 43 alone.** The instructions say: "Do not complete these lines if the reporting corporation is a foreign-owned U.S. DE."
+**Leave line 43 blank.** The instructions say: "Do not complete these lines if the reporting corporation is a foreign-owned U.S. DE."
 
 ## Parts VIII and IX: Cost Sharing and Base Erosion
 
 **Part VIII** is only for a cost sharing arrangement, where related companies share the cost of developing something. Not in one? There is no Part VIII to attach.
 
-**Part IX** asks for "base erosion payments", which are generally deductible payments to a foreign related party. The lines say "if any". An LLC whose only dealings were money in and money out has none, on our reading. We found no sentence that excuses every foreign-owned DE from Part IX. If your LLC paid you or your foreign company for services or interest, ask a preparer.
+**Part IX** asks for "base erosion payments", which are generally deductible payments to a foreign related party. The lines say "if any". An LLC whose only dealings were money in and money out has none, on our reading. The regulation behind the form asks for these details from an "applicable taxpayer", which among other tests has average yearly gross receipts of at least $500 million, counted with its group. The form does not repeat this limit.
 
 ## The Pro Forma Form 1120 on Top
 
-Form 5472 never travels alone. It goes behind a Form 1120 that is mostly empty. Fill in only:
+Always attach Form 5472 to a Form 1120. That Form 1120 is mostly empty. Fill in only:
 
 - The LLC's name and address
 - Item B, the EIN
 - Item E, the boxes for a first return, final return, or change of name or address
 - "Foreign-owned U.S. DE", written across the top
+
+Then sign and date it. Form 1120 has a signature block and Form 5472 has none. The [signing step](/resources/file-form-5472-yourself/#5-sign) explains what the IRS says, and what it leaves open.
 
 See [what goes on a pro forma 1120](/resources/pro-forma-1120/).
 
@@ -220,21 +230,25 @@ Mei lives in Canada and owns all of a Delaware LLC formed in March 2026. The LLC
 
 | Where | What Mei enters |
 |---|---|
-| Tax year | Ends 31 December 2026. Mei starts it on the day the LLC was formed (our reading; the instructions do not give a start date for a new DE) |
+| Tax year | Ends 31 December 2026. Mei starts it on the day the LLC was formed (our reading, from the general rule for new corporations) |
 | 1a, 1b | The LLC's name, address and EIN |
+| 1c | The LLC's bank balance on 31 December 2026 |
 | 1d, 1e | Web design, with the matching code |
-| 1f and 1h | $12,650: $10,000, $150 and $2,500 added together |
+| 1f and 1h | $12,650: $10,000, $150 and $2,500 added together. Counting the $150 fee is our reading |
 | 1g | 1 |
 | 1j | Ticked. This is the LLC's first Form 5472 |
+| 1l, 1m | United States, 3 March 2026 |
+| 1n | None |
 | 1o | The countries where the LLC works |
 | 2 and 3 | Both ticked |
 | 4a to 4e | Mei's details, a reference ID, and her Canadian tax number |
-| Part III | "Foreign person" ticked, and Mei's details again |
-| Part IV | No amounts. She had no sales, services, loans or interest with the LLC |
+| Part III | "Foreign person" ticked, and Mei's details again. On 8e, "25% foreign shareholder" and "Related to reporting corporation" |
+| Part IV | 0 on lines 22 and 36 (our reading). She had no sales, services, loans or interest with the LLC |
 | Part V | Box ticked, with a statement listing the three items |
 | Part VI | Not ticked |
-| Part VII | No to 37, 39, 40a, 41a, 42a and 42b. Line 43 left alone |
-| Pro forma 1120 | Name, address, EIN, "Initial return" ticked, "Foreign-owned U.S. DE" across the top |
+| Part VII | No to 37, 39, 40a, 41a, 42a and 42b. Line 43 blank |
+| Parts VIII and IX | Nothing to report |
+| Pro forma 1120 | Name, address, EIN, "Initial return" ticked, "Foreign-owned U.S. DE" across the top, signed and dated |
 
 If Mei's Canadian company had also been paid by the LLC, she would file a second Form 5472 for that company. Line 1g would say 2 on both forms.
 
@@ -261,6 +275,7 @@ For the order of work, including who signs, follow [the seven steps to file it y
 6. There is one Form 5472 for each related party.
 7. Amounts are in US dollars, with the exchange rates attached.
 8. The pro forma 1120 is on top and marked "Foreign-owned U.S. DE".
+9. The pro forma 1120 is signed and dated.
 
 ## Common Questions
 
@@ -282,7 +297,7 @@ Not by itself. Sales to customers who are not related to you do not go on this f
 
 ## Want Us to Fill It In?
 
-If your only dealings are money in and money out, you can do this form yourself with the steps above. If you would rather not, we read your bank statements, prepare [Form 5472 and the pro forma 1120](/services/form-5472-filing/), and fax them after you approve. [Prices are public.](/pricing/)
+If your only dealings are money in and money out, the steps above are enough to do it yourself. If you would rather hand it over, we read your bank statements, prepare [Form 5472 and the pro forma 1120](/services/form-5472-filing/), and fax them after you approve. [Prices are public.](/pricing/)
 
 Message us on WhatsApp at [+91 94004 74785](https://wa.me/919400474785) (an Indian number) or email [gautham@sellontube.com](mailto:gautham@sellontube.com). Please send no documents in your first message.
 
@@ -296,3 +311,4 @@ All read 2026-12-29.
 - IRS, Form 5472 (Rev. December 2026): https://www.irs.gov/pub/irs-pdf/f5472.pdf
 - IRS, Instructions for Form 1120, 2025 edition (items B and E, activity codes): https://www.irs.gov/instructions/i1120
 - IRS, Instructions for Form 7004: https://www.irs.gov/instructions/i7004
+- 26 CFR 1.6038A-2 (what the form must report), 1.59A-2 (who is an applicable taxpayer) and 1.443-1 (first short tax year): https://www.law.cornell.edu/cfr/text/26/1.6038A-2, https://www.law.cornell.edu/cfr/text/26/1.59A-2 and https://www.law.cornell.edu/cfr/text/26/1.443-1
