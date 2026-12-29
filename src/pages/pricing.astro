@@ -10,8 +10,8 @@ import TalkTo from '../components/TalkTo.astro';
 ---
 <Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004 and Form 1065, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
-    <h1>Clear prices, in writing, before you pay</h1>
-    <p class="sub">For founders outside the US who own a US LLC.</p>
+    <h1>Form 5472 and Form 1065 filing prices</h1>
+    <p class="sub">Clear prices, in writing, before you pay. For founders outside the US who own a US LLC.</p>
     {OFFER_ON && <p class="offer-pill">{OFFER_HEADLINE}</p>}
     <TalkTo />
     <h2 class="group-label">Form 5472</h2>
@@ -23,7 +23,7 @@ import TalkTo from '../components/TalkTo.astro';
     <ul class="grid grouped rows-4">
       {others.map((s) => <li class="card raised"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Start on WhatsApp</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
     </ul>
-    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}For Form 1065, we confirm that your case fits before you pay. Comparing prices? See <a href="/resources/form-5472-filing-options/">12 Form 5472 filing services compared</a> or <a href="/resources/multi-member-llc-tax-filing-services/">Form 1065 filing services compared</a>.</div>
+    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}For Form 1065, we confirm that your case fits before you pay. Comparing prices? See <a href="/resources/form-5472-filing-cost/">what Form 5472 filing costs</a>, <a href="/resources/form-5472-filing-options/">12 Form 5472 filing services compared</a> or <a href="/resources/multi-member-llc-tax-filing-services/">Form 1065 filing services compared</a>.</div>
   </div>
   <section class="alt">
     <div class="wrap">

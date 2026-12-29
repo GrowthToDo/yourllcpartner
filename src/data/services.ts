@@ -31,7 +31,7 @@ const allServices: Service[] = [
     slug: 'form-5472-filing', checked: '14 December 2026', name: 'Form 5472 filing',
     title: 'Form 5472 Filing Service for Non-Resident LLC Owners',
     description: 'Form 5472 and pro forma 1120 for a foreign-owned single-member US LLC. We prepare it, you approve it, we fax it and send you the transmission report.',
-    h1: 'Form 5472 + pro forma 1120, prepared and filed for your US LLC',
+    h1: 'Form 5472 filing service for non-US LLC owners',
     summary: 'Form 5472 and pro forma 1120 for a single-member LLC owned from outside the US.',
     intro: 'No sales in 2026? Your LLC may still have to file. Do not want to fill Form 5472 alone? We prepare it, you check it, we fax it. For non-US owners of a single-member US LLC.',
     price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. Loans, payments with your family or other companies you own, or imports start the price at $349. We tell you the final price in writing before you agree.',

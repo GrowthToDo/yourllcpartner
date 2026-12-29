@@ -2,7 +2,8 @@
 title: "Best Form 5472 Filing Service 2027: Which to Pick"
 description: "Best Form 5472 filing service for a non-resident's US LLC? 12 providers compared on price, who signs, late years and refunds, with a pick for each need."
 published: 2026-12-17
-updated: 2026-12-21
+updated: 2026-12-29
+checked: 2026-12-21
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
@@ -160,6 +161,23 @@ Our price is $149 for the first 27 LLCs to book and pay, until 15 March 2027. Af
 Your Form 5472 preparer is based in India, holds a PTIN and signs the return as paid preparer. We do not represent you before the IRS, and we do not take missed years or penalty notices. [How we review a filing](/how-we-review/) lists our checks.
 
 <p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20compared%20Form%205472%20filing%20services%20on%20your%20site.%20My%20LLC%20needs%20its%202026%20filing.%20What%20do%20you%20need%20from%20me%20to%20start%3F">Message Gautham on WhatsApp</a></p>
+
+## Form 5472 on Fiverr: what to check before you order
+
+Freelancers on Fiverr also offer this filing. We have not tested or rated any seller, and we have not read Fiverr's refund terms, so read those yourself. We sell the same work, so weigh our view with that in mind.
+
+These checks work for any preparer, on any site:
+
+1. **Ask who prepares the forms, and for a PTIN.** The IRS says "All paid tax return preparers must have a PTIN" (a preparer tax identification number).
+2. **Ask who completes the paid preparer block on Form 1120.** The Form 1120 instructions say: "Generally, anyone who is paid to prepare the return must sign and complete the section."
+3. **Check that the price covers both forms.** You need Form 5472 and the pro forma 1120.
+4. **Ask how it is sent.** This filing goes by fax or mail. If a seller says they will e-file Form 5472 for a foreign-owned single-member LLC, that conflicts with the IRS instructions.
+5. **Ask for the fax report.** It shows the pages went through. It is not an IRS acceptance.
+6. **Read the forms before they go out.** IRS Topic 254 says you are "ultimately accountable for the accuracy of every item reported on your return".
+7. **Never sign a blank form.** Topic 254 says that too.
+8. **Ask how your documents are handled.** Bank statements and passport details need a safe upload, and a date when they are deleted.
+
+A freelancer can be a fair choice when the case is simple and you get clear answers to all eight. Our guide on [what to ask before you hire a preparer](/resources/hire-us-llc-tax-preparer/) goes further.
 
 ## Where others fit better, and when you do not need us
 

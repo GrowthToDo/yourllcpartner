@@ -3,7 +3,8 @@ title: "Pro forma 1120 for a foreign-owned LLC: what goes on it"
 metaTitle: "Pro Forma 1120: What It Is and What to Fill In"
 description: "A pro forma 1120 is the cover return a foreign-owned single-member LLC sends with Form 5472. Which items to fill, where it goes, and the 15 April 2027 date."
 published: 2026-12-12
-updated: 2026-12-23
+updated: 2026-12-29
+checked: 2026-12-29
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
@@ -60,7 +61,13 @@ Form 5472, one for each related party the LLC had reportable transactions with. 
 
 ## Who signs
 
-The signature steps are in [how to file Form 5472 yourself](/resources/file-form-5472-yourself/). We keep them in one place so the two pages never disagree.
+Someone signs and dates the pro forma 1120 for the LLC. Form 1120 has a signature block, with fields for "Signature of officer", the date and a title. Form 5472 has none.
+
+The IRS instructions do not say what title the foreign owner of a single-member LLC writes there. We found no other IRS text that answers it. If you are unsure, ask a US CPA, enrolled agent or attorney before you sign.
+
+The paid preparer block is separate. The Form 1120 instructions say: "Generally, anyone who is paid to prepare the return must sign and complete the section." If you prepare the form yourself, that block stays empty.
+
+The full wording is in the [signing step](/resources/file-form-5472-yourself/#5-sign) of our do-it-yourself guide.
 
 ## Where to send it
 
@@ -116,8 +123,8 @@ The Form 5472 instructions tell a foreign-owned DE to fax or mail the forms to t
 
 ### Does the Form 1120 need a signature?
 
-See the signing step in [how to file Form 5472 yourself](/resources/file-form-5472-yourself/).
+Yes, sign and date the signature block on Form 1120. Form 5472 has no signature block. The IRS does not say which title a foreign owner writes. See [who signs](#who-signs).
 
 ## How we checked
 
-We read the IRS pages in the sources list on 23 December 2026. Quotes are word for word. We did not file a test return. The 2026 Form 1120 instructions are not out, so the Form 1120 quotes come from the 2025 edition. We will re-check when the IRS publishes the new one. Spot an error? Tell us.
+We read the IRS pages in the sources list on 23 December 2026, and checked the quotes again on 29 December 2026. Quotes are word for word. We did not file a test return. The 2026 Form 1120 instructions are not out, so the Form 1120 quotes come from the 2025 edition. We will re-check when the IRS publishes the new one. Spot an error? Tell us.
