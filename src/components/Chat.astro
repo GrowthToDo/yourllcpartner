@@ -114,7 +114,8 @@ const json = JSON.stringify(chatData, shown).replace(/</g, '\\u003c');
 }
 .ylp-chat__log,.ylp-chat__chips{overscroll-behavior:contain}
 html.ylp-chat-lock,html.ylp-chat-lock body{overflow:hidden}
-/* phones: the cookie banner spans the width, so hide the launcher until it is answered */
+/* the cookie bar spans the width: lift the launcher above it, and on phones hide it until the bar is answered */
+@media (min-width:40.01rem){body:has(#consent:not([hidden])) .ylp-chat[data-open="false"]{bottom:80px}}
 @media (max-width:40rem){
   body:has(#consent:not([hidden])) .ylp-chat[data-open="false"]{display:none}
   /* smaller bubble, and out of the way over the closing band and footer */

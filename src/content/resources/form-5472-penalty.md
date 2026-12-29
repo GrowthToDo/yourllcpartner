@@ -2,7 +2,8 @@
 title: "Form 5472 Penalty: $25,000 and How It Grows"
 description: "The Form 5472 penalty is $25,000 when a foreign-owned US LLC files late or the wrong way. See how it grows after an IRS notice and how to avoid it for 2026."
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-29
+checked: 2026-12-29
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
@@ -12,9 +13,14 @@ sources:
   - ["26 CFR 1.6038A-4, Failure to furnish information", "https://www.law.cornell.edu/cfr/text/26/1.6038A-4"]
   - ["IRS Instructions for Form 1120, When To File", "https://www.irs.gov/instructions/i1120"]
   - ["IRS Instructions for Form 7004", "https://www.irs.gov/instructions/i7004"]
+  - ["IRS fact sheet FS-2026-12, Automatic Exemption from Penalty (July 2026)", "https://www.irs.gov/newsroom/automatic-exemption-from-penalty-what-taxpayers-should-know"]
 ---
 
 The IRS charges a $25,000 penalty when a foreign-owned US LLC does not file Form 5472 on time, or files it the wrong way. The law counts it for each tax year with a failure, and the IRS text puts the charge on the LLC. If the failure continues for more than 90 days after the IRS notifies you, a further $25,000 applies for each 30-day period.
+
+**Worried about 2026? You still have time.** For calendar year 2026 the due date is 15 April 2027. An LLC that closed during 2026 [may have an earlier date](/resources/form-5472-no-income/#what-if-my-llc-was-open-for-part-of-2026-only). No sales? You may still have to file, or you may not. Our free check takes seven questions.
+
+<p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20read%20your%20Form%205472%20penalty%20guide.%20Can%20you%20help%20me%20file%20for%202026%20on%20time%3F">Message us on WhatsApp</a> &nbsp; <a href="/tools/do-i-need-to-file/">Take the free filing check</a></p>
 
 ## What the $25,000 penalty covers
 
@@ -82,6 +88,26 @@ Do these in order.
 6. **Need more time?** File [Form 7004](/services/form-7004-extension/) by the regular due date. The instructions say the extension request must go to the same fax number or address. The extension period is generally six months, per the Form 7004 instructions. Our [extension guide](/resources/form-5472-deadline-extension/) has the steps.
 7. **Keep the fax report.** It shows when you sent the form. It does not show the IRS accepted it.
 
+## Does penalty relief cover Form 5472 in 2027?
+
+Do not count on automatic relief. The IRS has two kinds of relief, and they work differently.
+
+**Automatic relief.** The IRS is replacing First Time Abate with a new Automatic Exemption from Penalty (AEP). Its [July 2026 fact sheet](https://www.irs.gov/newsroom/automatic-exemption-from-penalty-what-taxpayers-should-know) says: "For original returns with due dates of Jan. 1, 2027, or later, FTA will no longer be available and will be replaced by AEP." The same page lists what AEP does not apply to, and the list includes "Information return penalties".
+
+The fact sheet does not name Form 5472. The form's own title is "Information Return of a 25% Foreign-Owned U.S. Corporation", so we read the exclusion as covering it. That is our reading, not an IRS statement.
+
+**Reasonable cause.** The Form 5472 regulation, [26 CFR 1.6038A-4(b)](https://www.law.cornell.edu/cfr/text/26/1.6038A-4), has its own rule. It says "Certain failures may be excused for reasonable cause, including not timely filing Form 5472". The company must state its facts "in a written statement containing a declaration that it is made under penalties of perjury."
+
+The regulation asks the IRS to apply this rule "liberally" to a small corporation, with gross receipts of $20 million or less for the year, that meets all three tests:
+
+- It had no knowledge of the section 6038A rules.
+- It has limited presence in and contact with the United States.
+- It promptly and fully complies with all IRS requests to file Form 5472 and provide records.
+
+The text says "small corporation". It does not say how this applies to a foreign-owned single-member LLC. The IRS decides case by case.
+
+We do not prepare relief requests. If you have a notice or a missed year, take this to a US CPA, enrolled agent or attorney.
+
 ## If you missed a year
 
 If a Form 5472 for an earlier year never went in, or an IRS notice has arrived, do not wait for the next filing season.
@@ -119,7 +145,7 @@ The base $25,000 applies to the failure to file when due. The instructions name 
 
 ### Can the penalty be removed?
 
-The regulation allows certain failures to be excused for reasonable cause, decided case by case. We do not promise this and we do not handle it. A US CPA or EA can tell you whether it fits your facts.
+Sometimes. The regulation allows certain failures to be excused for reasonable cause, decided case by case. We do not handle it. See [penalty relief in 2027](#does-penalty-relief-cover-form-5472-in-2027). A US CPA or EA can tell you whether it fits your facts.
 
 ### What if I file on time but the form has mistakes?
 
@@ -135,10 +161,11 @@ Message us on WhatsApp at [+91 94004 74785](https://wa.me/919400474785) (an Indi
 
 ## Sources and dates
 
-All pages were read as raw text and checked on 2026-12-17.
+All pages were read as raw text on 2026-12-17. We checked the quotes again, and added the relief section, on 2026-12-29.
 
 - IRS Instructions for Form 5472 (12/2026): https://www.irs.gov/instructions/i5472 (Penalties; Who Must File; Exceptions from filing; When and Where To File; Part V).
 - 26 U.S.C. 6038A(d): https://www.law.cornell.edu/uscode/text/26/6038A.
 - 26 CFR 1.6038A-4 (including Example 1, the $75,000 and $225,000 figures, re-checked against the raw text): https://www.law.cornell.edu/cfr/text/26/1.6038A-4.
 - IRS Instructions for Form 1120 (due date, pro forma return): https://www.irs.gov/instructions/i1120.
 - IRS Instructions for Form 7004 (12/2025): https://www.irs.gov/instructions/i7004.
+- IRS fact sheet FS-2026-12, Automatic Exemption from Penalty (July 2026): https://www.irs.gov/newsroom/automatic-exemption-from-penalty-what-taxpayers-should-know (read 2026-12-29).

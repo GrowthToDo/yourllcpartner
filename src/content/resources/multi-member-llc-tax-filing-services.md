@@ -2,7 +2,8 @@
 title: "Best Form 1065 Filing Service for Multi-Member LLCs (2027)"
 description: "Form 1065 for a multi-member LLC with non-US partners: 10 services compared, $800 to $1,999, plus the $260 per partner per month late penalty and who signs."
 published: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-29
+checked: 2026-12-21
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 1065 filing", href: "/services/form-1065-filing/" }
@@ -30,15 +31,13 @@ We sell one of the options below, so we also say where the others fit better. We
 |---|---|---|
 | A low price and a date promise, for a simple case | [Your LLC Partner](/services/form-1065-filing/) | From $499. Send complete documents by 1 March 2027, we file by 15 March 2027, or we refund our fee |
 | Foreign-partner forms with their own published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
-| The lowest rival base price | Taxes for Expats, Z-Tax | $800 and from $900 for a partnership return. Taxes for Expats serves US expats: ask whether it takes non-US partners |
+| The lowest rival base price | Greenback, Taxes for Expats, Z-Tax | $800, $800 and from $900. Greenback and Taxes for Expats serve US expats: ask whether they take non-US partners |
 | Formation, bookkeeping or tax in one yearly fee | A bundle: Firstbase, Doola, Globalfy, Easyfiling | $1,799, $1,999, $1,308 and from $999 a year. Check what each includes |
 | A return where the LLC has US business income and withholding | [Your LLC Partner](/services/form-1065-filing/), Cleer, Taxes for Expats, or a US tax professional | We include Forms 8804 and 8805 from $499, once we confirm your case fits. The two rivals publish prices for them |
 | A professional who can speak to the IRS for you | A US CPA, enrolled agent or attorney | IRS Topic 254: only they "can represent taxpayers before the IRS in all matters" |
 | A one-owner LLC | Not this guide | See [Form 5472 filing services](/resources/form-5472-filing-options/) |
 
 "Look at" means start there, not that the company fits you. Most pages we read do not say which tax year the price covers. Ask before you pay.
-
-Greenback also lists a $800 small business return, for "U.S. expats who own a partnership, S corporation, C corporation or multi-member LLC". It names no Form 1065 and no partner count, so it is not in the picks. It is in the table below.
 
 <p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20compared%20Form%201065%20filing%20services%20on%20your%20site.%20Our%20US%20LLC%20has%20partners%20outside%20the%20US.%20What%20do%20you%20need%20from%20me%20to%20start%3F">Message Gautham on WhatsApp</a></p>
 
@@ -64,7 +63,7 @@ Forms 8804 and 8805 are part of the price, once we confirm that your case fits. 
 | Company | What the price buys | Page price | Extra partners | Foreign-partner forms |
 |---|---|---|---|---|
 | Taxes for Expats | One return | $800 | $75 per extra K-1 | 8804 and 8805: $800 |
-| Greenback | One return (small business) | $800 | Not stated | Not stated |
+| Greenback | One return (small business) | $800, up to 2 partners | $95 per extra partner | Not stated |
 | Z-Tax | One return | From $900 | From $100 each | Not stated |
 | Cleer | One return, foreign-owned package | $999, $1,499 or $1,999 by tier | $99 per K-1 beyond 3 | 8804 and 8805: $249 each beyond 3 |
 | 1040 Abroad | One return | $1,000 | Not stated | Not stated |
@@ -86,7 +85,7 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 | Company | What the page lists | Foreign-partner items |
 |---|---|---|
 | Cleer | Foreign-owned package: $999, $1,499 or $1,999 by income or expense tier. Up to 3 each of Forms 5472, K-1, K-2, K-3, 8804 and 8805, plus 1 state return. Extras: K-1 $99, K-2 $199, K-3 $99, extra state return $249 | Described as for "partnerships with foreign members". Forms 8804 and 8805: $249 each beyond the included ones |
-| Greenback | "Small Business Tax Services", $800, for "U.S. expats who own a partnership, S corporation, C corporation or multi-member LLC". It prepares "any international forms it requires". State return: $195 | Form 8804, 8805 and K-1 pricing not stated |
+| Greenback | "Form 1065, 1120, or 1120-S preparation", $800 flat, "up to 2 partners", "+$95 per extra partner". For "U.S. expats who own a partnership, S corporation, C corporation or multi-member LLC". State return: $195 | Forms 8804 and 8805 not named. The page says international forms are "named and priced before work begins" |
 | Taxes for Expats | "U.S. Partnership" $800. Extra K-1 $75. K-1 with K-3: $200 an hour on top. Non-personal state return $300 | Forms 8804 and 8805 ("partnership withholding"): $800 |
 | 1040 Abroad | $1,000 flat, "no hidden fees". Includes Form 1065, a K-1 for each partner and e-filing "when eligible" | Not mentioned |
 | Z-Tax | "Starting at $900". Additional partner "starting at $100 each". Multi-state "starting at $1,200+". Fees "may increase based on complexity" | Not mentioned |
@@ -97,14 +96,14 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 | Nonresident Tax | "Forming a C-Corp or a multi-member LLC? Plans start at $299 a year." Form 1065 is not named. "Full Compliance" is $1,999 a year plus state fees | Not stated |
 | **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
-- **The base price is not the total.** Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
+- **The base price is not the total.** Greenback, Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
 - **Among the rivals, only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy's FAQ lists them, with no separate price. We include them from $499, if your case fits.
 - **Bundles hide the 1065 price.** Easyfiling, Globalfy, Firstbase, Doola and Nonresident Tax sell a yearly package. You cannot see what the 1065 part costs alone.
 - **Cheap pages may not serve you.** Greenback and Taxes for Expats name US expats as their audience.
 
 ### Who prepares it, how it is filed, and the remedy
 
-Most pages do not say who prepares the return or how it is filed. Greenback's FAQ says "a dedicated CPA or IRS Enrolled Agent" prepares returns, though not specifically business returns. Easyfiling says "prepared and reviewed by licensed CPAs". 1040 Abroad e-files "when eligible". Globalfy says it will "prepare and file your federal business income tax". Who signs is not stated by any of them.
+Most pages do not say who prepares the return or how it is filed. Greenback's business return page says "Prepared by an expat CPA or IRS Enrolled Agent". Easyfiling says "prepared and reviewed by licensed CPAs". 1040 Abroad e-files "when eligible". Globalfy says it will "prepare and file your federal business income tax". Who signs is not stated by any of them.
 
 **None of the ten pages promises a refund or a filing date for the tax return.** Doola has a formation guarantee ("we'll refund that portion") that does not cover tax filing. A policy may sit on a page we did not read, such as terms or an FAQ. Ask each company for its promise in writing.
 
@@ -112,7 +111,7 @@ Most pages do not say who prepares the return or how it is filed. Greenback's FA
 
 ## What a multi-member LLC pays: three worked examples
 
-These totals use only the page prices above, read on 21 December 2026. We did not request a quote from any company. Your total depends on your income, your states and your forms. Only Cleer's page says how many K-1s its base price covers. For the others we show the extra-partner price as stated.
+These totals use only the page prices above, read on 21 December 2026. We did not request a quote from any company. Your total depends on your income, your states and your forms. Cleer's page says how many K-1s its base price covers, and Greenback's says how many partners. For the others we show the extra-partner price as stated.
 
 **Worked totals from page prices**
 
@@ -121,7 +120,7 @@ These totals use only the page prices above, read on 21 December 2026. We did no
 | Taxes for Expats | $800 | $800 plus $75 per extra K-1 | $1,600 ($800 plus $800) |
 | Z-Tax | From $900 | From $900 plus from $100 per added partner | Not mentioned |
 | Cleer | $999 to $1,999 by tier | Same tier price (3 K-1s included) | Same tier price (up to 3 of each included). Extras $249 each |
-| Greenback | $800, if it takes your case | Not stated | Not stated |
+| Greenback | $800, if it takes your case | $895 ($800 plus $95), if it takes your case | Not stated |
 | 1040 Abroad | $1,000 | $1,000 (no per-partner price stated) | Not mentioned |
 | Firstbase | $1,799 a year | $1,799 a year, unlimited K-1s | Not stated |
 | Globalfy | $1,308 a year | $1,308 a year | $1,308 a year. FAQ lists 8804 and 8805 |
@@ -195,7 +194,7 @@ For a simple LLC, a flat-price service fits. Check that it includes Forms 8804 a
 
 ### What goes in the partner ID box if my partners have no SSN or ITIN?
 
-The IRS instructions say: "Foreign partners without a U.S. identifying number should be notified by the partnership of the necessity of obtaining a U.S. identifying number." Certain people who cannot get an SSN can apply for an ITIN on Form W-7. We found no IRS rule on filing without a number. Tell your partners early. Our [Form 1065 guide](/resources/form-1065-foreign-partners/) goes further.
+The IRS instructions say: "Foreign partners without a U.S. identifying number should be notified by the partnership of the necessity of obtaining a U.S. identifying number." Certain people who cannot get an SSN can apply for an ITIN on Form W-7. If a partner is not required to have a number and you e-file, the [IRS says](https://www.irs.gov/businesses/what-can-be-entered-in-schedules-k-1-and-k-3-in-place-of-foreignus) to enter 000-00-0000 for an individual or 00-0000000 for an entity. Some partners are required to have one, and then zeros are not the answer. Tell your partners early. Our [line by line guide](/resources/form-1065-line-by-line-foreign-partners/#what-if-a-partner-has-no-ssn-or-itin) goes further.
 
 ### Do my partners file a US return too, or only the LLC?
 
@@ -223,11 +222,11 @@ We file Form 7004 by 15 March 2027 if your documents reach us after 1 March. It 
 
 ## How we checked
 
-We read each provider page in a browser on 21 December 2026, including Cleer's price tabs. Scope, prices and quoted words come from the page text. We read the IRS pages for the due date, the extension rule, the signing rule and the withholding rule. We read Revenue Procedure 2025-32 for the penalty amount.
+We read each provider page in a browser on 21 December 2026, including Cleer's price tabs. On 29 December 2026 we read Greenback's business return page and corrected its rows: an earlier version said it named no Form 1065 and no partner count. Scope, prices and quoted words come from the page text. We read the IRS pages for the due date, the extension rule, the signing rule and the withholding rule. We read Revenue Procedure 2025-32 for the penalty amount.
 
 We did not buy any service, request any quote, test any turnaround, read reviews or judge quality. We did not repeat any company's claims about its competitors. A "not stated" cell means the page we read did not say. Other companies file Form 1065 and are not listed. Some pages failed to load or showed no Form 1065 price, so those firms are left out. Pages change. Spot an error? [Tell us](mailto:gautham@sellontube.com) and we will fix it.
 
-Provider pages, each read 2026-12-21: [Cleer](https://cleertax.com/pricing), [Greenback](https://greenbacktaxservices.com/pricing), [Taxes for Expats](https://www.taxesforexpats.com/services/fees-all-forms.html), [1040 Abroad](https://1040abroad.com/services/irs-form-1065/), [Firstbase](https://firstbase.io/pricing), [Z-Tax](https://sites.google.com/site/zaraktaxconsulting/professional-fee-schedule), [Doola tax page](https://doola.com/products/tax-package), [Doola pricing](https://doola.com/pricing), [Globalfy](https://globalfy.com/en/plans-and-prices/), [Nonresident Tax](https://nonresident.tax/) and [Easyfiling](https://easyfiling.com/).
+Provider pages, each read 2026-12-21: [Cleer](https://cleertax.com/pricing), [Greenback pricing](https://greenbacktaxservices.com/pricing), [Greenback business returns](https://www.greenbacktaxservices.com/services/small-business-tax-return-for-americans-living-abroad/) (read 2026-12-29), [Taxes for Expats](https://www.taxesforexpats.com/services/fees-all-forms.html), [1040 Abroad](https://1040abroad.com/services/irs-form-1065/), [Firstbase](https://firstbase.io/pricing), [Z-Tax](https://sites.google.com/site/zaraktaxconsulting/professional-fee-schedule), [Doola tax page](https://doola.com/products/tax-package), [Doola pricing](https://doola.com/pricing), [Globalfy](https://globalfy.com/en/plans-and-prices/), [Nonresident Tax](https://nonresident.tax/) and [Easyfiling](https://easyfiling.com/).
 
 ## Sources and dates
 

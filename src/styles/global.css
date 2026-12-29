@@ -140,9 +140,10 @@ html{scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .card p.was{font-size:14px}
 .card p.tag{font-size:13px;font-weight:700;color:var(--gold-text)}
-.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 8px 30px rgba(10,25,48,.18);font-size:15px}
+/* a slim bar on every screen, so the cookie choice does not cover the main button */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px 24px;background:#fff;border-top:1px solid var(--line);padding:8px 24px;box-shadow:0 -4px 20px rgba(10,25,48,.1);font-size:15px}
 .consent[hidden]{display:none}
-.consent p{margin:0 0 12px}
+.consent p{margin:0}
 .linklike{background:none;border:0;padding:0;font:inherit;color:var(--navy-600);text-decoration:underline;cursor:pointer}
 .byline{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--slate);border-block:1px solid var(--line);padding:14px 0}
 .byline p{margin:0;line-height:1.4}
@@ -200,12 +201,11 @@ li span,dd span,td span,p span{text-wrap:pretty}
 .cta .btn:hover{background:var(--mist)}
 .btn.secondary{background:#fff;color:var(--navy);border-color:var(--navy)}
 .btn.secondary:hover{background:var(--mist)}
-.consent div:has(>button){display:flex;flex-wrap:wrap;gap:10px}
-/* phones: a slim bar, so the cookie choice does not cover the main button */
+.consent div:has(>button){display:flex;flex:none;gap:10px}
 @media(max-width:600px){
-.consent:not([hidden]){left:0;right:0;bottom:0;max-width:none;border-width:1px 0 0;border-radius:0;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;line-height:1.35}
-.consent p{margin:0;flex:1}
-.consent div:has(>button){flex-wrap:nowrap;gap:6px}
+.consent:not([hidden]){gap:10px;padding:8px 12px;font-size:13px;line-height:1.35}
+.consent p{flex:1}
+.consent div:has(>button){gap:6px}
 .consent .btn{min-height:44px;padding:0 12px}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}

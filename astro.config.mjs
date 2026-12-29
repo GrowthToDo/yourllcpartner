@@ -15,12 +15,17 @@ for (const f of readdirSync('./src/content/resources')) {
   if (m) lastmod.set(`https://yourllcpartner.com/resources/${f.replace(/\.md$/, '')}/`, m[1]);
 }
 const changed = {
+  '2026-12-12': ['security'],
+  '2026-12-19': ['tools', 'tools/delaware-franchise-tax-calculator', 'us-llc-tax'],
+  '2026-12-21': ['services'],
+  '2026-12-23': ['about', 'alternatives', 'how-we-review'],
   '2026-12-29': [
+    '', 'resources', 'terms', 'us-llc-tax/canada', 'us-llc-tax/india', 'us-llc-tax/spain', 'us-llc-tax/uae', 'us-llc-tax/uk',
     'services/form-5472-filing', 'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'pricing', 'about/team', 'privacy', 'compare',
     'tools/do-i-need-to-file', 'tools/form-5472-reportable-transactions', 'tools/llc-tax-deadlines', 'tools/irs-exchange-rates',
   ],
 };
-for (const [date, pages] of Object.entries(changed)) for (const page of pages) lastmod.set(`https://yourllcpartner.com/${page}/`, date);
+for (const [date, pages] of Object.entries(changed)) for (const page of pages) lastmod.set(`https://yourllcpartner.com/${page && `${page}/`}`, date);
 
 export default defineConfig({
   site: 'https://yourllcpartner.com',
