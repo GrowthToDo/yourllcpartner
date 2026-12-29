@@ -257,7 +257,7 @@ If Mei's Canadian company had also been paid by the LLC, she would file a second
 - **Fax** to 855-887-7737, at 300 DPI or higher.
 - **Mail** to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201.
 - **No e-filing.** "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
-- **Due date:** 15 April 2027 for calendar year 2026. [Form 7004 gives you more time](/resources/form-5472-deadline-extension/) if you send it by that date.
+- **Due date:** 15 April 2027 for calendar year 2026. [Form 7004 gives you more time](/resources/form-5472-deadline-extension/) if you send it by that date. If the LLC closed during 2026, your date may be earlier: see [when the LLC closed](/resources/form-5472-no-income/#what-if-my-llc-was-open-for-part-of-2026-only).
 
 Keep the fax report or the postal receipt. A fax report shows that the pages went through. It is not an IRS acceptance.
 

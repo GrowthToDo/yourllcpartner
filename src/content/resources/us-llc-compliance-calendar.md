@@ -93,7 +93,7 @@ Yes. The tax is flat and does not depend on income. See the [Delaware guide](/re
 
 ### Who sends me a reminder?
 
-For Delaware, the state sends a statement to your registered agent. For federal dates, the IRS sends no reminder. Our [deadlines tool](/tools/llc-tax-deadlines/) builds a calendar file with reminders 14 days ahead.
+For Delaware, the state sends a statement to your registered agent. Do not count on an IRS reminder for federal dates. Our [deadlines tool](/tools/llc-tax-deadlines/) builds a calendar file with reminders 14 days ahead.
 
 ## Sources and dates
 

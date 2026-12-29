@@ -79,7 +79,7 @@ When a page says "flat" or "all-in", check six things. A missing answer on any o
 | A sending record | A fax report shows the fax went through. It is not an IRS acceptance. Form5472 Prep's page says the same about its receipt. |
 | Your review | You should read the forms before they go out. |
 | The extension | Published Form 7004 prices run from $19 to $99. Some pages include it "if needed". Some do not say. |
-| Refunds and guarantees | Form5472 Prep: "100% money-back guarantee if we fail to submit your filing to the IRS". 5472Direct: "A full refund within 30 days, for any reason, until you open or download your forms or we fax them." Laramie Ledger: "We do not promise refunds". US LLC Filings refiles at no extra cost if the IRS rejects a filing for its own preparation error. Nonresident Tax corrects its own form errors at no charge. form5472.tax and Nonresident Tax link to refund policies on separate pages we did not read. We found no refund terms on the other pages. |
+| Refunds and guarantees | Form5472 Prep: "100% money-back guarantee if we fail to submit your filing to the IRS". 5472Direct: "A full refund within 30 days, for any reason, until you open or download your forms or we fax them." US LLC Filings refiles at no extra cost if the IRS rejects a filing for its own preparation error. Nonresident Tax corrects its own form errors at no charge. form5472.tax and Nonresident Tax link to refund policies on separate pages we did not read. We found no refund terms on the other pages. |
 
 Extras that recur across rows: a second tax year, an extension, a rush, a second LLC, an extra related party and IRS representation. Count the ones you need before you compare headline prices.
 

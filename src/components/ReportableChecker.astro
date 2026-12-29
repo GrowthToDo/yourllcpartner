@@ -15,13 +15,13 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   {
     title: 'You and your LLC',
     items: [
-      { label: 'I paid LLC formation costs myself (state filing fee, formation service)', kind: LIKELY, why: 'Amounts paid in connection with forming the LLC are listed for a foreign-owned disregarded entity.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+      { label: 'I paid LLC formation costs myself (state filing fee, formation service)', kind: LIKELY, why: 'Amounts paid in connection with forming the LLC are listed for a foreign-owned disregarded entity. The IRS text does not say whether a fee the owner pays counts. Our reading is that it likely does.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
       { label: 'I put money into the LLC (not as a loan)', kind: LIKELY, why: 'Contributions to the LLC are listed by name.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
       { label: 'I moved property into the LLC (equipment, domain, software, other assets)', kind: LIKELY, why: 'A contribution or transfer of any property, physical or not, is a transaction.', rule: TRANSFER, where: 'Part V' },
       { label: 'I took money or property out of the LLC', kind: LIKELY, why: 'Distributions from the LLC are listed by name.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
-      { label: 'I paid an LLC bill from my own money (annual state fee, software, registered agent)', kind: LIKELY, why: 'An advance, contribution or other transfer of money is a transaction, however it is made. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 17 if it was a loan' },
-      { label: 'The LLC paid a personal bill of mine', kind: LIKELY, why: 'A transfer of money from the LLC to or for you is a transaction. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 31 if it was a loan' },
-      { label: 'I closed, dissolved, bought or sold the LLC, and money or property moved', kind: LIKELY, why: 'Amounts paid or received in connection with dissolution, acquisition or disposition are listed.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
+      { label: 'I paid an LLC bill from my own money (annual state fee, software, registered agent)', kind: LIKELY, why: 'The IRS text does not name bills an owner pays. Our reading is that this is likely a transfer of money to the LLC. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 17 if it was a loan' },
+      { label: 'The LLC paid a personal bill of mine', kind: LIKELY, why: 'The IRS text does not name personal bills. Our reading is that this is likely a transfer of money to you. A preparer decides how to classify it.', rule: TRANSFER, where: 'Part V, or Part IV line 31 if it was a loan' },
+      { label: 'I closed, dissolved, bought or sold the LLC, and money or property moved', kind: LIKELY, why: 'Amounts paid or received in connection with dissolution, acquisition or disposition are listed. If the LLC closed, your due date may be earlier than 15 April. Check it now.', rule: `${PART_V}; ${reg('xi')}`, where: 'Part V' },
     ],
   },
   {
@@ -46,7 +46,7 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
       { label: 'Insurance or reinsurance premiums were paid either way', kind: LIKELY, why: 'Premiums are a listed type.', rule: reg('ix'), where: 'Part IV line 19 (received) or 33 (paid)' },
       { label: 'Loan guarantee fees were paid either way', kind: LIKELY, why: 'The form has its own lines for loan guarantee fees.', rule: 'Form 5472, Part IV lines 20 and 34', where: 'Part IV line 20 (received) or 34 (paid)' },
       { label: 'Property or services changed hands free, below full price or as a swap', kind: LIKELY, why: 'Dealings without money, or for less than full value, must be described with an estimate of value.', rule: 'Instructions, Part VI; 26 CFR 1.6038A-2(b)(4)', where: 'Part VI' },
-      { label: 'Some other money or property moved between them', kind: LIKELY, why: 'A foreign-owned disregarded entity also reports other transactions that are not in the monetary list.', rule: TRANSFER, where: 'Part V, or Part IV line 21 or 35' },
+      { label: 'Some other money or property moved between them', kind: LIKELY, why: 'A foreign-owned disregarded entity also reports other transactions that are not in the monetary list.', rule: TRANSFER, where: 'Part V. Part IV line 21 or 35 only for amounts that count in working out taxable income' },
     ],
   },
   {

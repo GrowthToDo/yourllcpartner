@@ -8,7 +8,7 @@ import MidCta from '../../components/MidCta.astro';
 import Faq from '../../components/Faq.astro';
 import { S } from '../../data/sources';
 const CHECKED = '19 December 2026';
-const description = 'LLC tax filing deadlines for 2027: Form 1065 on 15 March, Form 5472 and 1040-NR on 15 April, plus Delaware and Wyoming dates. Calendar file included.';
+const description = 'LLC tax filing deadlines for 2027: Form 1065 on 15 March, Form 5472 on 15 April, Form 1040-NR on 15 April or 15 June, plus Delaware and Wyoming dates.';
 const faqs: [string, string][] = [
   ['What is the extended deadline for an LLC tax return?', 'Form 7004 generally gives six months. For calendar year 2026 that is 15 September 2027 for Form 1065 and 15 October 2027 for Form 5472 with the pro forma 1120. File Form 7004 by the regular due date. The extension is for filing, not for paying any tax due.'],
   ['Do Delaware and Wyoming have their own LLC dates?', 'Yes. A Delaware LLC pays its $400 annual tax by 1 June, for the prior year. A Wyoming LLC files its annual report by the first day of its anniversary month. Neither date changes the federal dates above.'],
@@ -33,10 +33,11 @@ const schema = [{
 
       <h2>My tax year at home runs April to March. Which year applies?</h2>
       <p>The LLC uses the tax year its owner uses for US tax filing. If the owner has no US tax year, the LLC uses the calendar year. So a tax year you use only for filing in your own country does not set the date.</p>
-      <p>If your US tax year is not the calendar year, the Form 1120 due date is generally the 15th day of the 4th month after the year ends. June year-ends have special rules. The dates on this page and in the calendar file are not for you.</p>
+      <p>If your US tax year is not the calendar year, the Form 1120 due date is generally the 15th day of the 4th month after the year ends. The dates on this page and in the calendar file are not for you.</p>
+      <p>Closed the LLC during 2026? Your date may be earlier than 15 April 2027. The IRS rule for a dissolved corporation is generally the 15th day of the 4th month after it dissolved. The IRS text does not say how that applies to a foreign-owned single-member LLC, so check before you rely on these dates.</p>
 
       <h2>What is the deadline for non-residents to file their US taxes?</h2>
-      <p>For the personal return, Form 1040-NR: 15 April 2027 if you had wages subject to US withholding or have an office or place of business in the US, otherwise 15 June 2027. This is separate from the LLC's Form 5472.</p>
+      <p>For the personal return, Form 1040-NR: 15 April 2027 if you had wages subject to US withholding, otherwise 15 June 2027. One IRS page also gives 15 April to people with a US office or place of business, so use 15 April if you have one. This is separate from the LLC's Form 5472.</p>
 
       <h2>What is the deadline for filing US LLC taxes?</h2>
       <p>It depends on how the LLC is taxed. One foreign owner and no corporation election: Form 5472 with pro forma 1120, 15 April 2027. Two or more owners taxed as a partnership: Form 1065, 15 March 2027. State fees and reports have their own dates.</p>

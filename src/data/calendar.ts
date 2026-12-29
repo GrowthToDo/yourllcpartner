@@ -4,7 +4,7 @@ export interface Deadline { id: string; name: string; date: string; note: string
 export const DEADLINES: Deadline[] = [
   { id: '5472', name: 'Form 5472 with pro forma 1120', date: '2027-04-15', extended: '2027-10-15', note: 'Extension: Form 7004 by fax or mail, sent by 15 April.' },
   { id: '1065', name: 'Form 1065 (multi-member LLC)', date: '2027-03-15', extended: '2027-09-15', note: 'Extension: Form 7004, sent by 15 March.' },
-  { id: '1040nr-a', name: 'Form 1040-NR (wages with US withholding, or a US office)', date: '2027-04-15', note: 'Extension form: 4868.' },
+  { id: '1040nr-a', name: 'Form 1040-NR (wages with US withholding; safe date if you have a US office)', date: '2027-04-15', note: 'Extension form: 4868.' },
   { id: '1040nr-b', name: 'Form 1040-NR (all other cases)', date: '2027-06-15', note: 'Extension form: 4868.' },
   { id: 'de-corp', name: 'Delaware corporation annual report and franchise tax', date: '2027-03-01', note: 'For corporations formed in Delaware. Paid to the Delaware Division of Corporations.' },
   { id: 'de', name: 'Delaware LLC annual tax ($400)', date: '2027-06-01', note: 'Paid to the Delaware Division of Corporations.' },

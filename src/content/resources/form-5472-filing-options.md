@@ -112,7 +112,7 @@ A dash means the page we read does not say. The company may say it elsewhere, su
 | 1040 Abroad | "submission by fax". Proof not described | No refund terms. Help with IRS correspondence about the filing is included |
 | form5472.tax | "Filed with the IRS, with written confirmation". Fax or mail not stated | A refund policy on a separate page we did not read |
 | Globalization Guide | Fax. "fax confirmation as proof" | – |
-| Laramie Ledger Tax | Mail or fax. Submission confirmed, return archived | "We do not promise refunds" |
+| Laramie Ledger Tax | Mail or fax. Submission confirmed, return archived | – |
 | Nonresident Tax | Fax. Copies of every form and a record of the submission | Corrects its own form errors at no charge; drafts the reply to an IRS notice about its filing at no charge |
 | US LLC Filings | IRS filing and a confirmation. Fax or mail not stated | Refiles at no extra cost if the IRS rejects the filing for its preparation error |
 | ExpressFormations (bundle) | Certified mail. Filing confirmation tracking | – |
