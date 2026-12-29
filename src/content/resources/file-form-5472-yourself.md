@@ -63,6 +63,8 @@ Our [transactions checker](/tools/form-5472-reportable-transactions/) helps you 
 
 The instructions say: "File a separate Form 5472 for each foreign or U.S. person who is a related party with which the reporting corporation had a reportable transaction." If you had dealings with yourself and with another company you own, that is two forms.
 
+For every part and line, with a filled-in example, see our [Form 5472 instructions, box by box](/resources/form-5472-instructions/).
+
 Part I describes the LLC. The instructions say this for these lines:
 
 | Part I line | What the instructions say |

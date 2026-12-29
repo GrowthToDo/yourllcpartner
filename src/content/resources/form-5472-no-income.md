@@ -58,6 +58,7 @@ Our free [check for whether you need to file](/tools/do-i-need-to-file/) asks se
 ## If you do have to file
 
 - **What to send.** Form 5472 goes attached to a [pro forma Form 1120](/resources/pro-forma-1120/).
+- **How to fill it in.** Use our [box-by-box Form 5472 instructions](/resources/form-5472-instructions/).
 - **When.** For tax year 2026, the due date is 15 April 2027.
 - **How.** By fax or mail only. The instructions say, "If you are a foreign-owned U.S. DE, you cannot file Form 5472 electronically."
 - **More time.** You can file [Form 7004](/resources/form-5472-deadline-extension/) by the regular due date to get an extension.
