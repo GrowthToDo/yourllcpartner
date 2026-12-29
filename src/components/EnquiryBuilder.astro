@@ -16,7 +16,7 @@ const STATES = ['Delaware', 'Wyoming', 'New Mexico', 'Florida', 'Texas', 'Anothe
 ---
 <form class="enq tool" id="enquiry" data-wa={WA_NUMBER} data-email={EMAIL} data-one={one} data-many={many} novalidate>
   <h2 class="h3">{heading}</h2>
-  <p class="enq-sub">Answer six short questions. You read the message, then send it yourself. This page does not save or send your answers.</p>
+  <p class="enq-sub">Answer what you can. You read the message, then send it yourself. This page does not save or send your answers.</p>
   <div class="enq-grid">
     <label for="enq-country">Where do you live?
       <input id="enq-country" name="country" type="text" autocomplete="country-name" maxlength="60" placeholder="For example, Canada">
@@ -87,10 +87,10 @@ const STATES = ['Delaware', 'Wyoming', 'New Mexico', 'Florida', 'Texas', 'Anothe
     };
     const track = (name: string, params?: object) => (window as any).gtag?.('event', name, params);
     let started = false;
-    // Count that the form was used. The answers are never sent to analytics.
+    // Count that the form was used, and that WhatsApp or email was opened (not that a message was sent). The answers are never sent to analytics.
     f.addEventListener('input', () => { if (!started) { started = true; track('enquiry_start'); } render(); });
     f.addEventListener('submit', (e) => e.preventDefault());
-    [wa, mail].forEach((a) => a.addEventListener('click', () => track('enquiry_send', { method: a.dataset.send })));
+    [wa, mail].forEach((a) => a.addEventListener('click', () => track('enquiry_open', { method: a.dataset.send })));
     render();
   }
 </script>

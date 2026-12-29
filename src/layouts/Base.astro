@@ -76,6 +76,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <Consent />
   <Header />
   <main id="main">
     {trail && (
@@ -86,7 +87,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <slot />
   </main>
   <Footer />
-  <Consent />
   {chat && <Chat />}
   <script>import '../scripts/contact-source';</script>
 </body>

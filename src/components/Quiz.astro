@@ -33,9 +33,10 @@ const price = (OFFER_ON && s.offer ? `${s.offer} launch price for the first 27 L
     if (a[0] === 'n') return 'owners';
     if (a[1] === 'y') return 'usperson';
     if (a[6] === 'y') return 'notice';
-    if (a[5] === 'y') return 'late';
+    // Cases we do not take come before 'late', which invites the 2026 filing.
     if (a[2] === 'y') return 'corp';
     if (a[3] === 'y') return 'usoffice';
+    if (a[5] === 'y') return 'late';
     if (a[2] === 'u' || a[4] !== 'y' || a[5] === 'u') return 'ask';
     return 'likely';
   };

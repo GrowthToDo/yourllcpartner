@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Quiz from '../../components/Quiz.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
 import { S, CHECKED } from '../../data/sources';
 const description = 'Do you need to file Form 5472? Seven questions for non-US owners of US LLCs, with the reason behind each. Free, answers stay in your browser.';
 const schema = [{
@@ -43,5 +44,5 @@ const schema = [{
     </div>
     <SourceNote checked={CHECKED} links={[S.i5472, ['26 U.S.C. 6038A (Cornell LII copy)', 'https://www.law.cornell.edu/uscode/text/26/6038A']]} />
   </div>
-  <CtaBand title="Ready for the 2026 filing?" />
+  <CtaBand title="Ready for the 2026 filing?" text="Tell Gautham about your LLC. He replies within two working days and says whether your case fits." primary={['Message us on WhatsApp', waLink('I would like to ask about my 2026 Form 5472 filing.')]} secondary={['See prices', '/pricing/']} />
 </Base>
