@@ -7,13 +7,20 @@ import releaseGate from './src/plugins/release-gate.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // lastmod for guides = the frontmatter `updated` date (the date official sources were last checked).
-// Other pages get no lastmod: no honest per-page date exists for them.
+// Other pages: the date in `changed` below. Move a date only when the page's own content really changes.
 const lastmod = new Map();
 for (const f of readdirSync('./src/content/resources')) {
   if (!f.endsWith('.md')) continue;
   const m = readFileSync(`./src/content/resources/${f}`, 'utf8').match(/^updated:\s*"?(\d{4}-\d{2}-\d{2})/m);
   if (m) lastmod.set(`https://yourllcpartner.com/resources/${f.replace(/\.md$/, '')}/`, m[1]);
 }
+const changed = {
+  '2026-12-29': [
+    'services/form-5472-filing', 'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'about/team', 'privacy', 'compare',
+    'tools/do-i-need-to-file', 'tools/form-5472-reportable-transactions', 'tools/llc-tax-deadlines', 'tools/irs-exchange-rates',
+  ],
+};
+for (const [date, pages] of Object.entries(changed)) for (const page of pages) lastmod.set(`https://yourllcpartner.com/${page}/`, date);
 
 export default defineConfig({
   site: 'https://yourllcpartner.com',

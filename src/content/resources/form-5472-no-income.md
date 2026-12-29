@@ -2,7 +2,7 @@
 title: "Form 5472 With No Income: Do You Still File?"
 description: "Form 5472 with no income: you may still have to file. The IRS test is a reportable transaction, such as money you put in or took out in 2026. See the exact rule."
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-29
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
