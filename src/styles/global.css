@@ -214,6 +214,8 @@ li span,dd span,td span,p span{text-wrap:pretty}
 /* D-35: facts tables keep a readable line length */
 .table.facts{max-width:880px}
 .table.facts th{width:190px}
+/* phones: label above value, so dates and terms are not cut off at the right edge */
+@media(max-width:600px){.table.facts table{min-width:0}.table.facts :is(tbody,tr,th,td){display:block;width:auto}.table.facts tr{border-bottom:1px solid var(--line);padding:12px 0}.table.facts :is(th,td){border:0;padding:0 12px}.table.facts td{margin-top:4px}}
 @media (max-width:860px){.grid.cols-2{grid-template-columns:minmax(0,1fr)}}
 /* design review 2026-12-19, D-60 (guides branch): on phones the breadcrumb drops its last item
    (the page title, which the H1 repeats) when the trail has 3 or more items */

@@ -29,7 +29,8 @@ const schema = [
   {
     '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: abs(path),
     provider: { '@id': abs('/#org') },
-    offers: { '@type': 'Offer', price: shownPrice, priceCurrency: 'USD', ...(OFFER_ON && s.offer && { priceValidUntil: '2027-03-15' }) },
+    // "From" prices are published as a minimum, not as the fixed price.
+    offers: { '@type': 'Offer', ...(s.flat ? { price: shownPrice } : { priceSpecification: { '@type': 'PriceSpecification', minPrice: shownPrice, priceCurrency: 'USD' } }), priceCurrency: 'USD', ...(OFFER_ON && s.offer && { priceValidUntil: '2027-03-15' }) },
   },
   { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
@@ -74,7 +75,7 @@ import TalkTo from '../../components/TalkTo.astro';
       <div class={s.countries ? undefined : 'needs-solo'}>
         <h2>What we need from you</h2>
         <ol class="need">{s.needs.map((i) => <li>{i}</li>)}</ol>
-        <div class="notice warn">Send documents only after we agree the work. We tell you how to send them safely.</div>
+        <div class="notice warn">Send documents only after we agree the work. We tell you how to send them safely. <a href="/security/">How we handle your documents</a>.</div>
       </div>
       {s.countries ? (
         <div class="card">
