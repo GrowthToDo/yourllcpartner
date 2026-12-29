@@ -49,6 +49,8 @@ import TalkTo from '../components/TalkTo.astro';
         </li>
       </ul>
       <div class="notice late"><strong>Multi-member documents late?</strong> If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.</div>
+      <h2 class="when-pay">When do I pay?</h2>
+      <p class="lead">You pay the full fee before we prepare your forms. Where a price says "From", we tell you your exact price before you pay. If we end the work because we cannot take your case, we refund the fee you paid.</p>
     </div>
   </section>
   <CtaBand
@@ -68,6 +70,7 @@ import TalkTo from '../components/TalkTo.astro';
   .promise dd { font: 600 20px var(--serif); color: var(--navy); text-align: right; white-space: nowrap; }
   .promise li > p:last-child { color: var(--ink); font-size: 15px; }
   .late { max-width: 960px; }
+  .when-pay { margin-top: 48px; }
   @media (max-width: 860px) { .promise { grid-template-columns: minmax(0, 1fr); } }
   .card-act { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .card-act .btn { align-self: stretch; text-align: center; justify-content: center; }

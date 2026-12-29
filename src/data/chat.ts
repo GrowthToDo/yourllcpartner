@@ -144,7 +144,7 @@ A.OFFER = {
 };
 A.PAY = {
   title: 'Payment and refund',
-  text: `You get the price and terms in writing before you pay. For payment options, message us.
+  text: `You pay the full fee before we prepare your forms. Where a price says "From", we tell you your exact price before you pay. For payment options, message us.
 **Date promise and refund:**
 - Single-member LLC (Form 5472 and related services): send complete documents by 1 April 2027 and we file by the IRS due date, 15 April 2027. Send them earlier and we file earlier.
 - LLC with two or more owners (Form 1065): send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier.
