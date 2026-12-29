@@ -1,9 +1,9 @@
 ---
 title: "Form 5472 deadline and how to extend it with Form 7004"
 metaTitle: "Form 5472 Deadline 2027 and Extension With Form 7004"
-description: "Form 5472 for 2026 is due 15 April 2027. Form 7004, sent by that date, generally adds six months. How to ask, what it does not extend, and the proof to keep."
+description: "Form 5472 for 2026 is due 15 April 2027. Form 7004, sent by that date, generally adds six months. Form 7004 line by line, where to send it, and the proof to keep."
 published: 2026-12-12
-updated: 2026-12-23
+updated: 2026-12-29
 author: "sathyanand"
 service: { name: "Form 7004 extension", href: "/services/form-7004-extension/" }
 sources:
@@ -45,9 +45,29 @@ Steps:
 
 Form 7004 (rev. December 2025) lists a two-digit code for each return. Form 1120 is code 12. Form 1065 is code 09. The Form 5472 instructions say: "Because the Form 5472 of a DE must be attached to a pro forma Form 1120, the code for Form 1120 should be entered on Form 7004, Part I, line 1."
 
-### Part II: what to complete
+### Form 7004 line by line for a foreign-owned single-member LLC
 
-Line 5a asks for the calendar year or the tax year dates. Lines 6 to 8 ask for tax figures. The IRS instructions for a foreign-owned DE do not say what to enter there, so we do not give figures. If you are unsure, ask a US CPA or EA before you send.
+This table follows Form 7004 (rev. December 2025) and its instructions. Where the IRS does not name an LLC like yours, the table says so.
+
+| Line | What to enter |
+|---|---|
+| Top margin | "Foreign-owned U.S. DE" |
+| Name | The LLC's name, as the IRS has it. The instructions warn that if the name does not match the IRS database, or the number is wrong, "you will not have a valid extension" |
+| Identifying number | The LLC's EIN |
+| Address | The LLC's address. For an address outside the US, do not abbreviate the country name |
+| Part I, line 1 | 12, the code for Form 1120 |
+| Line 2 | For a foreign corporation with no US office. An LLC formed in a US state is not a foreign corporation, so leave it empty (our reading) |
+| Line 3 | For the parent of a group that files one consolidated return. Leave it empty |
+| Line 4 | For entities that already get more time under Regulations section 1.6081-5. The IRS text does not say whether this covers a foreign-owned DE. Do not rely on it without a US CPA or EA |
+| Line 5a | Calendar year 2026, or the dates of your tax year |
+| Line 5b | Only if the tax year is shorter than 12 months. The boxes include "Initial return" and "Final return" |
+| Line 6, tentative total tax | "If you expect this amount to be zero, enter -0-." |
+| Line 7, payments and credits | Total payments and refundable credits for the year |
+| Line 8, balance due | Line 6 minus line 7 |
+
+The instructions for lines 6 to 8 are written for every filer. They do not mention a pro forma Form 1120. If you expect any US tax, ask a US CPA or EA before you send the form.
+
+If the LLC formed in 2026, look at line 5b. If it closed in 2026, check the due date first, because it may be earlier than 15 April 2027.
 
 ## Where to send Form 7004
 
@@ -72,7 +92,7 @@ Keep the fax transmission report or the mailing receipt. It shows when you sent 
 
 ## Form 7004 for a multi-member LLC
 
-A multi-member LLC files Form 1065, not Form 5472. On Form 7004 the Form 1065 code is 09. The due date is 15 March 2027, so Form 7004 goes in by then. See [Form 1065 for a US LLC with foreign partners](/resources/form-1065-foreign-partners/) and the [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/).
+A multi-member LLC files Form 1065, not Form 5472. On Form 7004 the Form 1065 code is 09. Form 8804 has its own code, 31, and needs its own Form 7004. The due date is 15 March 2027, so Form 7004 goes in by then. See [Form 1065 for a US LLC with foreign partners](/resources/form-1065-foreign-partners/) and the [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/).
 
 ## Example: Form 7004 for a calendar 2026 LLC
 
@@ -120,4 +140,4 @@ First check whether you must file at all. [Form 5472 with no income](/resources/
 
 ## How we checked
 
-We read the IRS pages and form in the sources list on 23 December 2026. Quotes are word for word. We did not file a test Form 7004. Dates in the table marked "generally" are our calculation. The 2026 Form 1120 instructions are not out, so Form 1120 quotes come from the 2025 edition. Spot an error? Tell us.
+We read the IRS pages and form in the sources list on 23 December 2026, and Form 7004 and its instructions again on 29 December 2026. Quotes are word for word. We did not file a test Form 7004. Dates in the table marked "generally" are our calculation. The 2026 Form 1120 instructions are not out, so Form 1120 quotes come from the 2025 edition. Spot an error? Tell us.
