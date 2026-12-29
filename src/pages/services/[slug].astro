@@ -4,6 +4,7 @@ import Faq from '../../components/Faq.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Price from '../../components/Price.astro';
+import EnquiryBuilder from '../../components/EnquiryBuilder.astro';
 import { OFFER_ON, OFFER_TERMS, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, EMAIL, waLink } from '../../config';
 import { services, type Service } from '../../data/services';
 import { CHECKED } from '../../data/sources';
@@ -106,6 +107,9 @@ import TalkTo from '../../components/TalkTo.astro';
       {s.related.length > 0 && <ul class="rel-cards">{s.related.map(([t, h]) => <li><a href={h}><span class="rt">{t}</span></a></li>)}</ul>}
       <SourceNote checked={s.checked ?? CHECKED} links={s.sources} />
     </div>
+  </section>
+  <section id="ask">
+    <div class="wrap"><EnquiryBuilder need={s.slug === 'form-7004-extension' ? 'More time to file' : 'My 2026 filing'} heading="Ask about your filing" /></div>
   </section>
   <CtaBand
     title="Questions about your LLC’s filing?"
