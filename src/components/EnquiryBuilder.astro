@@ -1,0 +1,111 @@
+---
+// Writes a first message for the visitor to send from their own WhatsApp or email.
+// Nothing is stored or sent by this page. Prices come from services.ts and config.ts.
+import { EMAIL, OFFER_ON, WA_NUMBER } from '../config';
+import { services } from '../data/services';
+interface Props { need?: string; heading?: string }
+const { need = '', heading = 'Let us write the message for you' } = Astro.props;
+const f5472 = services.find((s) => s.slug === 'form-5472-filing')!;
+const f1065 = services.find((s) => s.slug === 'form-1065-filing')!;
+const one = OFFER_ON && f5472.offer
+  ? `Form 5472 filing: ${f5472.offer} launch price for the first 27 LLCs, then ${f5472.price}. ${f5472.cardNote}`
+  : `Form 5472 filing: ${f5472.price}. ${f5472.cardNote}`;
+const many = `Form 1065 filing: from ${f1065.price}. We confirm that your case fits first.`;
+const NEEDS = ['My 2026 filing', 'More time to file', 'I am not sure what I need'];
+const STATES = ['Delaware', 'Wyoming', 'New Mexico', 'Florida', 'Texas', 'Another state', 'Not sure'];
+---
+<form class="enq tool" id="enquiry" data-wa={WA_NUMBER} data-email={EMAIL} data-one={one} data-many={many} novalidate>
+  <h2 class="h3">{heading}</h2>
+  <p class="enq-sub">Answer six short questions. You read the message, then send it yourself. This page does not save or send your answers.</p>
+  <div class="enq-grid">
+    <label for="enq-country">Where do you live?
+      <input id="enq-country" name="country" type="text" autocomplete="country-name" maxlength="60" placeholder="For example, Canada">
+    </label>
+    <label for="enq-state">Which state is the LLC in?
+      <select id="enq-state" name="state"><option value="">Choose</option>{STATES.map((s) => <option>{s}</option>)}</select>
+    </label>
+    <label for="enq-owners">How many owners does the LLC have?
+      <select id="enq-owners" name="owners"><option value="">Choose</option><option value="one">One</option><option value="many">Two or more</option></select>
+    </label>
+    <label for="enq-formed">When was it formed?
+      <select id="enq-formed" name="formed"><option value="">Choose</option><option>Before 2026</option><option>In 2026</option><option>In 2027</option></select>
+    </label>
+    <label for="enq-need">What do you need?
+      <select id="enq-need" name="need">{NEEDS.map((n) => <option selected={n === need}>{n}</option>)}</select>
+    </label>
+    <label for="enq-past">Any IRS letter, or an earlier year not filed?
+      <select id="enq-past" name="past"><option value="">Choose</option><option value="no">No</option><option value="letter">Yes, an IRS letter</option><option value="late">Yes, an earlier year was due and not filed</option><option value="unsure">Not sure</option></select>
+    </label>
+  </div>
+  <div class="enq-live" aria-live="polite">
+    <p class="enq-price" hidden></p>
+    <p class="notice warn enq-note" hidden></p>
+  </div>
+  <div class="enq-out">
+    <p class="enq-label">Your message</p>
+    <p class="enq-msg"></p>
+    <div class="actions"><a class="btn" data-send="whatsapp" href={`https://wa.me/${WA_NUMBER}`}>Open in WhatsApp</a><a data-send="email" href={`mailto:${EMAIL}`}>Open in email</a></div>
+    <p class="micro">Gautham replies within two working days. Do not add documents, passport details or ID numbers.</p>
+  </div>
+  <noscript><p>This form needs JavaScript. Email us at {EMAIL}.</p></noscript>
+</form>
+<script>
+  const f = document.querySelector<HTMLFormElement>('#enquiry');
+  if (f) {
+    const $ = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const price = $('.enq-price'), note = $('.enq-note'), out = $('.enq-out'), msg = $('.enq-msg');
+    const wa = $<HTMLAnchorElement>('[data-send="whatsapp"]'), mail = $<HTMLAnchorElement>('[data-send="email"]');
+    const NOTE: Record<string, string> = {
+      letter: 'We do not handle IRS letters or penalties. See a CPA or EA soon, because letters can carry deadlines.',
+      late: 'We file for tax year 2026 only. A US CPA or EA handles the earlier years. You can still ask us about your 2026 filing.',
+      in2027: 'An LLC formed in 2027 has no 2026 filing. Its first filing year is 2027.',
+    };
+    const show = (el: HTMLElement, text: string) => { if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
+    const text = () => {
+      const place = v('country'), owners = v('owners'), state = v('state'), formed = v('formed'), past = v('past');
+      const lines = [
+        `Hi Gautham, I own a US LLC${place ? ` and live in ${place}` : ''}.`,
+        owners && `Owners: ${owners === 'one' ? 'one' : 'two or more'}`,
+        state && `State: ${state}`,
+        formed && `Formed: ${formed.replace(/^In /, '').toLowerCase()}`,
+        `I need: ${v('need').replace(/^My /, 'my ').replace(/^More /, 'more ')}`,
+        past && `IRS letter or missed year: ${{ no: 'no', late: 'an earlier year was not filed', unsure: 'not sure', letter: 'IRS letter' }[past]}`,
+        'What do you need from me to start?',
+      ];
+      return lines.filter(Boolean).join('\n');
+    };
+    const render = () => {
+      const owners = v('owners'), past = v('past'), blocked = past === 'letter' || v('formed') === 'In 2027';
+      show(price, blocked ? '' : owners === 'one' ? f.dataset.one! : owners === 'many' ? f.dataset.many! : '');
+      show(note, past === 'letter' ? NOTE.letter : v('formed') === 'In 2027' ? NOTE.in2027 : NOTE[past] ?? '');
+      out.hidden = blocked;
+      const t = text();
+      msg.textContent = t;
+      wa.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(t)}`;
+      mail.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('My US LLC filing')}&body=${encodeURIComponent(t)}`;
+    };
+    const track = (name: string, params?: object) => (window as any).gtag?.('event', name, params);
+    let started = false;
+    // Count that the form was used. The answers are never sent to analytics.
+    f.addEventListener('input', () => { if (!started) { started = true; track('enquiry_start'); } render(); });
+    f.addEventListener('submit', (e) => e.preventDefault());
+    [wa, mail].forEach((a) => a.addEventListener('click', () => track('enquiry_send', { method: a.dataset.send })));
+    render();
+  }
+</script>
+<style>
+  .enq { max-width: 760px; }
+  .enq h2 { margin: 0; }
+  .enq-sub { margin-top: 8px; font-size: 15px; color: var(--slate); }
+  .enq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; margin-top: 20px; align-items: end; }
+  .enq label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; color: var(--navy); }
+  .enq input, .enq select { width: 100%; min-height: 48px; font: 500 16px var(--sans); color: var(--ink); background: #fff; border: 1px solid #9aa6b8; border-radius: 10px; padding: 10px 14px; }
+  .enq-price { margin-top: 20px; font-weight: 700; color: var(--navy); }
+  .enq-note { margin-top: 16px; }
+  .enq-out { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .enq-label { margin: 0; font-weight: 700; font-size: 15px; color: var(--navy); }
+  .enq-msg { margin-top: 8px; padding: 14px 16px; background: var(--mist); border-radius: 10px; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; color: var(--ink); max-width: none; }
+  .enq .actions { margin-top: 16px; }
+  @media (max-width: 600px) { .enq-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

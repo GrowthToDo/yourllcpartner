@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
 import TalkTo from '../components/TalkTo.astro';
+import EnquiryBuilder from '../components/EnquiryBuilder.astro';
 import { EMAIL, WA_DISPLAY, waLink } from '../config';
 // Steps copied from the home page "Four steps" section. Design review D-33.
 const steps: [string, string][] = [
@@ -29,6 +30,7 @@ const steps: [string, string][] = [
       <ol class="next">{steps.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
     </div>
   </div>
+  <div class="wrap ask"><EnquiryBuilder /></div>
   <div class="wrap later">
     <div class="later-in">
       <p>Not ready to talk? Leave your email and we will write to you.</p>
@@ -52,6 +54,8 @@ const steps: [string, string][] = [
   .next li::before { content: counter(n); position: absolute; left: 0; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/26px var(--sans); text-align: center; }
   .next strong { color: var(--navy); font-size: 16px; }
   .next span { color: var(--slate); font-size: 15px; line-height: 1.5; }
+  .ask { padding-bottom: 56px; }
+  .ask :global(.enq) { margin-top: 0; }
   .later { padding-bottom: 72px; }
   .later-in { border-top: 1px solid var(--line); padding-top: 40px; }
   .later p { font-weight: 700; color: var(--navy); }
