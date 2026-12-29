@@ -42,7 +42,7 @@ The IRS instructions say: "A reportable transaction is: Any type of transaction 
 | Part of the form | What goes there | How you report it |
 |---|---|---|
 | Part IV | Money-only dealings with a related party outside the US: sales, rent, services, loans, interest | Amounts on numbered lines (lines 9 to 22 received, 23 to 36 paid) |
-| Part V | For a foreign-owned DE, other transactions such as contributions and distributions | A check box and an attached statement. No dollar lines |
+| Part V | For a foreign-owned DE, other transactions such as contributions and distributions | A check box and an attached statement. No dollar lines in Part V, but the amounts count in the totals on lines 1f and 1h |
 | Part VI | Dealings that are not money-only, or are below full value | A check box and an attached schedule |
 
 An amount owed but not yet paid can count. The instructions say: "When completing Part IV or Part VI, the terms 'paid' and 'received' include accrued payments and accrued receipts."
@@ -138,7 +138,7 @@ The IRS lists an exception from filing for a foreign-owned DE with no reportable
 A small amount still gets listed; a shortcut changes only how you write it. The instructions say: "If any actual amount in a transaction or a series of transactions between a foreign related party and the reporting corporation does not exceed a total of $50,000, the amount may be reported as '$50,000 or less.'"
 
 - It is not an exception from filing. A $400 transaction is still reportable.
-- The sentence sits under the Part IV instructions. We found no IRS text that says whether it also covers Part V amounts. Part V has no dollar lines anyway.
+- The sentence sits under the Part IV instructions. We found no IRS text that says whether it also covers Part V amounts. Part V has no dollar lines of its own, but its amounts count in the totals on lines 1f and 1h.
 - We found no minimum dollar amount for listing a transaction in the sources we read.
 
 You may also read about "small corporation" and "de minimis" record-keeping rules, with figures of $5,000,000 and $10,000,000. They do not apply to your LLC. Both rules exclude "an entity that is a reporting corporation as a result of being treated as a corporation under § 301.7701-2(c)(2)(vi)", which is the foreign-owned disregarded LLC.
@@ -173,7 +173,7 @@ You may not need us if:
 
 ### Is a capital contribution a reportable transaction on Form 5472?
 
-Yes, for a foreign-owned DE. The IRS instructions for Part V name "contributions to, and distributions from, the entity". It goes in Part V with an attached statement, not on a dollar line.
+Yes, for a foreign-owned DE. The IRS instructions for Part V name "contributions to, and distributions from, the entity". It goes in Part V with an attached statement. Its amount also counts in the total on line 1f.
 
 ### Does an expense I paid for my LLC count?
 

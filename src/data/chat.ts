@@ -110,7 +110,7 @@ For calendar tax year 2026, Form 1065 is due 15 March 2027.`,
 A.NR1040 = {
   service: true, title: 'Personal return (1040-NR)',
   text: `Some LLC owners must also file a personal US return, **Form 1040-NR**. Not every owner does: it depends on your US-source income and whether you are engaged in a US trade or business. Ask us whether your case fits.
-For tax year 2026 it is due 15 April 2027 if you had US wages or have a US office, otherwise 15 June 2027.`,
+For tax year 2026 it is due 15 April 2027 if you had wages with US tax withheld, otherwise 15 June 2027. If you have a US office, use 15 April.`,
   keywords: ['!1040', '1040-nr', '1040nr', '1040 nr', '!personal return', '!nonresident alien', '!individual tax return', 'personal tax return', 'personal us tax return', 'personal us return', 'personal us tax', 'personal tax', 'personal us return', 'personally', 'myself file', 'individual return', 'individual tax', 'nonresident return', 'non resident return', 'my own return', 'owner return', '4868'],
   cta: [wa('Ask on WhatsApp', "Hi, do I need to file Form 1040-NR as an LLC owner?"), { label: 'Read the 1040-NR guide', href: '/resources/form-1040-nr-llc-owner/' }],
   chips: [{ label: 'Form 5472 filing', go: 'F5472' }, { label: 'Talk to a person', go: 'HUMAN' }],
@@ -172,7 +172,7 @@ A.DEADLINE = {
   text: `For calendar tax year 2026:
 - Form 5472 with pro forma 1120: 15 April 2027
 - Form 1065: 15 March 2027
-- Form 1040-NR: 15 April 2027 with US wages or a US office, otherwise 15 June 2027
+- Form 1040-NR: 15 April 2027 with wages subject to US withholding (use this date too if you have a US office), otherwise 15 June 2027
 A Form 7004 extension must be sent by the original due date. Our deadlines page lists the IRS sources and state dates.`,
   keywords: ['!deadline', '!due date', '~due', 'before it becomes late', 'how many days do i have', 'date to file', 'cutoff for', 'last date', 'when to file', 'when do i file', 'when should i file', 'when is it', 'by when', 'what date', 'time left', 'how much time', '~april', '~march', '~june', 'tax season', 'cutoff', 'cut off', 'time limit'],
   cta: [{ label: 'See all deadlines', href: '/tools/llc-tax-deadlines/' }, ask5472],

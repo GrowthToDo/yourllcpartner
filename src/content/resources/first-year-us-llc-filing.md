@@ -132,7 +132,7 @@ For FBAR, what matters is where the account is held, not the brand or the curren
 | 15 March 2027 | Nothing federal. | Form 1065 and K-1s, or Form 7004 for more time. With US business income, Form 8804 too. |
 | 15 April 2027 | Form 5472 with pro forma 1120, or Form 7004 for more time. FBAR, if it applies. | No Form 5472. FBAR, if it applies. |
 | 1 June 2027 | Delaware tax, if formed in Delaware. | Delaware tax, if formed in Delaware. |
-| 15 June 2027 | Your own US return, if you need one and had no US wages. | Form 1065, if the books are kept outside the US. Each owner's own US return, if needed. |
+| 15 June 2027 | Your own US return, if you need one and had no wages subject to US withholding and no US office. | Form 1065, if the books are kept outside the US. Each owner's own US return, if needed. |
 | 1st day of the month you formed, in 2027 | Wyoming report, if formed in Wyoming. | Wyoming report, if formed in Wyoming. |
 
 Form 7004 gives generally six more months to file, not to pay. It must be sent by the original due date. For a one-owner LLC, write "Foreign-owned U.S. DE" across the top and fax or mail it to the same number or address as Form 5472. The full year for every form is in the [compliance calendar](/resources/us-llc-compliance-calendar/).

@@ -1,6 +1,6 @@
 ---
 title: "Form 5472 With No Income: Do You Still File?"
-description: "Form 5472 with no income: you may still have to file. The IRS test is money moving between you and your LLC in 2026. See the exact rule and a simple check."
+description: "Form 5472 with no income: you may still have to file. The IRS test is a reportable transaction, such as money you put in or took out in 2026. See the exact rule."
 published: 2026-12-17
 updated: 2026-12-17
 author: "gautham"
@@ -119,7 +119,7 @@ No. A foreign-owned LLC sends Form 5472 by fax or mail only.
 
 ### What if my LLC was open for part of 2026 only?
 
-The same test applies: did the LLC have a reportable transaction in 2026? Part V lists payments connected with formation and dissolution, so money that moved between you and the LLC to open or close it can count. If nothing moved, the exception applies.
+The same test applies: did the LLC have a reportable transaction in 2026? Part V lists payments connected with formation and dissolution, so money that moved between you and the LLC to open or close it can count. If nothing moved, the exception applies. If the LLC closed during 2026, do not rely on 15 April 2027. The IRS rule for a dissolved corporation is generally the 15th day of the 4th month after it dissolved. The IRS text does not say how that applies to an LLC like yours, so your date may be earlier. Check it now.
 
 ## Want a second pair of eyes?
 
