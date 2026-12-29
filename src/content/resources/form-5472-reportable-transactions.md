@@ -31,6 +31,8 @@ A reportable transaction on Form 5472 is a transfer between your LLC and a relat
 
 This post covers a US LLC with one owner who is not a US citizen or tax resident, and which has not chosen to be taxed as a corporation. The IRS calls it a foreign-owned US disregarded entity (DE). It files Form 5472 with a [pro forma Form 1120](/resources/pro-forma-1120/). The list matters because a [Form 5472 penalty](/resources/form-5472-penalty/) applies when a required form is not filed as the IRS asks.
 
+To see where each item goes on the form, open the [box-by-box Form 5472 instructions](/resources/form-5472-instructions/).
+
 ## The IRS definition
 
 Form 5472 has three places for transactions: Parts IV, V and VI.

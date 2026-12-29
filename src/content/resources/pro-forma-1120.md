@@ -56,7 +56,7 @@ The instructions require only the items in the table. They name no other part of
 
 ## What you attach
 
-Form 5472, one for each related party the LLC had reportable transactions with. Form 5472 goes behind the pro forma Form 1120, and the pair goes out together.
+Form 5472, one for each related party the LLC had reportable transactions with. Form 5472 goes behind the pro forma Form 1120, and the pair goes out together. Our [Form 5472 instructions](/resources/form-5472-instructions/) go through that form box by box.
 
 ## Who signs
 

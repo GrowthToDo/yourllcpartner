@@ -29,6 +29,8 @@ Each related party needs its own Form 5472. The full list, with what is not repo
 
 Form 5472 is attached to a pro forma Form 1120. On that 1120 you give only the LLC's name, address and items B and E on page one, with "Foreign-owned U.S. DE" written across the top.
 
+Filling in the form now? Follow the [Form 5472 instructions, box by box](/resources/form-5472-instructions/).
+
 ## When it is due
 
 For a calendar tax year 2026, the due date is 15 April 2027. If the owner has a US tax year, the LLC uses it.
@@ -45,6 +47,7 @@ The IRS can charge $25,000 when the form is not filed when due. A substantially 
 
 ## More on Form 5472
 
+- [Form 5472 instructions for a foreign-owned LLC, box by box](/resources/form-5472-instructions/)
 - [Form 5472 with no income: do you still file?](/resources/form-5472-no-income/)
 - [Form 5472 reportable transactions: what counts](/resources/form-5472-reportable-transactions/)
 - [What goes on the pro forma 1120](/resources/pro-forma-1120/)
