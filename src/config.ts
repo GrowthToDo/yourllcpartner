@@ -16,7 +16,7 @@ export const waLink = (text: string) =>
 export const OFFER_ON: boolean = true;
 export const OFFER_HEADLINE = '2027 New Year offer: launch prices for the first 27 LLCs.';
 export const OFFER_TERMS =
-  'An LLC gets one of the 27 places when you accept our written quote. That place covers all its offer-price filings. The offer ends when the places are taken, or on 15 March 2027.';
+  'An LLC gets one of the 27 places when you pay for your filing. That place covers all its offer-price filings. The offer ends when the places are taken, or on 15 March 2027.';
 
 // Google Analytics 4 measurement ID, for example G-XXXXXXXXXX. Empty = no analytics and no banner.
 export const GA_ID: string = 'G-CHS7GKFG7D';

@@ -87,7 +87,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'].m
       </div>
       <p><strong>Does the UAE tax your US LLC?</strong> It can. We found no official UAE text that names a US LLC, so ask a UAE adviser. If Corporate Tax applies to you or to the LLC, the last day to register may be <strong>31 March 2027</strong>. In some cases it is earlier. <a href="#dates">See the UAE dates</a>.</p>
       <p>We do the US side only: we prepare both forms, you approve them, then we fax them to the IRS. We file nothing in the UAE. Nothing on this page is tax advice for the UAE or the US.</p>
-      <p>{OFFER_ON ? <Fragment><strong>Price: {PO}</strong> for the first 27 LLCs to accept our quote, until 15 March 2027 at the latest. After that, {P}.</Fragment> : <Fragment><strong>Price: {P}</strong> for one Form 5472.</Fragment>} Loans, imports or payments with your other companies start at {PX}. <a href="#price">See the price and terms</a>.</p>
+      <p>{OFFER_ON ? <Fragment><strong>Price: {PO}</strong> for the first 27 LLCs to book and pay, until 15 March 2027 at the latest. After that, {P}.</Fragment> : <Fragment><strong>Price: {P}</strong> for one Form 5472.</Fragment>} Loans, imports or payments with your other companies start at {PX}. <a href="#price">See the price and terms</a>.</p>
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#adviser-questions">Questions for your adviser</a></div>
       <p class="micro">Gautham replies within two working days.</p>
       <p class="ctry-two"><strong>This page is for you</strong> if you hold the LLC in your own name and are not a US citizen, green card holder or US resident. <strong>More than one owner, or married?</strong> Your form and date may be different. <a href="#two-owners">Check your case</a>. <strong>Indian citizen living in the UAE?</strong> Read <a href="#faq-india">this answer first</a>.</p>
@@ -209,7 +209,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'].m
         <div>
           <p><strong><a href="/services/form-5472-filing/">Form 5472</a></strong> reports dealings between the LLC and its owner, or anyone related to the owner. It travels with a <strong>pro forma Form 1120</strong>, which is mostly a blank cover page. An LLC like yours cannot e-file the pair. It goes by fax or mail.</p>
           <p>A normal customer who pays the LLC does not go on this list. A customer related to you does.</p>
-          <p><strong>Do you also control a UAE company?</strong> It is related to you. So are your spouse, parents, children, brothers and sisters. If any of them pays the LLC, or the LLC pays them, tell us. Tell us about companies you own only part of, too. Each related person or company needs its own Form 5472, so this can change your quote.</p>
+          <p><strong>Do you also control a UAE company?</strong> It is related to you. So are your spouse, parents, children, brothers and sisters. If any of them pays the LLC, or the LLC pays them, tell us. Tell us about companies you own only part of, too. Each related person or company needs its own Form 5472, so this can change your price.</p>
           <p>Not sure about an item? Try our free <a href="/tools/form-5472-reportable-transactions/">transaction checker</a>. The form is in US dollars, so use our <a href="/tools/irs-exchange-rates/">exchange rate tool</a> for dirhams. The <a href="/services/form-5472-filing/">Form 5472 page</a> has the full list.</p>
         </div>
         <div class="card cpa-count">
@@ -261,7 +261,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'].m
       <h2>Our price, and the five steps to a filed form</h2>
       <div class="cpa-prices">
         {OFFER_ON && (
-        <div class="card cpa-p cpa-p-hi"><p class="tag">On the offer</p><p class="price">{PO}</p><p>One owner. For the first 27 LLCs to accept our quote, until 15 March 2027 at the latest.</p></div>
+        <div class="card cpa-p cpa-p-hi"><p class="tag">On the offer</p><p class="price">{PO}</p><p>One owner. For the first 27 LLCs to book and pay, until 15 March 2027 at the latest.</p></div>
         )}
         <div class="card cpa-p"><p class="tag">{OFFER_ON ? 'After that' : 'Form 5472'}</p><p class="price">{P}</p><p>{OFFER_ON ? 'One owner. The same work, once the offer ends.' : 'One owner. When your only dealings with the LLC are money in and money out.'}</p></div>
         <div class="card cpa-p"><p class="tag">More to report</p><p class="price">from {PX}</p><p>One owner, with loans, imports, or payments between the LLC and other companies you own.</p></div>

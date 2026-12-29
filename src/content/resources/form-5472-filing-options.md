@@ -155,7 +155,7 @@ Some formation companies sell the filing inside a yearly package next to other s
 
 We prepare Form 5472 and the pro forma 1120 for a single-member LLC, and a person checks your bank statements for reportable items. You check and approve the forms. We fax them to the IRS and send you the fax transmission report.
 
-Our price is $149 for the first 27 LLCs to accept our quote, until 15 March 2027. After that it is $249, from $349 when the LLC has loans, payments with your other companies, or imports. Current terms are on the [pricing page](/pricing/).
+Our price is $149 for the first 27 LLCs to book and pay, until 15 March 2027. After that it is $249, from $349 when the LLC has loans, payments with your other companies, or imports. Current terms are on the [pricing page](/pricing/).
 
 Your Form 5472 preparer is based in India, holds a PTIN and signs the return as paid preparer. We do not represent you before the IRS, and we do not take missed years or penalty notices. [How we review a filing](/how-we-review/) lists our checks.
 

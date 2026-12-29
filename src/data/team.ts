@@ -11,7 +11,7 @@ export const people: Person[] = [
     photo: '/images/gautham-192.jpg',
     linkedin: 'https://www.linkedin.com/in/mindcharting/',
     x: 'mindcharting',
-    bio: 'Gautham is who you talk to on WhatsApp and email. He explains each step, quotes the price and tells you when your case needs a CPA or EA instead of us.',
+    bio: 'Gautham is who you talk to on WhatsApp and email. He explains each step, confirms the price and tells you when your case needs a CPA or EA instead of us.',
   },
   {
     key: 'sathyanand',
