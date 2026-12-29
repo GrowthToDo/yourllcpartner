@@ -121,7 +121,7 @@ They are needed when the LLC has gross income tied to a US trade or business tha
 
 Form 8804 reports the partnership's withholding, and Form 8805 shows each foreign partner's part. Both are filed separately from Form 1065, generally by 15 March 2027. All four withholding instalment dates for 2026 have passed, so ask now if this may apply.
 
-With no such income, the forms may not apply. That is our reading, so check it with a US tax professional. These forms are not part of our Form 1065 service. See [Forms 8804 and 8805](/resources/forms-8804-8805/).
+With no such income, the forms may not apply. That is our reading, so check it with a US tax professional. If your case fits, our Form 1065 price includes both forms. See [Forms 8804 and 8805](/resources/forms-8804-8805/).
 
 ## Do You Have to File If the LLC Did Nothing?
 
@@ -139,7 +139,7 @@ We file Form 1065 and a K-1 for each partner for simple multi-member LLCs, from 
 
 Send complete documents by 1 March 2027 and we file by 15 March 2027, or we refund our fee. The refund does not cover IRS penalties. If documents arrive later, we file Form 7004 by 15 March 2027, with no refund promise.
 
-We do not cover foreign-partner withholding, treaty positions or earlier years that were not filed. See our [Form 1065 service page](/services/form-1065-filing/), or [compare multi-member LLC filing services](/resources/multi-member-llc-tax-filing-services/).
+We do not cover treaty positions, a partner's own Form 1040-NR or earlier years that were not filed. See our [Form 1065 service page](/services/form-1065-filing/), or [compare multi-member LLC filing services](/resources/multi-member-llc-tax-filing-services/).
 
 <p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20our%20US%20LLC%20has%20partners%20outside%20the%20US%20and%20needs%20Form%201065%20for%202026.%20What%20do%20you%20need%20from%20me%20to%20start%3F">Message Gautham on WhatsApp</a></p>
 

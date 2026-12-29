@@ -156,9 +156,9 @@ const allServices: Service[] = [
       ['We prepare, you approve', 'Our team prepares Form 1065 and a K-1 for each partner. You approve before we file.'],
     ],
     needs: ['Your LLC’s name, US address and EIN', 'Each partner’s name, home address and share', 'The LLC’s bank statements for 2026'],
-    forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
-    included: ['Form 1065 and a Schedule K-1 for each partner', 'Prepared by our team', 'Your review before filing'],
-    notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
+    forWho: ['A multi-member LLC taxed as a partnership.', 'If the LLC has US business income and foreign partners, we can also prepare Forms 8804 and 8805, once we confirm that your case fits.'],
+    included: ['Form 1065 and a Schedule K-1 for each partner', 'Forms 8804 and 8805, if your LLC needs them and your case fits', 'Prepared by our team', 'Your review before filing'],
+    notFor: ['A partner’s own US return (Form 1040-NR)', 'Withholding on other US-source income that is not business income', 'Treaty positions', 'Earlier years that were not filed'],
     guide: [
       ['Does your LLC file Form 1065?', [
         'A US LLC with two or more owners is taxed as a partnership, unless it chose another treatment. It files Form 1065 and gives each partner a Schedule K-1. Read the <a href="/resources/form-1065-foreign-partners/">Form 1065 guide for LLCs with foreign partners</a>.',
@@ -180,7 +180,9 @@ const allServices: Service[] = [
     ],
     faq: [
       ['Who prepares Form 1065?', 'Our team prepares it. You talk to Gautham.'],
-      ['Why do you check my income first?', 'Foreign partners with US business income can trigger withholding rules (Forms 8804 and 8805). That work costs extra, and we tell you before we quote.'],
+      ['Why do you check my income first?', 'If the LLC has US business income and a foreign partner, it may have to pay tax for that partner and file Forms 8804 and 8805. We need to know before we confirm that your case fits.'],
+      ['Do Forms 8804 and 8805 cost extra?', 'No. If your LLC needs them and your case fits, they are part of the Form 1065 price. The tax itself is paid by the LLC. We confirm the exact price before you pay.'],
+      ['Do you also file each partner’s own US return?', 'No. A foreign partner may need their own Form 1040-NR. A US CPA or EA can prepare it.'],
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],

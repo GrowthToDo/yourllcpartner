@@ -99,7 +99,7 @@ A.M1065 = {
   service: true, title: 'LLC with two or more owners',
   text: `An LLC with two or more owners usually files a partnership return: **Form 1065**, with a Schedule K-1 for each partner. We take on simple cases and tell you early if yours is not one.
 **Price:** ${price('form-1065-filing')}. We confirm your case fits and give the final price in writing.
-Prepared and reviewed by our team. You approve before we file. Not for foreign-partner withholding (Forms 8804 and 8805) or treaty positions.
+Prepared and reviewed by our team. You approve before we file. If the LLC has US business income and foreign partners, Forms 8804 and 8805 are part of the price, once we confirm your case fits. Not for treaty positions or a partner's own US return (Form 1040-NR).
 **Date promise and refund:** send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 If your documents arrive after 1 March, we file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
 For calendar tax year 2026, Form 1065 is due 15 March 2027.`,

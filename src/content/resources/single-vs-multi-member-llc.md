@@ -119,7 +119,7 @@ Our [Form 7004 extension service](/services/form-7004-extension/) comes with our
 
 **Documents after 1 March?** We file Form 7004 by 15 March 2027. That extends the time to file the 1065, generally to 15 September 2027. It does not extend time to pay tax, and the refund promise does not apply to late documents.
 
-We take simple cases. Our 1065 service does not cover Forms 8804 and 8805 (foreign partner withholding) or treaty positions. We tell you early if your LLC needs either. [How we review each return.](/how-we-review/)
+We take simple cases. If the LLC has US business income and foreign partners, Forms 8804 and 8805 are part of the price, once we confirm that your case fits. We do not cover treaty positions or a partner's own Form 1040-NR. [How we review each return.](/how-we-review/)
 
 ## When you do not need us
 
