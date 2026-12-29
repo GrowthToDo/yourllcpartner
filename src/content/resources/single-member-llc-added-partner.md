@@ -126,7 +126,7 @@ Money that moved between you and the LLC before that day is separate. Check it a
 
 A partnership with effectively connected gross income (broadly, income tied to a US business) allocable to a foreign partner must file Form 8804, even with no tax to pay. Form 8805 goes with it in the cases the instructions set out.
 
-We do not file these forms. See [Forms 8804 and 8805](/resources/forms-8804-8805/).
+If your case fits, our [Form 1065 service](/services/form-1065-filing/) includes both forms. See [Forms 8804 and 8805](/resources/forms-8804-8805/).
 
 ## What to Gather Today
 
@@ -153,7 +153,7 @@ We also do not cover the partnership's tax year when an owner's tax year is not 
 
 You do not need us if you can prepare both returns yourself. Start with [how to file Form 5472 yourself](/resources/file-form-5472-yourself/) and [the pro forma 1120 guide](/resources/pro-forma-1120/). Form 1065 is harder, because it splits income and capital between partners.
 
-If your earlier date has passed, ask a US CPA or enrolled agent which date applies. If your partnership needs Forms 8804 and 8805, we do not file them. To compare others, see [multi-member filing services](/resources/multi-member-llc-tax-filing-services/).
+If your earlier date has passed, ask a US CPA or enrolled agent which date applies. To compare Form 1065 services, see [multi-member filing services](/resources/multi-member-llc-tax-filing-services/).
 
 ## What We Can Do
 

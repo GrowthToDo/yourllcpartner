@@ -32,7 +32,7 @@ We sell one of the options below, so we also say where the others fit better. We
 | Foreign-partner forms with a published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
 | The lowest rival base price | Taxes for Expats, Z-Tax | $800 and from $900 for a partnership return. Taxes for Expats serves US expats: ask whether it takes non-US partners |
 | Formation, bookkeeping or tax in one yearly fee | A bundle: Firstbase, Doola, Globalfy, Easyfiling | $1,799, $1,999, $1,308 and from $999 a year. Check what each includes |
-| A return where the LLC has US business income and withholding | Cleer, Taxes for Expats, or a US tax professional | Both price Forms 8804 and 8805. We do not file them |
+| A return where the LLC has US business income and withholding | [Your LLC Partner](/services/form-1065-filing/), Cleer, Taxes for Expats, or a US tax professional | We include Forms 8804 and 8805 from $499, once we confirm your case fits. The two rivals publish prices for them |
 | A professional who can speak to the IRS for you | A US CPA, enrolled agent or attorney | IRS Topic 254: only they "can represent taxpayers before the IRS in all matters" |
 | A one-owner LLC | Not this guide | See [Form 5472 filing services](/resources/form-5472-filing-options/) |
 
@@ -53,7 +53,7 @@ Your LLC Partner is new, and 2027 is our first filing season under our own name.
 - **A plan for late documents.** Documents arrive after 1 March? We file Form 7004 by 15 March 2027. There is no refund for late documents.
 - **You talk to Gautham.** He answers on WhatsApp or email within two working days.
 
-What we do not take: Forms 8804 and 8805, treaty positions and earlier years that were not filed. Our service page says we take simple cases and tell you early if yours is not one. We cannot represent you before the IRS. The full scope is on our [Form 1065 service page](/services/form-1065-filing/).
+Forms 8804 and 8805 are part of the price, once we confirm that your case fits. What we do not take: treaty positions, a partner's own Form 1040-NR and earlier years that were not filed. Our service page says we take simple cases and tell you early if yours is not one. We cannot represent you before the IRS. The full scope is on our [Form 1065 service page](/services/form-1065-filing/).
 
 <p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20our%20US%20LLC%20has%20two%20partners%20outside%20the%20US%20and%20we%20want%20to%20file%20Form%201065%20by%2015%20March%202027.%20What%20do%20you%20need%20from%20me%20to%20start%3F">Message Gautham on WhatsApp</a></p>
 
@@ -73,7 +73,7 @@ What we do not take: Forms 8804 and 8805, treaty positions and earlier years tha
 | Globalfy | Yearly package | $1,308 a year | "$195/1040NR" | FAQ names 8804 and 8805 |
 | Firstbase | Yearly package | $1,799 a year | "Unlimited Forms K1 and 1065" | Not stated |
 | Doola | Yearly package | $1,999 a year, plus state fees | Not stated | Not stated |
-| [**Your LLC Partner**](/services/form-1065-filing/) | One return | **From $499** | Final price in writing | Not filed by us |
+| [**Your LLC Partner**](/services/form-1065-filing/) | One return | **From $499** | Final price in writing | 8804 and 8805 included, if your case fits |
 
 "Not stated" means the page we read does not say. The company may say it elsewhere. If a cell matters to you, ask in writing. Nonresident Tax's $299 line never names Form 1065, so do not read it as a 1065 price.
 
@@ -95,7 +95,7 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 | Firstbase | "$1,799" a year, "C-Corps & Multi-Member LLCs" package. "Unlimited Forms K1 and 1065", unlimited state returns, extension "if needed" | Not stated |
 | Doola | "Tax and Compliance" $1,999 a year plus state fees. The tax page names "Form 1065, US Return of Partnership Income + K-1 Forms" but not which plan covers it | Not stated |
 | Nonresident Tax | "Forming a C-Corp or a multi-member LLC? Plans start at $299 a year." Form 1065 is not named. "Full Compliance" is $1,999 a year plus state fees | Not stated |
-| **Us** | From $499. We confirm your case fits and give the final price in writing | Not filed by us |
+| **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
 - **The base price is not the total.** Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
 - **Only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy's FAQ lists them, with no separate price.
@@ -125,7 +125,7 @@ These totals use only the page prices above, read on 21 December 2026. We did no
 | 1040 Abroad | $1,000 | $1,000 (no per-partner price stated) | Not mentioned |
 | Firstbase | $1,799 a year | $1,799 a year, unlimited K-1s | Not stated |
 | Globalfy | $1,308 a year | $1,308 a year | $1,308 a year. FAQ lists 8804 and 8805 |
-| [**Your LLC Partner**](/services/form-1065-filing/) | From $499. Final price in writing | From $499. Final price in writing | We do not take Forms 8804 and 8805 |
+| [**Your LLC Partner**](/services/form-1065-filing/) | From $499. Final price in writing | From $499. Final price in writing | From $499, forms included, if your case fits. Final price in writing |
 
 The third column is the case that triggers withholding for foreign partners. Forms 8804 and 8805 enter there: see the next section.
 
@@ -139,7 +139,7 @@ The Form 8804 instructions give a rate of generally 37% for non-corporate foreig
 
 An LLC with no income from a US trade or business may fall outside the rule. That is our reading, and the IRS text does not say it in so many words. Check it with a US tax professional.
 
-Our service does not cover these forms. Our [Form 8804 and 8805 guide](/resources/forms-8804-8805/) explains who files them and when. If your LLC may have this income, ask a provider that prices them, or a US tax professional.
+We prepare Forms 8804 and 8805 as part of our Form 1065 price, from $499, once we confirm that your case fits. A partner's own US return (Form 1040-NR) is separate, and we do not prepare it. A US CPA or EA can. Our [Form 8804 and 8805 guide](/resources/forms-8804-8805/) explains who files them and when.
 
 ## Who signs a Form 1065?
 
@@ -179,7 +179,7 @@ Ask every provider by what date it needs your documents and what it does if you 
 
 ## Where others fit better, and when you do not need us
 
-- **Your LLC has US business income and foreign partners.** Forms 8804 and 8805 may apply. We do not file them. Cleer and Taxes for Expats price them. A US CPA, enrolled agent or attorney can also handle them.
+- **Your LLC has US business income and foreign partners.** Forms 8804 and 8805 may apply. We file them for simple cases. If you need advice on whether the income is US business income, or want one firm to prepare each partner's Form 1040-NR too, ask a US CPA, enrolled agent or attorney.
 - **You have missed earlier years.** Our offer covers the coming season only: tax year 2026. Ask a US CPA, enrolled agent or attorney about older years. We can still file your 2026 return.
 - **You need someone to speak to the IRS for you.** We cannot represent you before the IRS. IRS Topic 254 says: "Only attorneys, CPAs, and enrolled agents can represent taxpayers before the IRS in all matters, including audits, collections, and appeals."
 - **Your case is not simple.** Treaty positions, several states and K-2 or K-3 reporting need a firm that lists them. Cleer prices K-2 and K-3, and Taxes for Expats prices K-2.
@@ -191,7 +191,7 @@ Ask every provider by what date it needs your documents and what it does if you 
 
 ### Which Form 1065 filing service is best for foreign partners?
 
-For a simple LLC with no US business income, a flat-price service fits. For withholding, K-2 or K-3 reporting, treaty positions or an IRS notice, hire a US CPA, enrolled agent or attorney. Our picks are [at the top of this guide](#best-form-1065-filing-service-for-each-need).
+For a simple LLC, a flat-price service fits. Check that it includes Forms 8804 and 8805 if the LLC has US business income. For K-2 or K-3 reporting, treaty positions or an IRS notice, hire a US CPA, enrolled agent or attorney. Our picks are [at the top of this guide](#best-form-1065-filing-service-for-each-need).
 
 ### What goes in the partner ID box if my partners have no SSN or ITIN?
 

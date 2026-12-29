@@ -162,7 +162,7 @@ A valid election is made on a return filed on time, and you must tell each partn
 
 We do not act as partnership representative and we do not supply one. Tell us before you send documents if no one in your LLC meets this test.
 
-**Want us to file instead?** We can take a simple multi-member LLC with no US-source or US business income that needs withholding for foreign partners. We cannot take Forms 8804 and 8805, treaty positions or earlier unfiled years.
+**Want us to file instead?** We take simple multi-member LLCs. We prepare Forms 8804 and 8805 as part of our Form 1065 price, from $499, once we confirm that your case fits. We cannot take treaty positions, a partner's own Form 1040-NR or earlier unfiled years.
 
 [Check your case on WhatsApp](https://wa.me/919400474785?text=Hi%20Gautham%2C%20our%20multi-member%20US%20LLC%20has%20owners%20outside%20the%20US.%20Can%20you%20check%20if%20our%20Form%201065%20case%20fits%3F).
 

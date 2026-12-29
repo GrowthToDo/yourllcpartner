@@ -97,7 +97,7 @@ So if the LLC started business in 2026 (began the work it was set up to do, not 
 
 If it only paid formation fees and had not started business, the IRS text we read does not give a plain answer. Do not assume you are exempt. Ask before 15 March.
 
-If the LLC has income connected with a US business and a foreign partner, it must also file Form 8804, even when no tax is due. It may have to file Form 8805 and pay withholding tax. Those payments were due during 2026, and all four dates have passed, so ask a US tax professional now. Our 1065 service does not cover those; see the [8804 and 8805 guide](/resources/forms-8804-8805/).
+If the LLC has income connected with a US business and a foreign partner, it must also file Form 8804, even when no tax is due. It may have to file Form 8805 and pay withholding tax. Those payments were due during 2026, and all four dates have passed, so ask now. If your case fits, our [Form 1065 service](/services/form-1065-filing/) includes both forms. See the [8804 and 8805 guide](/resources/forms-8804-8805/).
 
 A late 1065 due in 2027 costs $260 per partner for each month or part of a month, for up to 12 months. More on the two paths is in [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 

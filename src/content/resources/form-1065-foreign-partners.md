@@ -101,12 +101,12 @@ Example: a return filed 12 months late, with two partners during the year, would
 
 ## How We Help, and the Dates We Promise
 
-We file Form 1065 and a K-1 for each partner for simple multi-member LLCs. Simple means an LLC taxed as a partnership with no US-source or US business income that needs withholding for foreign partners. The return is prepared and reviewed by our team, and you approve it before we file. The price starts from $499. We confirm that your case fits and give you the final price in writing.
+We file Form 1065 and a K-1 for each partner for simple multi-member LLCs. Simple means an LLC taxed as a partnership, with no treaty position and no withholding on US-source income other than business income. The return is prepared and reviewed by our team, and you approve it before we file. The price starts from $499. We confirm that your case fits and give you the final price in writing.
 
 - **Send complete documents by 1 March 2027.** We file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.
 - **Documents later than 1 March.** We file Form 7004 by 15 March 2027. It extends the time to file the 1065 and to send K-1s to partners, generally to 15 September 2027. It does not extend time to pay tax. The refund promise does not apply to late documents.
 
-Our service does not cover foreign-partner withholding (Forms 8804 and 8805), treaty positions or earlier years that were not filed. If your case needs those, we tell you before we start.
+We prepare Forms 8804 and 8805 as part of our Form 1065 price, from $499, once we confirm that your case fits. A partner's own US return (Form 1040-NR) is separate, and we do not prepare it. A US CPA or EA can. We do not cover treaty positions or earlier years that were not filed. If your case needs those, we tell you before we start.
 
 Partners in two countries? [Message us on WhatsApp](https://wa.me/919400474785) before you collect documents. We tell you early if your case fits.
 
