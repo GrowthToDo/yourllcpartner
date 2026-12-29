@@ -16,7 +16,7 @@ for (const f of readdirSync('./src/content/resources')) {
 }
 const changed = {
   '2026-12-29': [
-    'services/form-5472-filing', 'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'about/team', 'privacy', 'compare',
+    'services/form-5472-filing', 'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'pricing', 'about/team', 'privacy', 'compare',
     'tools/do-i-need-to-file', 'tools/form-5472-reportable-transactions', 'tools/llc-tax-deadlines', 'tools/irs-exchange-rates',
   ],
 };
