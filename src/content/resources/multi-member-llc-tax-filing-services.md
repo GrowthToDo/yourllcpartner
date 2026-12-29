@@ -16,7 +16,7 @@ sources:
   - ["IRS Instructions for Form 5472, checked 2026-12-17", "https://www.irs.gov/instructions/i5472"]
 ---
 
-Named Form 1065 prices on providers' own pages run from $800 to $1,999. Scope drives most of that gap. A simple LLC with two or three partners and no US business income can start with us from $499. We add a written date promise. Need Forms 8804 and 8805 for withholding? Cleer and Taxes for Expats price them. Dates matter more than price. The return is due 15 March 2027, and a late one costs $260 per partner per month.
+Named Form 1065 prices on providers' own pages run from $800 to $1,999. Scope drives most of that gap. A simple LLC with two or three partners can start with us from $499. We add a written date promise. Need Forms 8804 and 8805 for withholding? We include them in that price, once we confirm that your case fits. Cleer and Taxes for Expats publish prices for them. Dates matter more than price. The return is due 15 March 2027, and a late one costs $260 per partner per month.
 
 This guide covers the 2027 filing season, which is tax year 2026. It is for a multi-member LLC: a US LLC with two or more owners and no corporate tax election. Some or all owners live outside the US. That LLC usually files Form 1065 with a Schedule K-1 for each partner. One owner only? Read our [single-member LLC filing services guide](/resources/single-member-llc-tax-filing-services/) or the [Form 5472 comparison](/resources/form-5472-filing-options/). Not sure which form is yours? See [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 
@@ -29,7 +29,7 @@ We sell one of the options below, so we also say where the others fit better. We
 | If you want | Look at | Why, from their page |
 |---|---|---|
 | A low price and a date promise, for a simple case | [Your LLC Partner](/services/form-1065-filing/) | From $499. Send complete documents by 1 March 2027, we file by 15 March 2027, or we refund our fee |
-| Foreign-partner forms with a published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
+| Foreign-partner forms with their own published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
 | The lowest rival base price | Taxes for Expats, Z-Tax | $800 and from $900 for a partnership return. Taxes for Expats serves US expats: ask whether it takes non-US partners |
 | Formation, bookkeeping or tax in one yearly fee | A bundle: Firstbase, Doola, Globalfy, Easyfiling | $1,799, $1,999, $1,308 and from $999 a year. Check what each includes |
 | A return where the LLC has US business income and withholding | [Your LLC Partner](/services/form-1065-filing/), Cleer, Taxes for Expats, or a US tax professional | We include Forms 8804 and 8805 from $499, once we confirm your case fits. The two rivals publish prices for them |
@@ -98,7 +98,7 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 | **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
 - **The base price is not the total.** Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
-- **Only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy's FAQ lists them, with no separate price.
+- **Among the rivals, only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy's FAQ lists them, with no separate price. We include them from $499, if your case fits.
 - **Bundles hide the 1065 price.** Easyfiling, Globalfy, Firstbase, Doola and Nonresident Tax sell a yearly package. You cannot see what the 1065 part costs alone.
 - **Cheap pages may not serve you.** Greenback and Taxes for Expats name US expats as their audience.
 
