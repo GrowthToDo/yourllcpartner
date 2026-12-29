@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The Netlify copy of the site goes to the real address, so search engines see one site.
+[[redirects]]
+  from = "https://yourllcpartner.netlify.app/*"
+  to = "https://yourllcpartner.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/alternative"
   to = "/alternatives/"

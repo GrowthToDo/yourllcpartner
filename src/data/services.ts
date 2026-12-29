@@ -96,6 +96,7 @@ const allServices: Service[] = [
       ['Formed your LLC in 2026? What you file first', '/resources/first-year-us-llc-filing/'],
       ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
       ['Best Form 5472 filing service? 12 compared', '/resources/form-5472-filing-options/'],
+      ['What does Form 5472 filing cost?', '/resources/form-5472-filing-cost/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
       ['Do you also need a personal US return?', '/resources/form-1040-nr-llc-owner/'],
       ['More than one owner? See Form 1065', '/services/form-1065-filing/'],
@@ -136,7 +137,7 @@ const allServices: Service[] = [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i7004, S.i5472],
-    related: [['See our Form 5472 filing', '/services/form-5472-filing/']],
+    related: [['See our Form 5472 filing', '/services/form-5472-filing/'], ['Form 7004 line by line, and the Form 5472 deadline', '/resources/form-5472-deadline-extension/']],
   },
   {
     slug: 'form-1065-filing', name: 'Form 1065 for multi-member LLCs',
@@ -158,6 +159,19 @@ const allServices: Service[] = [
     forWho: ['A multi-member LLC taxed as a partnership.', 'No US-source or US business income that needs withholding for foreign partners.'],
     included: ['Form 1065 and a Schedule K-1 for each partner', 'Prepared by our team', 'Your review before filing'],
     notFor: ['Foreign-partner withholding (Forms 8804 and 8805)', 'Treaty positions', 'Earlier years that were not filed'],
+    guide: [
+      ['Does your LLC file Form 1065?', [
+        'A US LLC with two or more owners is taxed as a partnership, unless it chose another treatment. It files Form 1065 and gives each partner a Schedule K-1. Read the <a href="/resources/form-1065-foreign-partners/">Form 1065 guide for LLCs with foreign partners</a>.',
+        'The IRS instructions say every domestic partnership must file “unless it neither receives income nor incurs any expenditures treated as deductions or credits for federal income tax purposes.” Both conditions must hold. So an LLC with no sales can still have to file.',
+      ]],
+      ['When a partner has no SSN or ITIN', [
+        'Common for owners outside the US. The IRS instructions tell the LLC to let foreign partners know that they need a US number. Certain people who cannot get an SSN can apply for an ITIN on Form W-7. If a partner is not required to have a number and the return is e-filed, the IRS says to enter zeros. See <a href="/resources/form-1065-line-by-line-foreign-partners/#what-if-a-partner-has-no-ssn-or-itin">what to enter in the K-1</a>.',
+        'Start this early. Tell us about it in your first message.',
+      ]],
+      ['Did a second owner join, or leave, in 2026?', [
+        'A change between one owner and two changes which forms the LLC files. Tell us the date it happened before you ask for a price.',
+      ]],
+    ],
     facts: [
       ['Due date', '15 March 2027 for calendar tax year 2026.'],
       ['Our date promise', 'Send complete documents by 1 March 2027 and we file by the IRS due date, 15 March 2027. Send them earlier and we file earlier. If we miss that date, we refund our fee. The refund does not cover IRS penalties.'],
@@ -170,7 +184,7 @@ const allServices: Service[] = [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
-    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/'], ['Form 1065 line by line', '/resources/form-1065-line-by-line-foreign-partners/']],
+    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/'], ['Form 1065 line by line', '/resources/form-1065-line-by-line-foreign-partners/'], ['Form 1065 filing services compared', '/resources/multi-member-llc-tax-filing-services/']],
   },
   {
     slug: '1040-nr-filing', name: 'Form 1040-NR for owners',
