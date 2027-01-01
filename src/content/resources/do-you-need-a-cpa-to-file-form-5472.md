@@ -3,6 +3,7 @@ title: "Do You Need a CPA to File Form 5472?"
 description: "Do you need a CPA to file Form 5472? We found no IRS rule that requires one. See what a CPA or EA adds, and how to check any preparer before you pay."
 published: 2027-01-11
 updated: 2027-01-11
+checked: 2026-12-21
 author: "gautham"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
