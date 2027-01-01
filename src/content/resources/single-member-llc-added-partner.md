@@ -3,6 +3,7 @@ title: "Added a Partner to Your US LLC in 2026? What to File Now"
 description: "Added a partner to your US LLC in 2026? See the forms for each part of the year, what happens to your EIN and which due date is not settled."
 published: 2027-01-18
 updated: 2027-01-18
+checked: 2026-12-21
 author: "gautham"
 ownEnding: true
 service: { name: "Form 1065 filing", href: "/services/form-1065-filing/" }
