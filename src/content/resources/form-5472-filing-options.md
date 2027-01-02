@@ -150,7 +150,7 @@ A tool asks questions and prints the forms. You sign and send them. ForeignLLCTa
 
 These companies take your answers online, prepare the forms, and file them for you. Most fax them. Most of their pages list $149 to $399 for a single-member LLC. Some add a person who reviews your forms. Some add help with IRS letters about their own work. Some take missed years.
 
-<span data-needs="/compare/5472direct-vs-form5472-prep/">Down to the two lowest-priced ones? Read [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
+<span data-needs="/compare/5472direct-vs-form5472-prep/">Down to the two lowest-priced services with a person's review? Read [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
 
 ### 4. A CPA firm
 

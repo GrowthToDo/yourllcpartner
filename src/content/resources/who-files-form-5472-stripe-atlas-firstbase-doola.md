@@ -91,7 +91,7 @@ Conditions worth knowing:
 
 It is included in Tax and Compliance and in Business-in-a-Box. doola's [help centre](https://ask.doola.com/article/bcf02a47-does-tax-and-compliance-cover-form-5472-and-pro-forma-form-1120.md) says: "Form 5472 and the related pro forma Form 1120 are included in the Tax and Compliance plan for foreign-owned single-member LLCs." Business-in-a-Box includes everything in that plan.
 
-Starter does not include business IRS tax filings, and neither does Pulse, doola's bookkeeping plan. doola also describes a [standalone tax filing service](https://ask.doola.com/article/8a192242-what-does-doola-standalone-tax-filing-cover.md) that covers Form 5472. We found no listed price for it.
+Starter does not include business IRS tax filings, and neither does Pulse, doola's bookkeeping plan. doola also describes a [standalone tax filing service](https://ask.doola.com/article/8a192242-what-does-doola-standalone-tax-filing-cover.md) that covers Form 5472. The pricing page does not list a price. doola's [older help site](https://help.doola.com/understanding-irs-tax-filing-service-pricing-and-options) gives $1,500 a year, or $750 for a company with no revenue and no activity. That page has no date, so ask.
 
 Conditions in doola's [terms](https://www.doola.com/terms-of-service/) and help pages:
 

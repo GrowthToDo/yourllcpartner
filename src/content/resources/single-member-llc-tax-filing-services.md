@@ -95,7 +95,7 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 
 ## What the whole set costs
 
-**Case A, Form 5472 only:** the listed prices start at $149. The CPA-signed option starts at $799 a year. Ours is $249, or $149 under the offer. It is from $349 with related dealings.
+**Case A, Form 5472 only:** with a person's review, the listed prices start at $149. Form5472.online, signed by a US CPA, lists $448, or $547 if the LLC had income or expenses. Ours is $249, or $149 under the offer. It is from $349 with related dealings.
 
 **Case B, Form 5472 plus 1040-NR:**
 
@@ -134,7 +134,7 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 **Price:** $149 standard or $199 express per tax year, with IRS fax delivery. Its page offers a "100% money-back" guarantee if it fails to submit.
 
-**Watch out:** for 2026 it takes pre-orders. Its page says it emails you once the IRS releases the 2026 Form 1120, "expected in January", and you then confirm your final figures. The page does not mention a 1040-NR.
+**Watch out:** for 2026 it takes pre-orders. Its page says it emails you once the IRS releases the 2026 Form 1120, "expected in January", and you then confirm your final figures. The page does not mention a 1040-NR. <span data-needs="/compare/5472direct-vs-form5472-prep/">See [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
 
 ### 3. US LLC Filings
 

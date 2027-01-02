@@ -34,7 +34,9 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(d.ask ?? `Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
 const slug = d.service.href.split('/')[2];
 const price = priceLine(slug) + (slug === 'form-7004-extension' ? ' Only with our Form 5472 filing.' : '');
-const midText = `${price ? `${d.service.name}: ${price} ` : ''}You approve the forms before we send them. Gautham replies within two working days.`;
+const midText = d.both
+  ? `One owner (Form 5472): ${priceLine('form-5472-filing')} Two or more owners (Form 1065): ${priceLine('form-1065-filing')} Gautham replies within two working days.`
+  : `${price ? `${d.service.name}: ${price} ` : ''}You approve the forms before we send them. Gautham replies within two working days.`;
 const person = d.author ? byKey(d.author) : null;
 const author = person && profileHref(person) ? { '@type': 'Person', name: person.name, ...(profileHref(person) && { url: abs(profileHref(person)!) }), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
 const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author, ...(d.image && { image: abs(d.image) }), publisher: { '@id': abs('/#org') } }];
@@ -58,7 +60,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
       </div>
     )}
     <Content />
-    <MidCta hidden title="Want us to handle your 2026 filing?" text={midText} wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
+    <MidCta hidden title="Want us to handle your 2026 filing?" text={midText} wa={midWa} link={d.both ? ['See all prices', '/pricing/'] : [`See ${d.service.name}`, d.service.href]} />
     {closingHtml && <ClosingCta html={closingHtml} wa={midWa} />}
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
     <GuideSources checked={fmt(d.checked ?? d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />
@@ -145,5 +147,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
     .post table.stack tr>:last-child{border-bottom:0}
     .post table.stack td::before,.post table.stack tbody th::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--slate)}
     .post table.stack tr>:first-child{font-weight:700;color:var(--navy)}
+    .post table.stack td.num{text-align:left}
+    .post table.stack td:empty{display:none}
   }
 </style>

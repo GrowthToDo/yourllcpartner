@@ -1,12 +1,13 @@
 ---
-title: "doola Alternatives 2027: Who Else Can File Your US LLC Taxes?"
-description: "doola's tax plan costs $1,999 a year. If you need only the US filing, services for one owner start at $149. Compare 7 alternatives, and when to keep doola."
+title: "doola Alternatives 2027: Who Else Files Your US LLC Taxes?"
+description: "doola's tax plan costs $1,999 a year. Compare reviewed filing services from $149 for one owner, yearly tax packages from $899, and when to keep doola."
 published: 2027-01-06
 updated: 2027-01-06
 checked: 2027-01-02
 section: alternatives
 author: "sathyanand"
 ownEnding: true
+both: true
 ask: "Hi Gautham, I have a US LLC with doola. It has __ owner(s). I need only the 2026 tax filing. What do you need from me to start?"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
@@ -18,9 +19,13 @@ sources:
   - ["IRS Instructions for Form 5472 (read 2027-01-02)", "https://www.irs.gov/instructions/i5472"]
 ---
 
-**If you need only the yearly US tax filing, you do not need a $1,999 doola plan. One owner can have Form 5472 filed by a specialist for $149 to $547. Two or more owners can have Form 1065 filed from $349.** We sell this filing too, at <span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249 for one owner, and we are our own pick for one simple 2026 return. If you want bookkeeping software, state reports and tax from one company, doola's plan may be the better buy.
+**If you need only the yearly US tax filing, you do not need a $1,999 doola plan. One owner can have Form 5472 filed by a specialist for $149 to $547. Two or more owners can have Form 1065 filed from $349.** We sell this filing too: <span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249 for one owner, and from $499 for two or more. If you want bookkeeping software, state reports and tax from one company, doola's plan may be the better buy.
 
 That makes us a competitor of doola. We read the public pages of every company here on 2 January 2027, and we did not buy from any of them.
+
+<p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20have%20a%20US%20LLC%20with%20doola.%20It%20has%20__%20owner%28s%29.%20I%20need%20only%20the%202026%20tax%20filing.%20What%20do%20you%20need%20from%20me%20to%20start%3F">Message Gautham on WhatsApp</a></p>
+
+Want us to file it? Gautham confirms the price before you pay. You can also [email us](mailto:gautham@sellontube.com).
 
 ## Start with your doola plan
 
@@ -62,6 +67,18 @@ You need Form 1065 with a Schedule K-1 for each owner, due 15 March 2027.
 | Firstbase | $1,799 a year | Several state returns in one package |
 
 Full totals for three and four owners: <span data-needs="/blog/form-1065-filing-cost/">[what Form 1065 filing costs](/blog/form-1065-filing-cost/) and </span>[the Form 1065 comparison](/resources/multi-member-llc-tax-filing-services/).
+
+## If you want to replace the whole doola plan
+
+| Option | Listed price | What you get |
+|---|---|---|
+| [Easyfiling Business 360](https://easyfiling.com/pricing/) | $999 a year, plus state fees | Company formation, federal tax return and bookkeeping software |
+| [Globalfy Remote](https://globalfy.com/en/plans-and-prices/) | $998 a year, plus state fees | One owner who delivers services fully outside the US. Registered agent, Form 5472 and one tax call included. Ask if it can cover 2026 |
+| [Globalfy Essential](https://globalfy.com/en/plans-and-prices/) | $1,308 a year, plus state fees | Registered agent, federal tax filings and self-serve bookkeeping. A plan must be active 30 days before the tax year ends, so ask if a new one can cover 2026 |
+| [Firstbase One](https://www.firstbase.io/platform) | $2,388 a year, one owner (read 21 December 2026) | Firstbase's bundle, with the tax filing included. Costs more than doola's $1,999 plan |
+| [Stripe Atlas](https://stripe.com/atlas) | $500 once, then $100 a year for the agent | New Delaware companies only. No US tax filing listed |
+
+<span data-needs="/compare/stripe-atlas-vs-doola/">See [Stripe Atlas vs doola, with yearly costs](/compare/stripe-atlas-vs-doola/).</span>
 
 ## Does doola sell the tax filing alone?
 
@@ -119,12 +136,12 @@ Cancelling doola does not close your LLC. You still owe state fees and tax filin
 
 With us you get:
 
-- **The price before you pay.** One owner pays <span data-offer>$149 on the offer, then </span>$249. The price is from $349 if there are loans, or payments to your family or another company you own.
+- **The price before you pay.** One owner pays <span data-offer>$149 on the offer, then </span>$249. The price is from $349 with loans, imports, or payments with your family or other companies you own.
 - **A filing date.** One owner: send complete documents by 1 April 2027 and we file by 15 April. Two or more owners: send them by 1 March and we file by 15 March. Miss it and we refund our fee. The refund does not cover IRS penalties.
 - **A check of your bank statements** for what the IRS form must show, such as money you put in and took out.
 - **Gautham,** who leads strategy and sales here. He answers on WhatsApp or email within two working days.
 
-**Who prepares it.** A preparer in India who holds a PTIN, the number the IRS requires from paid preparers, prepares Form 5472 and signs as paid preparer. You approve it and sign as the owner.
+**Who prepares it.** Our preparer works in India and has a PTIN, the number the IRS requires from anyone paid to prepare a US return. The preparer completes Form 5472 and signs as the paid preparer. You check it, approve it and sign as the owner.
 
 Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. We are new under this name, so there are no public reviews of us yet.
 
@@ -134,7 +151,7 @@ Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 
 
 ### What is the cheapest alternative to doola for Form 5472?
 
-With a person's review, the lowest price we found is $149 at Form5472 Prep. Snapfile lists $49 with no review. <span data-offer>We match it for the first 27 LLCs until 15 March 2027.</span> You can also [file it yourself](/resources/file-form-5472-yourself/) with free IRS forms.
+With a person's review, the lowest price we found is $149, at Form5472 Prep. <span data-offer>Our price is also $149 for the first 27 LLCs until 15 March 2027.</span> Snapfile lists $49, and no accountant reviews the forms. You can also [file it yourself](/resources/file-form-5472-yourself/) with free IRS forms.
 
 ### Can I keep doola and have someone else file my taxes?
 
@@ -158,7 +175,7 @@ We read each company's price and service pages, and doola's terms and help pages
 
 ## Talk to us
 
-Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20have%20a%20US%20LLC%20with%20doola.%20It%20has%20__%20owner(s).%20I%20need%20only%20the%202026%20tax%20filing.%20What%20do%20you%20need%20from%20me%20to%20start%3F) (an Indian number) with your doola plan, the number of owners, and whether money moved in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price and tells you [how to send documents](/security/). You pay in full before we prepare the forms. Please send no documents in your first message.
+Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20have%20a%20US%20LLC%20with%20doola.%20It%20has%20__%20owner(s).%20I%20need%20only%20the%202026%20tax%20filing.%20What%20do%20you%20need%20from%20me%20to%20start%3F) (an Indian number) with your doola plan, the number of owners, and whether money moved in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price, and you pay in full before we prepare the forms. Please send no documents by WhatsApp or email. We first ask for your written consent, then send you upload instructions: see [how we handle your documents](/security/).
 
 *We are not affiliated with the IRS or doola. This page is general information, not tax or legal advice. We cannot represent you before the IRS.*
 

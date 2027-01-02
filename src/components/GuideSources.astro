@@ -11,7 +11,7 @@ const visible = parts.filter((p) => !/^<(ul|ol)[\s>]/.test(p)).join('');
 const lists = parts.filter((p) => /^<(ul|ol)[\s>]/.test(p)).join('');
 ---
 <section class="gsrc" aria-labelledby="official-sources">
-  <h2 id="official-sources">Official sources ({links.length}) <span aria-hidden="true">·</span> checked {checked}</h2>
+  <h2 id="official-sources">Sources ({links.length}) <span aria-hidden="true">·</span> checked {checked}</h2>
   <ul class="gsrc-list">
     {links.map(([n, u]) => <li><span class="gsrc-chip">{host(u)}</span> <a href={u} rel="noopener">{n}</a></li>)}
   </ul>

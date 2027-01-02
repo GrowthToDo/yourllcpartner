@@ -1,13 +1,14 @@
 ---
 title: "Stripe Atlas Pricing 2027: What a Non-US Owner Pays Each Year"
 metaTitle: "Stripe Atlas Pricing 2027: Year One and Every Year After"
-description: "Stripe Atlas costs $500 once. Then plan on $500 a year for the Delaware tax and registered agent, plus the US tax filing. Full cost table for non-US owners."
+description: "Stripe Atlas costs $500 once. An LLC then pays $500 a year in Delaware tax and agent fees, plus US tax filing. Full cost table for owners abroad."
 published: 2027-01-07
 updated: 2027-01-07
 checked: 2027-01-02
 section: blog
 author: "sathyanand"
 ownEnding: true
+both: true
 ask: "Hi Gautham, I formed my US LLC with Stripe Atlas. It has __ owner(s). What do you need from me to start my 2026 tax filing?"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
@@ -24,6 +25,10 @@ sources:
 **Stripe Atlas costs $500, paid once. After that, an Atlas LLC costs $500 a year to keep: $400 Delaware tax and $100 for the registered agent. Atlas does not list the yearly US tax filing as included, so budget for that too.** With our filing for one owner at our standard $249, a normal later year comes to $749.
 
 We sell that tax filing, and we are not connected to Stripe. We read Stripe's and Delaware's pages on 2 January 2027.
+
+<p><a class="btn small" href="https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20US%20LLC%20with%20Stripe%20Atlas.%20It%20has%20__%20owner%28s%29.%20What%20do%20you%20need%20from%20me%20to%20start%20my%202026%20tax%20filing%3F">Message Gautham on WhatsApp</a></p>
+
+Want us to file it? Gautham confirms the price before you pay. You can also [email us](mailto:gautham@sellontube.com).
 
 ## What does Stripe Atlas cost in total?
 
@@ -71,6 +76,7 @@ It is $400. Delaware raised it from $300 with a law that took effect on 1 Januar
 - The registered agent for the first year. This is the address that receives legal papers. It is not a mail-forwarding address.
 - Your company's tax number, the EIN. If you have no US Social Security number, Stripe's documentation says 10 to 45 business days after the company is formed.
 - Legal templates, and $2,500 in credits towards Stripe's own fees, valid for one year. The credits can't pay for Atlas or the registered agent.
+- Stripe also advertises $500 if you open its Treasury business account within 7 days of forming the company. Conditions apply, so check that an owner in your country qualifies. Our totals leave it out.
 
 You do not need to live in the US or be a US citizen. Stripe has limits for some countries, so check that yours is supported.
 
@@ -90,17 +96,17 @@ Missing the filing costs far more than the filing. The IRS penalty for not filin
 
 | Your LLC | US filing | Due for 2026 | Our price |
 |---|---|---|---|
-| One owner, outside the US | [Form 5472 with a pro forma 1120](/services/form-5472-filing/), if it had reportable dealings | 15 April 2027 | <span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249 |
+| One owner, outside the US | [Form 5472 with a pro forma 1120](/services/form-5472-filing/), if money or property moved between the LLC and you, your family or your other companies | 15 April 2027 | <span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249 |
 | Two or more owners | [Form 1065](/services/form-1065-filing/) with a Schedule K-1 for each | 15 March 2027 | From $499 |
 | You chose corporate tax, or formed a C corporation | A full Form 1120. Ask a US CPA or enrolled agent | 15 April 2027 for a calendar year | We do not file this |
 
-A reportable dealing is money or property that moves between the LLC and you, your family or your other companies. Money you put in to start the LLC counts, even with no sales. Our price is from $349 if there are loans, family payments or a second company. Our [free filing check](/tools/do-i-need-to-file/) takes seven questions.
+The IRS calls these reportable transactions. Money you put in to start the LLC counts, even with no sales. Our price is from $349 with loans, imports, or payments with your family or other companies you own. Our [free filing check](/tools/do-i-need-to-file/) takes seven questions.
 
 ## Is Stripe Atlas worth it if you live outside the US?
 
 **It fits if** you want a Delaware company, you plan to use Stripe, and you are happy to arrange the yearly filings yourself. The price is clear and the yearly cost is low.
 
-**Look at something else if** you want another state, or you want one company to handle formation, bookkeeping and taxes together. Those plans cost more. See [who files Form 5472 at Atlas, Firstbase and doola](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).
+**Look at something else if** you want another state, or you want one company to handle formation, bookkeeping and taxes together. Those plans cost more. <span data-needs="/compare/stripe-atlas-vs-doola/">Compare [Stripe Atlas vs doola](/compare/stripe-atlas-vs-doola/).</span> See [who files Form 5472 at Atlas, Firstbase and doola](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).
 
 **Already have the LLC?** You do not need to move it. Keep Atlas for the registered agent, pay Delaware by 1 June, and hire someone only for the tax filing.
 
@@ -113,7 +119,7 @@ We do one job: the yearly US tax filing for LLCs owned from outside the US.
 3. You send your 2026 bank statements. We read them and list what the IRS form has to show.
 4. You check and approve the forms. For Form 5472, we fax them and send you the fax report.
 
-**Who prepares it.** A preparer in India who holds a PTIN, the number the IRS requires from paid preparers, prepares Form 5472 and signs as paid preparer. You approve it and sign as the owner.
+**Who prepares it.** Our preparer works in India and has a PTIN, the number the IRS requires from anyone paid to prepare a US return. The preparer completes Form 5472 and signs as the paid preparer. You check it, approve it and sign as the owner.
 
 For one owner, send complete documents by 1 April 2027 and we file by 15 April 2027, or we refund our fee. For two or more owners, the dates are 1 March and 15 March. The refund does not cover an IRS penalty.
 
@@ -143,7 +149,7 @@ We read Stripe's Atlas, pricing, documentation and support pages, Delaware's tax
 
 ## Talk to us
 
-Formed with Atlas and not sure what is due? Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20US%20LLC%20with%20Stripe%20Atlas.%20It%20has%20__%20owner(s).%20What%20do%20you%20need%20from%20me%20to%20start%20my%202026%20tax%20filing%3F) (an Indian number) with the month you formed it and the number of owners. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price and tells you [how to send documents](/security/). You pay in full before we prepare the forms. Please send no documents in your first message.
+Formed with Atlas and not sure what is due? Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20US%20LLC%20with%20Stripe%20Atlas.%20It%20has%20__%20owner(s).%20What%20do%20you%20need%20from%20me%20to%20start%20my%202026%20tax%20filing%3F) (an Indian number) with the month you formed it and the number of owners. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price, and you pay in full before we prepare the forms. Please send no documents by WhatsApp or email. We first ask for your written consent, then send you upload instructions: see [how we handle your documents](/security/).
 
 *We are not affiliated with the IRS. This post is general information, not tax or legal advice. We cannot represent you before the IRS.*
 
