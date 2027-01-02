@@ -10,6 +10,6 @@ export const shareImage = (path: string): string => {
   if (path.startsWith('/services/form-1065-filing')) return IMG('form-1065');
   if (p[0] === 'pricing') return IMG('pricing');
   if (p[0] === 'tools') return IMG('tools');
-  if (['resources', 'compare', 'alternatives'].includes(p[0])) return IMG('guides');
+  if (['resources', 'best', 'compare', 'alternatives', 'blog'].includes(p[0])) return IMG('guides');
   return IMG('default');
 };

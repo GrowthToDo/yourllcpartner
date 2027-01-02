@@ -2,6 +2,7 @@
 // Run by .github/workflows/indexnow.yml. Only URLs in the live sitemap are sent, so a guide that is
 // not released yet, or a deleted page, is never submitted. Scheduled releases ping in release.mjs.
 import { execFileSync } from 'node:child_process';
+import { posts } from '../../src/data/release.mjs';
 
 const SITE = 'https://yourllcpartner.com';
 const KEY = 'ffb2703caae2c6f34f00750a12e84ce2'; // public/<KEY>.txt
@@ -47,7 +48,7 @@ const index = (await get(`${SITE}/sitemap-0.xml`)).text;
 const live = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const toPath = (f) => {
   let m;
-  if ((m = f.match(/^src\/content\/resources\/(.+)\.md$/))) return `/resources/${m[1]}/`;
+  if ((m = f.match(/^src\/content\/resources\/(.+)\.md$/))) return posts().find((p) => p.slug === m[1])?.path ?? null;
   if ((m = f.match(/^src\/pages\/(.+)\.astro$/)) && !m[1].includes('[')) {
     const p = m[1].replace(/(^|\/)index$/, '');
     return p ? `/${p}/` : '/';

@@ -4,16 +4,12 @@ import { satteri } from '@astrojs/markdown-satteri';
 import tableLabels from './src/plugins/table-labels.mjs';
 import guideStructure from './src/plugins/guide-structure.mjs';
 import releaseGate from './src/plugins/release-gate.mjs';
-import { readdirSync, readFileSync } from 'node:fs';
+import { isReleased, posts } from './src/data/release.mjs';
 
 // lastmod for guides = the frontmatter `updated` date (the date official sources were last checked).
 // Other pages: the date in `changed` below. Move a date only when the page's own content really changes.
 const lastmod = new Map();
-for (const f of readdirSync('./src/content/resources')) {
-  if (!f.endsWith('.md')) continue;
-  const m = readFileSync(`./src/content/resources/${f}`, 'utf8').match(/^updated:\s*"?(\d{4}-\d{2}-\d{2})/m);
-  if (m) lastmod.set(`https://yourllcpartner.com/resources/${f.replace(/\.md$/, '')}/`, m[1]);
-}
+for (const p of posts()) if (p.updated) lastmod.set(`https://yourllcpartner.com${p.path}`, p.updated);
 const changed = {
   '2026-12-19': ['tools', 'tools/delaware-franchise-tax-calculator'],
   '2026-12-29': [
@@ -24,6 +20,12 @@ const changed = {
   '2027-01-02': ['services', 'compare', 'alternatives', 'resources', 'us-llc-tax/canada', 'us-llc-tax/india', 'us-llc-tax/spain', 'us-llc-tax/uae', 'us-llc-tax/uk', 'tools/form-5472-reportable-transactions', 'us-llc-tax', '', 'about', 'contact', 'how-we-review', 'pricing', 'security', 'services/form-5472-filing', 'services/form-1065-filing'],
 };
 for (const [date, pages] of Object.entries(changed)) for (const page of pages) lastmod.set(`https://yourllcpartner.com/${page && `${page}/`}`, date);
+// A section page changes on the day a guide in that section is released.
+for (const s of ['best', 'compare', 'alternatives', 'blog']) {
+  const url = `https://yourllcpartner.com/${s}/`;
+  const dates = posts().filter((p) => p.path.startsWith(`/${s}/`) && isReleased(p.date)).map((p) => p.date);
+  lastmod.set(url, [lastmod.get(url) ?? '2027-01-02', ...dates].sort().at(-1));
+}
 
 export default defineConfig({
   site: 'https://yourllcpartner.com',

@@ -22,7 +22,7 @@ const down = async (urls) => {
   return out;
 };
 
-const due = posts().filter((p) => p.date <= today()).map((p) => `${SITE}/resources/${p.slug}/`);
+const due = posts().filter((p) => p.date <= today()).map((p) => `${SITE}${p.path}`);
 const missing = await down(due);
 console.log(`due: ${due.length}, not live: ${missing.length}${force ? ', forced' : ''}`);
 missing.forEach((u) => console.log(`  ${u}`));
@@ -49,7 +49,7 @@ const live = missing.filter((u) => !waiting.includes(u));
 const unescape = (s) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 for (const u of live) {
   const { text } = await get(u);
-  const want = posts().find((p) => u.endsWith(`/${p.slug}/`)).title;
+  const want = posts().find((p) => u === `${SITE}${p.path}`).title;
   const title = unescape(text.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
   const ok = title.startsWith(want) && text.includes(`<link rel="canonical" href="${u}">`);
   console.log(`${ok ? 'checked' : 'FAILED title or canonical'}: ${u}`);

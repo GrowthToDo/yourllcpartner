@@ -8,6 +8,9 @@ export const GROUPS: [string, string[]][] = [
   ['Dates and state fees', ['us-llc-compliance-calendar', 'delaware-llc-annual-tax']],
 ];
 
+/** Address sections and their names (breadcrumbs, hubs). Guides in /resources/ also sit in a group above. */
+export const SECTIONS = { resources: 'Resources', best: 'Best services', compare: 'Compare', alternatives: 'Alternatives', blog: 'Blog' };
+
 export const groupSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The group a guide sits in, or null (guide then shows the Resources crumb only). */

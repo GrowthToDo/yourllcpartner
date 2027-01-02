@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideHub from '../../components/GuideHub.astro';
+const rows: [string, string, string][] = [
+  ['One owner: file Form 5472 for 2026', 'form-5472-filing-options', '$149 to $547; ours $249'],
+  ['One owner: check if you also need a Form 1040-NR', 'single-member-llc-tax-filing-services', '$800 to $1,308 for both returns'],
+  ['Two or more owners: file Form 1065', 'multi-member-llc-tax-filing-services', '$800 to $1,999; ours from $499'],
+];
+const title = 'Best US LLC Tax Filing Services for Non-US Owners';
+const description = 'The best US LLC tax filing service depends on your case. Pick by owners, form and deadline, with listed prices and the date we read each provider page.';
+const schema = [{ '@type': 'CollectionPage', name: title, description, url: new URL('/best/', Astro.site).href, isPartOf: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={title} description={description} schema={schema} crumbs={[{ name: 'Best services', href: '/best/' }]}>
+  <GuideHub
+    h1="Best US LLC tax filing services for non-US owners"
+    sub="No service is best for everyone. Find your case below. We sell one of the options, so each guide also says when another company fits better."
+    head={['Your case', 'Guide', 'Listed prices']}
+    rows={rows}
+    note="Prices come from each provider's own page. Each guide gives the date we read it. Prices change, so check before you pay."
+    other={{ label: 'side-by-side comparisons', href: '/compare/' }}
+  />
+</Base>

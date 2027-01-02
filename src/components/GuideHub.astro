@@ -2,7 +2,7 @@
 // Hub page for a set of guides: one table, "your need, best guide, listed prices".
 // A row shows only when its guide is released. Every price here is also in the guide it links to.
 import { getCollection } from 'astro:content';
-import { isReleased } from '../data/release.mjs';
+import { guidePath, isReleased } from '../data/release.mjs';
 import CtaBand from './CtaBand.astro';
 import { priceLine } from '../data/services';
 import { waLink } from '../config';
@@ -21,7 +21,7 @@ const shown = rows.filter(([, id]) => byId.has(id));
       {shown.map(([need, id, price]) => (
         <tr>
           <th scope="row">{need}</th>
-          <td data-label={head[1]}><a href={`/resources/${id}/`}>{byId.get(id)!.data.title}</a></td>
+          <td data-label={head[1]}><a href={guidePath(id, byId.get(id)!.data.section)}>{byId.get(id)!.data.title}</a></td>
           <td data-label={head[2]}>{price}</td>
         </tr>
       ))}

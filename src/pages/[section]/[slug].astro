@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Guide from '../../components/Guide.astro';
+import { isReleased } from '../../data/release.mjs';
+
+export async function getStaticPaths() {
+  return (await getCollection('resources', (p) => p.data.section !== 'resources' && isReleased(p.data.published))).map((post) => ({ params: { section: post.data.section, slug: post.id }, props: { post } }));
+}
+---
+<Guide post={Astro.props.post} />
