@@ -52,6 +52,11 @@ const { id, label, rows } = Astro.props;
     /* the column names stay in view under the site header */
     .rates thead th { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line), 1px 0 0 #fff; }
   }
+  @media screen and (max-width: 359px) {
+    .rates table { font-size: 13px; }
+    .rates th, .rates td { padding-left: 3px; padding-right: 3px; }
+    .rates td.long { font-size: 9.5px; }
+  }
 </style>
 <script>
   // Both tables on the page follow the same year.
