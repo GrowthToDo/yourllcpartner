@@ -35,6 +35,8 @@ html:has(.ctry-toc){scroll-padding-top:150px}
 
 /* back to top: bottom-left, away from the chat button on the right */
 .ctry-top{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(10,25,48,.14);font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+/* above the cookie bar while it is open */
+body:has(#consent:not([hidden])) .ctry-top{bottom:124px}
 .ctry-top.show{opacity:1;visibility:visible;transform:none}
 .ctry-top:hover{text-decoration:underline}
 .ctry-top svg{flex:none}

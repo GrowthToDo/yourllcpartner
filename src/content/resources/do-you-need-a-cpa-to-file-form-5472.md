@@ -8,6 +8,9 @@ author: "gautham"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 sources:
+  - ["Treasury Decision 9501, final PTIN rules (30 September 2010), checked 2027-01-02", "https://www.federalregister.gov/documents/2010/09/30/2010-24653/furnishing-identifying-number-of-tax-return-preparer"]
+  - ["Treas. Reg. 301.7701-15, definition of tax return preparer, checked 2027-01-02", "https://www.law.cornell.edu/cfr/text/26/301.7701-15"]
+  - ["IRS Revenue Procedure 2010-41, checked 2027-01-02", "https://www.irs.gov/pub/irs-drop/rp-10-41.pdf"]
   - ["IRS, Understanding tax return preparer credentials and qualifications, checked 2026-12-21", "https://www.irs.gov/tax-professionals/understanding-tax-return-preparer-credentials-and-qualifications"]
   - ["IRS Topic 254, How to choose a tax return preparer, checked 2026-12-21", "https://www.irs.gov/taxtopics/tc254"]
   - ["IRS Instructions for Form 2848 (rev. 9/2021), checked 2026-12-21", "https://www.irs.gov/pub/irs-pdf/i2848.pdf"]
@@ -101,7 +104,15 @@ For what to ask about experience, dates, proof and price, read [what to ask any 
 
 A foreign person (not a US citizen or resident alien) who is not eligible for a US Social Security number (SSN), and has a permanent address outside the US, [can get a PTIN](https://www.irs.gov/tax-professionals/frequently-asked-questions-do-i-need-a-ptin) without one, after proving identity and foreign status.
 
-The application for that, [Form 8946](https://www.irs.gov/pub/irs-pdf/f8946.pdf), carries a warning: "If you're a foreign preparer that resides outside of the U.S. and you obtain a PTIN without a Social Security number, you are not authorized to prepare returns in the U.S. for compensation." We found no IRS text that explains what "in the U.S." means there. If that warning worries you, choose a US CPA, EA or attorney.
+The application for that, [Form 8946](https://www.irs.gov/pub/irs-pdf/f8946.pdf), carries a warning: "If you're a foreign preparer that resides outside of the U.S. and you obtain a PTIN without a Social Security number, you are not authorized to prepare returns in the U.S. for compensation." We found no IRS text that explains what "in the U.S." means there.
+
+Three other official texts cover preparers who work abroad:
+
+- Treasury's [2010 PTIN rules](https://www.federalregister.gov/documents/2010/09/30/2010-24653/furnishing-identifying-number-of-tax-return-preparer): "The final regulations apply to tax return preparers regardless of United States or foreign citizenship or residency."
+- The [regulation that defines a preparer](https://www.law.cornell.edu/cfr/text/26/301.7701-15) includes a person who prepares a return "outside the United States", whatever that person's nationality, residence or place of business.
+- [Revenue Procedure 2010-41](https://www.irs.gov/pub/irs-drop/rp-10-41.pdf) set up the PTIN route for foreign persons without an SSN. Its example is someone who "may prepare returns for United States taxpayers living in a foreign country".
+
+We read them to mean that a preparer with a PTIN can work from outside the US. That is our reading, not an IRS ruling, and we sell this service from India. If the Form 8946 warning worries you, choose a US CPA, EA or attorney.
 
 ## Who Signs the Pro Forma 1120?
 
@@ -125,7 +136,7 @@ Yes, with a PTIN.
 
 ### Can a CA or accountant in my own country prepare it?
 
-A home-country title such as CA is not a US credential. For paid federal preparation, the IRS looks for a PTIN. Read the Form 8946 warning above.
+A home-country title such as CA is not a US credential. For paid federal preparation, the IRS looks for a PTIN. Read [what the IRS says about preparers outside the US](#can-a-preparer-outside-the-us-do-it) first.
 
 ### Can my preparer help if the IRS sends a penalty notice?
 

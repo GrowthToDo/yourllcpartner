@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
 import { countries, COUNTRY_INDEX } from '../../data/countries';
 
 const title = 'US LLC Tax by Country: Form 5472 From Where You Live';
@@ -21,7 +22,12 @@ const description = 'Own a US LLC and live outside the US? Pick your country: In
       ))}
     </ul>
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Your country is not on the list?"
+    text="We work with owners in other countries too, and file the US forms only. Gautham replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I live outside the US and own a US LLC. Can you do my 2026 filing?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
 <style>
   .card-title { font: 700 19px/1.3 var(--sans); }

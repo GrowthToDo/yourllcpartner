@@ -3,27 +3,28 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Price from '../components/Price.astro';
 import { services } from '../data/services';
-import { OFFER_ON, OFFER_HEADLINE, OFFER_TERMS, waLink } from '../config';
+import { OFFER_ON, OFFER_HEADLINE, OFFER_TERMS, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, waLink } from '../config';
 const [main, ...others] = services;
 const relatedText = 'Hi Gautham, my US LLC has loans or dealings with my family or my other companies. What is the exact price for my 2026 Form 5472?';
 import TalkTo from '../components/TalkTo.astro';
 ---
-<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004 and Form 1065, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description={`Form 5472 filing $249${OFFER_ON ? ' ($149 for the first 27 LLCs)' : ''}, Form 1065 from $499, Form 7004 $49${OFFER_ON ? ' ($19)' : ''}. Tax year 2026 prices for non-US owners of US LLCs.`} crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
     <h1>Form 5472 and Form 1065 filing prices</h1>
     <p class="sub">Clear prices, in writing, before you pay. For founders outside the US who own a US LLC.</p>
     {OFFER_ON && <p class="offer-pill">{OFFER_HEADLINE}</p>}
     <TalkTo />
+    {SHOW_EXPERIENCE_LINE && <p class="proof">{EXPERIENCE_LINE}</p>}
     <h2 class="group-label">Form 5472</h2>
     <ul class="grid cols-2 grouped rows-4">
-      <li class="card raised featured"><h3>Form 5472, standard</h3><Price s={main} /><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><div class="card-act"><a class="btn" href={waLink(main.waText)}>Start on WhatsApp</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
-      <li class="card raised"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p><div class="card-act"><a class="btn" href={waLink(relatedText)}>Start on WhatsApp</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+      <li class="card raised featured"><h3>Form 5472, standard</h3><Price s={main} /><div><p>Single-member LLC. Your only dealings with the LLC are money in and money out.</p><ul class="card-trust"><li>Bank statements checked for reportable items</li><li>You approve the forms before we send them</li><li>Fax report as proof of sending</li></ul></div><div class="card-act"><a class="btn" href={waLink(main.waText)}>Start on WhatsApp</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
+      <li class="card raised"><h3>Form 5472, with related dealings</h3><div class="price">From $349</div><div><p>Single-member LLC. Loans, your family or other companies of yours, or imports from them.</p><ul class="card-trust"><li>Bank statements checked for reportable items</li><li>You approve the forms before we send them</li><li>Fax report as proof of sending</li></ul></div><div class="card-act"><a class="btn" href={waLink(relatedText)}>Start on WhatsApp</a><a class="more" href="/services/form-5472-filing/">What is included</a></div></li>
     </ul>
     <h2 class="group-label">Other filings</h2>
     <ul class="grid grouped rows-4">
       {others.map((s) => <li class="card raised"><h3>{s.name}</h3><Price s={s} /><p>{s.summary}</p><div class="card-act"><a class="btn" href={waLink(s.waText)}>Start on WhatsApp</a><a class="more" href={`/services/${s.slug}/`}>What is included</a></div></li>)}
     </ul>
-    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}For Form 1065, we confirm that your case fits before you pay. Comparing prices? See <a href="/resources/form-5472-filing-cost/">what Form 5472 filing costs</a>, <a href="/resources/form-5472-filing-options/">12 Form 5472 filing services compared</a> or <a href="/resources/multi-member-llc-tax-filing-services/">Form 1065 filing services compared</a>.</div>
+    <div class="notice">{OFFER_ON && <Fragment>{OFFER_TERMS}{' '}</Fragment>}For Form 1065, we confirm that your case fits before you pay. Comparing prices? See <a href="/resources/form-5472-filing-cost/">what Form 5472 filing costs</a>, <a href="/resources/form-5472-filing-options/">13 Form 5472 filing services compared</a> or <a href="/resources/multi-member-llc-tax-filing-services/">Form 1065 filing services compared</a>.</div>
   </div>
   <section class="alt">
     <div class="wrap">

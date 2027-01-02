@@ -1,4 +1,5 @@
 import { S } from './sources';
+import { OFFER_ON } from '../config';
 
 export interface Service {
   slug: string; name: string; title: string; description: string; h1: string; summary: string; intro: string;
@@ -9,6 +10,8 @@ export interface Service {
   preparerLine?: string;
   /** The reader gets the fax transmission report (Form 5472 and Form 7004 only). */
   faxProof?: boolean;
+  /** Date and refund promise, shown in the price card. Same terms as the Pricing page. */
+  promise?: string;
   steps: [string, string][]; needs: string[];
   forWho: string[]; included: string[]; notFor: string[];
   /** Explainer sections: heading, then paragraphs (our own HTML, may hold links). */
@@ -36,11 +39,12 @@ const allServices: Service[] = [
     intro: 'No sales in 2026? Your LLC may still have to file. Do not want to fill Form 5472 alone? We prepare it, you check it, we fax it. For non-US owners of a single-member US LLC.',
     price: '$249', offer: '$149', flat: true, priceNote: 'Fixed, when your only dealings with the LLC are money in and money out. Loans, payments with your family or other companies you own, or imports start the price at $349. We tell you the final price in writing before you agree.',
     cardNote: 'From $349 with loans, payments with family or other companies you own, or imports.',
+    promise: 'Send complete documents by 1 April 2027 and we file by 15 April 2027, or we refund our fee. The refund does not cover any IRS penalty.',
     waText: 'Hi Gautham, I own a US LLC and need my 2026 Form 5472 filed.',
     faxProof: true,
     steps: [
       ['Message us', 'Tell us about your LLC on WhatsApp or by email. Gautham replies within two working days and says whether your case fits.'],
-      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements. We tell you how to send them safely. No money in or out in 2026? Confirm “no activity” in writing instead.'],
+      ['Send your statements', 'Once we agree the work, send the LLC’s 2026 bank statements. We tell you how to send them safely. No money in or out in 2026? Confirm “no activity” in writing instead.'],
       ['We prepare, you check', 'We find the reportable items and prepare Form 5472 and the pro forma 1120. You check and approve them.'],
       ['We fax, you get proof', 'We fax the forms to the IRS and send you the fax transmission report.'],
     ],
@@ -95,7 +99,7 @@ const allServices: Service[] = [
     related: [
       ['Formed your LLC in 2026? What you file first', '/resources/first-year-us-llc-filing/'],
       ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
-      ['Best Form 5472 filing service? 12 compared', '/resources/form-5472-filing-options/'],
+      ['Best Form 5472 filing service? 13 compared', '/resources/form-5472-filing-options/'],
       ['What does Form 5472 filing cost?', '/resources/form-5472-filing-cost/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
       ['Do you also need a personal US return?', '/resources/form-1040-nr-llc-owner/'],
@@ -142,17 +146,18 @@ const allServices: Service[] = [
   {
     slug: 'form-1065-filing', name: 'Form 1065 for multi-member LLCs',
     title: 'Form 1065 for LLCs with Non-US Partners | Your LLC Partner',
-    description: 'Form 1065 and Schedules K-1 for simple multi-member US LLCs whose owners live outside the US.',
+    description: 'Form 1065 and Schedules K-1 for a multi-member US LLC with owners outside the US. From $499, due 15 March 2027. You approve it before we send it.',
     h1: 'Form 1065 for US LLCs with non-US partners',
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',
     price: '$499', priceNote: 'We confirm that your case fits and give you the final price in writing.',
     preparerLine: 'Prepared and reviewed by our team. You approve before we file.',
+    promise: 'Send complete documents by 1 March 2027 and we file by 15 March 2027, or we refund our fee. The refund does not cover IRS penalties.',
     waText: 'Hi Gautham, my US LLC has more than one owner. Can you file our Form 1065?',
     steps: [
       ['Message us', 'Tell us about your LLC and its partners. Gautham replies within two working days.'],
       ['We check your case', 'We confirm that it is simple enough for us, and give you the price in writing.'],
-      ['Send your statements', 'After your year closes, send the LLC’s 2026 bank statements.'],
+      ['Send your statements', 'Once we agree the work, send the LLC’s 2026 bank statements.'],
       ['We prepare, you approve', 'Our team prepares Form 1065 and a K-1 for each partner. You approve before we file.'],
     ],
     needs: ['Your LLC’s name, US address and EIN', 'Each partner’s name, home address and share', 'The LLC’s bank statements for 2026'],
@@ -221,3 +226,11 @@ const allServices: Service[] = [
 ];
 
 export const services: Service[] = allServices.filter((s) => !PAUSED.includes(s.slug));
+
+/** One price sentence for boxes and tool results, for example "$149 for the first 27 LLCs, then $249. From $349 with loans, ...". */
+export const priceLine = (slug: string): string => {
+  const s = services.find((x) => x.slug === slug);
+  if (!s) return '';
+  const main = OFFER_ON && s.offer ? `${s.offer} for the first 27 LLCs, then ${s.price}.` : `${s.flat ? '' : 'From '}${s.price}.`;
+  return s.cardNote ? `${main} ${s.cardNote}` : main;
+};

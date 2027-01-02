@@ -1,0 +1,65 @@
+---
+// IRS yearly average rates. Wide screens: every year side by side.
+// Phones: one year at a time, chosen with the year buttons (works without JavaScript).
+import { YEARS, type RATES } from '../data/exchange-rates';
+interface Props { id: string; label: string; rows: typeof RATES }
+const { id, label, rows } = Astro.props;
+---
+<div class="rates">
+  <fieldset class="years">
+    <legend>Show rates for</legend>
+    {YEARS.map((y, i) => <label><input type="radio" name={`${id}-year`} value={y} checked={i === 0} data-rate-year><span>{y}</span></label>)}
+  </fieldset>
+  <div class="table" role="region" aria-label={label} tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Country</th><th scope="col">Currency</th>{YEARS.map((y) => <th scope="col" class={`y${y}`}>{y}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map(([country, currency, ...rates]) => (
+          <tr><th scope="row">{country}</th><td>{currency}</td>{rates.map((r, i) => <td class:list={[`y${YEARS[i]}`, { long: r.length > 12 }]}>{r}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<style>
+  .years { display: none; }
+  .rates th, .rates td { padding: 10px 12px; }
+  .rates td { font-variant-numeric: tabular-nums; }
+  .long { overflow-wrap: anywhere; }
+  @media screen and (max-width: 760px) {
+    .years { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+    .years legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--slate); }
+    .years label { position: relative; display: block; cursor: pointer; }
+    .years input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .years span { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--slate); border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; }
+    .years input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .years input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .rates .table { overflow: visible; margin-top: 12px; }
+    .rates table { min-width: 0; }
+    .rates th, .rates td { padding: 11px 6px; }
+    .rates :is(th, td):first-child { padding-left: 0; }
+    .rates :is(th, td)[class*='y20'] { display: none; padding-right: 0; text-align: right; }
+    .rates td[class*='y20'] { font-weight: 700; color: var(--navy); }
+    /* a 19-character rate stays on one line, so it cannot be misread */
+    .rates td.long { white-space: nowrap; font-size: clamp(10px, 3.3vw, 15px); letter-spacing: -.02em; }
+    .rates:has([value='2025']:checked) .y2025,
+    .rates:has([value='2024']:checked) .y2024,
+    .rates:has([value='2023']:checked) .y2023,
+    .rates:has([value='2022']:checked) .y2022,
+    .rates:has([value='2021']:checked) .y2021 { display: table-cell; }
+    /* the column names stay in view under the site header */
+    .rates thead { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line); }
+  }
+  @media screen and (max-width: 359px) {
+    .rates table { font-size: 13px; }
+    .rates th, .rates td { padding-left: 3px; padding-right: 3px; }
+    .rates td.long { font-size: 9.5px; }
+  }
+</style>
+<script>
+  // Both tables on the page follow the same year.
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('[data-rate-year]')];
+  for (const i of inputs) i.addEventListener('change', () => { for (const o of inputs) if (o.value === i.value) o.checked = true; });
+</script>

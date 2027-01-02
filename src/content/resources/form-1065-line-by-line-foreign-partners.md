@@ -3,7 +3,8 @@ title: "Form 1065 Line-by-Line for Foreign-Owned Multi-Member LLCs (2027 Filing)
 metaTitle: "2026 Form 1065 Line by Line for Foreign-Owned LLCs"
 description: "Own a US LLC with others and live abroad? Fill in the 2026 Form 1065 line by line: Schedule B questions, the partnership representative and each K-1."
 published: 2026-12-21
-updated: 2026-12-21
+updated: 2027-01-02
+checked: 2026-12-21
 author: "sathyanand"
 image: "/images/form-1065-line-by-line/share.png"
 service: { name: "Form 1065 for multi-member LLCs", href: "/services/form-1065-filing/" }
@@ -319,8 +320,6 @@ Send complete documents by 1 March 2027 and we file by the IRS due date, 15 Marc
 
 To weigh other options, [compare filing services](/resources/multi-member-llc-tax-filing-services/).
 
-[Message us on WhatsApp](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20own%20a%20multi-member%20US%20LLC%20from%20outside%20the%20US%20and%20need%20Form%201065%20for%202026.%20What%20do%20you%20need%20from%20me%20to%20start%3F) and tell us your case. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). Send no documents yet.
-
 ## Common Questions
 
 ### Does each foreign partner file a Form 1040-NR?
@@ -338,5 +337,11 @@ It may still have to file if it had expenses; see [who files Form 1065](/resourc
 ### Do partners pay tax only on money they take out?
 
 No. Partners report their share of profit even if they leave it in the LLC. Whether a non-US owner owes US tax on it depends on the source of the income and on any US business.
+
+## Ask Us
+
+Want the return prepared for you? Form 1065 and the K-1s start at $499 for a simple case, and Forms 8804 and 8805 are included if your LLC needs them and your case fits. Send complete documents by 1 March 2027.
+
+[Message us on WhatsApp](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20own%20a%20multi-member%20US%20LLC%20from%20outside%20the%20US%20and%20need%20Form%201065%20for%202026.%20What%20do%20you%20need%20from%20me%20to%20start%3F) and tell us your case. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). Send no documents yet.
 
 *We are not affiliated with the IRS. This post is general information, not tax or legal advice. We cannot represent you before the IRS.*

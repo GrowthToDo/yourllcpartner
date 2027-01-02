@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, waLink } from '../config';
-import { listedPeople } from '../data/team';
+import TalkTo from '../components/TalkTo.astro';
 const checks = [
   'You are the only owner, and whether you are a US person.',
   'Whether the LLC chose to be taxed as a corporation.',
@@ -25,10 +25,7 @@ const groups: [string, number, number][] = [['You and the LLC', 0, 6], ['Money a
 <Base title="How we review your LLC filing | Your LLC Partner" description="Who prepares your filing, what gets checked before it is sent, and what we do not do." crumbs={[{ name: 'How we review', href: '/how-we-review/' }]}>
   <div class="wrap page-head prose">
     <h1>How we review your filing</h1>
-    <a class="team-strip" href="/about/team/">
-      <span class="faces">{listedPeople.map((p) => <img src={p.photo} alt="" width="44" height="44" loading="lazy">)}</span>
-      <span>Meet the team. <u>See&nbsp;who&nbsp;we&nbsp;are</u></span>
-    </a>
+    <TalkTo reviewLink={false} />
     <h2>Who prepares it</h2>
     <p>For Form 5472, your preparer is based in India and holds an IRS Preparer Tax Identification Number (PTIN).</p>
     <p>For Form 1065, our team prepares the return.</p>
@@ -65,12 +62,6 @@ const groups: [string, number, number][] = [['You and the LLC', 0, 6], ['Money a
   />
 </Base>
 <style>
-  .team-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; color: var(--ink); text-decoration: none; font-size: 16px; }
-  .team-strip u { color: var(--navy); font-weight: 600; }
-  .team-strip:hover u { text-decoration-thickness: 2px; }
-  .faces { display: flex; }
-  .faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
-  .faces img + img { margin-left: -10px; }
   .checks-sec { padding: 72px 0; }
   .check-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
   .check-groups h3 { display: flex; flex-direction: column; gap: 2px; }

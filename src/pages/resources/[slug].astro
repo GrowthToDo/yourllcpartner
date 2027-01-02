@@ -9,6 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { byKey, profileHref } from '../../data/team';
 import MidCta from '../../components/MidCta.astro';
 import { waLink } from '../../config';
+import { priceLine } from '../../data/services';
 import { groupOf } from '../../data/guide-groups';
 
 export async function getStaticPaths() {
@@ -32,6 +33,9 @@ const fullTitle = searchTitle.length + 20 <= 60 ? `${searchTitle} | Your LLC Par
 const group = groupOf(post.id);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const midWa = waLink(`Hi Gautham, I read your guide "${d.title}". Can you help with my LLC's 2026 filing?`);
+const slug = d.service.href.split('/')[2];
+const price = priceLine(slug) + (slug === 'form-7004-extension' ? ' Only with our Form 5472 filing.' : '');
+const midText = `${price ? `${d.service.name}: ${price} ` : ''}You approve the forms before we send them. Gautham replies within two working days.`;
 const person = d.author ? byKey(d.author) : null;
 const author = person && profileHref(person) ? { '@type': 'Person', name: person.name, ...(profileHref(person) && { url: abs(profileHref(person)!) }), worksFor: { '@id': abs('/#org') } } : { '@id': abs('/#org') };
 const schema = [{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: abs(path), author, ...(d.image && { image: abs(d.image) }), publisher: { '@id': abs('/#org') } }];
@@ -55,7 +59,7 @@ const schema = [{ '@type': 'Article', headline: d.title, description: d.descript
       </div>
     )}
     <Content />
-    <MidCta hidden title="Want us to handle your 2026 filing?" wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
+    <MidCta hidden title="Want us to handle your 2026 filing?" text={midText} wa={midWa} link={[`See ${d.service.name}`, d.service.href]} />
     {closingHtml && <ClosingCta html={closingHtml} wa={midWa} />}
     {!d.ownEnding && <p>Need it done for you? See <a href={d.service.href}>{d.service.name}</a>.</p>}
     <GuideSources checked={fmt(d.checked ?? d.updated)} links={d.sources} notesHtml={sourceNotesHtml} />

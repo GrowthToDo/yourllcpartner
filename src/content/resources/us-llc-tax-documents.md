@@ -2,7 +2,8 @@
 title: "Documents You Need Before Your US LLC Tax Filing (Checklist)"
 description: "The papers a foreign-owned US LLC needs before Form 5472 or Form 1065: EIN letter, SS-4, statements, owner details, and how to send them safely."
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-02
+checked: 2026-12-17
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 ownEnding: true
@@ -12,9 +13,7 @@ sources:
   - ["IRS Instructions for Form 1065", "https://www.irs.gov/instructions/i1065"]
 ---
 
-Gather six things before anyone files your LLC's return.
-
-Living abroad? We wrote country guides for owners in [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/) and [United Arab Emirates](/us-llc-tax/uae/).
+**Gather six things before anyone files your LLC's 2026 return.** They should be complete by 1 April 2027 for an LLC with one owner, or by 1 March 2027 for two or more, if we file for you.
 
 1. The EIN letter.
 2. Form SS-4, if you have it.
@@ -25,7 +24,7 @@ Living abroad? We wrote country guides for owners in [Canada](/us-llc-tax/canada
 
 Send nothing until you have signed our consent form and received our upload instructions.
 
-This guide lists what we ask for.
+This guide lists what we ask for. For rules in your own country, see our pages for [Canada](/us-llc-tax/canada/), [India](/us-llc-tax/india/), the [United Kingdom](/us-llc-tax/uk/), [Spain](/us-llc-tax/spain/) and the [United Arab Emirates](/us-llc-tax/uae/).
 
 ## At a glance
 

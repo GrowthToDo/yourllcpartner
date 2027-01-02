@@ -5,9 +5,9 @@ const { id, label = 'Not ready yet? Leave your email and we will keep you posted
 ---
 <form class="wait" data-source={id} data-url={WAITLIST_URL} novalidate>
   <label for={id}>{label}</label>
-  <div class="row"><input id={id} name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Keep me posted</button></div>
+  <div class="row"><input id={id} name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby={`${id}-status`} required><button class="btn" type="submit">Keep me posted</button></div>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="status" role="status">We will only email you about this service. See our <a href="/privacy/">privacy note</a>.</p>
+  <p class="status" id={`${id}-status`} role="status">We will only email you about this service. See our <a href="/privacy/">privacy note</a>.</p>
 </form>
 <script>
   document.querySelectorAll<HTMLFormElement>('.wait').forEach((f) => {
@@ -17,12 +17,13 @@ const { id, label = 'Not ready yet? Leave your email and we will keep you posted
       const trap = f.elements.namedItem('website') as HTMLInputElement;
       const btn = f.querySelector('button')!;
       const status = f.querySelector('.status')!;
-      if (!input.value.trim() || !input.checkValidity()) { status.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+      if (!input.value.trim() || !input.checkValidity()) { status.textContent = 'Please enter a valid email address.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      input.removeAttribute('aria-invalid');
       btn.disabled = true;
       status.textContent = 'Saving...';
       fetch(f.dataset.url!, { method: 'POST', body: new URLSearchParams({ email: input.value.trim(), website: trap.value, source: f.dataset.source! }) })
         .then((r) => r.json())
-        .then((d) => { if (!d.ok) throw new Error(); input.value = ''; status.textContent = 'Thank you. You are on the list.';
+        .then((d) => { if (!d.ok) throw new Error(); input.value = ''; status.textContent = 'Thank you. You are on the list. Form 1065 is due 15 March 2027 and Form 5472 is due 15 April 2027. Have a question now? Message us on WhatsApp or by email.';
           if (!trap.value) (window as any).gtag?.('event', 'generate_lead', { method: f.dataset.source });
         })
         .catch(() => { status.textContent = 'That did not go through. Please try again.'; })

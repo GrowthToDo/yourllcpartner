@@ -3,7 +3,8 @@ title: "Form 5472 Instructions for a Foreign-Owned LLC, Box by Box"
 metaTitle: "Form 5472 Instructions for Foreign-Owned LLCs, Box by Box"
 description: "Form 5472 instructions in plain words for a US LLC with one non-US owner: which boxes to fill, which to skip, the Part V statement and a full example."
 published: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
+checked: 2026-12-29
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
