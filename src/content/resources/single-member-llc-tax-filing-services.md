@@ -19,10 +19,10 @@ sources:
 
 **If you own a US LLC alone, live outside the US and have no US trade or business, you usually need one filing: Form 5472 with a pro forma 1120.** It applies if the LLC had reportable dealings, such as money you put in, and for tax year 2026 it is due 15 April 2027. We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026. We read Form5472 Prep and nonresident.tax again on 2 January 2027.
 
-- **Form 5472 only:** the lowest price we found listed is $149, at Form5472 Prep and in our launch offer.
+- **Form 5472 only:** the lowest price we found with IRS faxing included is $149, at Form5472 Prep and in our launch offer.
 - **You also run a US business:** you may owe a personal Form 1040-NR. We are not selling that return.
 - **Corporate tax election:** the LLC files a real Form 1120. Ask a US CPA, enrolled agent or attorney.
-- **Tax year:** Form5472 Prep takes pre-orders for 2026. The other pages we read do not clearly say that they sell Form 5472 for 2026. Ask before you pay.
+- **Tax year:** nonresident.tax says it prepares tax year 2026, and Form5472 Prep takes 2026 pre-orders (both read 2 January 2027). Ask the rest before you pay.
 
 This covers owners who are not US citizens or residents and live outside the US. Two or more owners? Read [the multi-member LLC comparison](/resources/multi-member-llc-tax-filing-services/).
 
@@ -83,11 +83,11 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 
 | Service | Form 5472 price | 1040-NR | Who signs or reviews | Tax years stated |
 |---|---|---|---|---|
-| Your LLC Partner | $149 offer, then $249 | Not sold | You sign the return | 2026 |
-| Form5472 Prep | $149 | Not found | A PTIN-holding accountant reviews, you sign | 2026 by pre-order |
+| Your LLC Partner | $149 offer, then $249 | Not sold | Our preparer and you both sign | 2026 |
+| Form5472 Prep | $149 | Not found | A PTIN-holding accountant reviews, you sign | 2026 pre-orders |
 | US LLC Filings | $299 | Not found | You review and sign | Not stated |
 | 1040 Abroad | $300 | $500 | Not stated | Not stated |
-| nonresident.tax | $399 | Adds $500 | You sign by hand | 2027 not open; 2026 not stated for Form 5472 |
+| nonresident.tax | $399 | Adds $500 | You sign by hand | 2023 to 2026, if no US business activity |
 | Taxes for Expats | $750 | $525 | CPA guidance, signer not stated | Not stated |
 | Collie Tax | From $799 a year | Not stated for this price | CPA or EA | Not stated |
 
@@ -100,7 +100,7 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 **Case B, Form 5472 plus 1040-NR:**
 
 - **1040 Abroad:** $300 plus $500 is $800.
-- **nonresident.tax:** $399, plus $500 for US business activity on orders from 1 January 2027, is $899.
+- **nonresident.tax:** $399, plus $500 for US business activity, is $899.
 - **Taxes for Expats:** $750 plus $525 is $1,275. A state return is $160 more, and its page says a diligence fee may apply.
 - **Globalfy:** its Essential plan is $1,308 a year and lists "1040NR + Sch. C" with 5472.
 
@@ -156,9 +156,9 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 **Best for:** one seller for both returns, including the ITIN application form.
 
-**Price:** $399 per filing for a single-member LLC. Its page says US business activity adds $500 on orders from 1 January 2027. Without an ITIN, its page says it also prepares Form W-7 and you mail that package.
+**Price:** $399 per filing for a single-member LLC. Its page says US business activity adds $500. Without an ITIN, its page says it also prepares Form W-7 and you mail that package.
 
-**Watch out:** in December its page said it was not preparing 2026 returns yet. On 2 January 2027 that line was gone, but the page did not say that Form 5472 for 2026 is open. It does not prepare a return for other personal US income.
+**Watch out:** it does not prepare a return for other personal US income.
 
 ### 6. Taxes for Expats
 
