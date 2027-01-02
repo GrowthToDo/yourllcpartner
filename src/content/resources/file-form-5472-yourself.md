@@ -173,6 +173,8 @@ We would not push you toward paying anyone if all of this fits:
 
 For that LLC, most of the work is the attached statement for Part V and the fax. File it yourself. The form and instructions are free on irs.gov, and our [free tools](/tools/) help you check what to report.
 
+<span data-needs="/compare/form-5472-software/">Wondering if a program would help? See [Form 5472 software compared](/compare/form-5472-software/).</span>
+
 ## When to get help
 
 Consider help if any of these is true:

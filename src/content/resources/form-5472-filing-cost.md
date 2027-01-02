@@ -73,6 +73,8 @@ Four notes on the table:
 - **Firstbase's page footer is dated 2025.** Check that $899 is its price for tax year 2026. A separate $1,799 on the same page belongs to C-Corps and multi-member LLCs.
 - **US LLC Filings says updated pricing is available on request.** See its banner above.
 
+<span data-needs="/compare/5472direct-vs-form5472-prep/">Both $149 providers, side by side: [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
+
 ## What to check against any price
 
 When a page says "flat" or "all-in", check six things. A missing answer on any of them is a question to ask before you pay.

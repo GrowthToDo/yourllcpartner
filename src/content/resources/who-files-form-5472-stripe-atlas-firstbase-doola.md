@@ -66,6 +66,8 @@ Atlas also says it partners with tax and accounting professionals who can help y
 
 **If you used Atlas:** unless you have separately hired someone for this filing, plan on arranging it. That means Form 5472 with a pro forma 1120, a mostly blank company return that carries it. If you hired a partner or an accountant, ask them in writing whether Form 5472 and the pro forma 1120 are included.
 
+<span data-needs="/blog/stripe-atlas-pricing/">For every yearly bill an Atlas LLC gets, see [Stripe Atlas pricing](/blog/stripe-atlas-pricing/).</span>
+
 ## Which Firstbase plan has Form 5472?
 
 Firstbase sells formation (Start) separately from tax filing. Its Firstbase One bundle includes tax filing along with accounting, registered agent and mailroom.
@@ -105,6 +107,8 @@ The [tax filing page](https://www.doola.com/tax-filing/) shows a 15 April 2027 d
 
 **If you are on Starter or Pulse:** add the filing from your dashboard, or hire someone else.
 
+<span data-needs="/alternatives/doola/">Want only the filing? Compare [doola alternatives](/alternatives/doola/).</span>
+
 ## How do you check what you bought?
 
 1. **Find your invoice or receipt** and read the plan name. Match it to the table above. Plans change, so an older purchase may differ.
@@ -112,6 +116,8 @@ The [tax filing page](https://www.doola.com/tax-filing/) shows a 15 April 2027 d
 3. **Ask in writing.** Send your provider this: "Does my plan include Form 5472 and the pro forma 1120 for tax year 2026? Who sends it, and by what date do you need my information?"
 
 Not sure after that? Message Gautham your formation company and plan name [on WhatsApp](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20LLC%20through%20a%20formation%20company%20and%20I%20am%20not%20sure%20my%20plan%20includes%20Form%205472.%20What%20do%20you%20need%20from%20me%3F) and ask what we need to start.
+
+<span data-needs="/compare/stripe-atlas-vs-doola/">Still choosing a formation company? See [Stripe Atlas vs doola, with yearly costs](/compare/stripe-atlas-vs-doola/).</span>
 
 ## Five questions to ask whoever files it
 

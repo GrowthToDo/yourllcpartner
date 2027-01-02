@@ -143,9 +143,13 @@ You fill in Form 5472 and the pro forma 1120 from the free IRS forms, then fax o
 
 A tool asks questions and prints the forms. You sign and send them. ForeignLLCTax is one example: it lists $49 one-time, and you sign and send the forms yourself. A tool saves typing. It does not decide for you what is reportable.
 
+<span data-needs="/compare/form-5472-software/">Thinking about TurboTax or TaxAct? See [what tax software can and cannot do with Form 5472](/compare/form-5472-software/).</span>
+
 ### 3. A low-cost filing service
 
 These companies take your answers online, prepare the forms, and file them for you. Most fax them. Most of their pages list $149 to $399 for a single-member LLC. Some add a person who reviews your forms. Some add help with IRS letters about their own work. Some take missed years.
+
+<span data-needs="/compare/5472direct-vs-form5472-prep/">Down to the two lowest-priced ones? Read [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
 
 ### 4. A CPA firm
 
@@ -156,6 +160,8 @@ Illuminous Accounting is one CPA firm that publishes a price: from US$425 per ye
 ### 5. A formation company's tax filing
 
 Some formation companies also sell this filing, alone or inside a larger plan. Firstbase lists $899 a year for its tax package for a non-US-owned single-member LLC; its page footer is dated 2025, so we could not confirm the price is current for tax year 2026. ExpressFormations lists $399 a year, and says its Pro and Enterprise plans include it. If you only need the filing, compare the price with a flat-price service. <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Formed with Atlas, Firstbase or doola? See [who files your Form 5472](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span>
+
+<span data-needs="/alternatives/doola/">Paying for a doola plan? See [doola alternatives for the tax filing alone](/alternatives/doola/).</span>
 
 ### 6. Us
 

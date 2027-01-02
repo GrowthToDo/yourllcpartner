@@ -109,6 +109,10 @@ The state fee is not an IRS filing, and an IRS extension does not move it. We do
 - **Wyoming:** an annual report due on the first day of the month the LLC was formed, at least $60. Say you formed a Wyoming LLC in September 2026: by that rule your first report is due 1 September 2027. For a January formation that is 1 January 2027, so check now.
 - **Any other state:** check the Secretary of State's site. Dates and fees differ.
 
+<span data-needs="/blog/stripe-atlas-pricing/">Used Stripe Atlas? See [your bills in year one and after](/blog/stripe-atlas-pricing/).</span>
+
+<span data-needs="/compare/stripe-atlas-vs-doola/">Comparing formation companies? See [Stripe Atlas vs doola](/compare/stripe-atlas-vs-doola/).</span>
+
 ## What else might apply?
 
 | Item | Your first year |

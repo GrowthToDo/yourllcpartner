@@ -134,6 +134,8 @@ These totals use only the page prices above, read on 2 January 2027. We did not 
 
 The third column is the case that triggers withholding for foreign partners. Forms 8804 and 8805 enter there: see the next section.
 
+<span data-needs="/blog/form-1065-filing-cost/">For totals with three and four owners, see [what Form 1065 filing costs](/blog/form-1065-filing-cost/).</span>
+
 ## Do you need Forms 8804 and 8805 too?
 
 It depends on whether the LLC has US business income.

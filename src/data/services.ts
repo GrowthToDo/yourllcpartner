@@ -103,6 +103,8 @@ const allServices: Service[] = [
       ['What does Form 5472 filing cost?', '/resources/form-5472-filing-cost/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
       ['Do you also need a personal US return?', '/resources/form-1040-nr-llc-owner/'],
+      ['On a doola plan? Who else can file', '/alternatives/doola/'],
+      ['Can TurboTax or TaxAct file Form 5472?', '/compare/form-5472-software/'],
       ['More than one owner? See Form 1065', '/services/form-1065-filing/'],
     ],
   },
@@ -191,7 +193,7 @@ const allServices: Service[] = [
       ['Who replies, and how fast?', 'Gautham. He replies within two working days, on WhatsApp or by email.'],
     ],
     sources: [S.i1065, S.i7004, S.reg6031, S.rp2532],
-    related: [['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/'], ['Form 1065 line by line', '/resources/form-1065-line-by-line-foreign-partners/'], ['Form 1065 filing services compared', '/resources/multi-member-llc-tax-filing-services/']],
+    related: [['What does Form 1065 filing cost?', '/blog/form-1065-filing-cost/'], ['Only one owner? See Form 5472 filing', '/services/form-5472-filing/'], ['What changed on the 2026 Form 1065', '/resources/form-1065-2026-changes/'], ['Form 1065 line by line', '/resources/form-1065-line-by-line-foreign-partners/'], ['Form 1065 filing services compared', '/resources/multi-member-llc-tax-filing-services/']],
   },
   {
     slug: '1040-nr-filing', name: 'Form 1040-NR for owners',

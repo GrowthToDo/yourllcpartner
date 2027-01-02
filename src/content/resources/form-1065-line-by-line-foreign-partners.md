@@ -320,6 +320,10 @@ Send complete documents by 1 March 2027 and we file by the IRS due date, 15 Marc
 
 To weigh other options, [compare filing services](/resources/multi-member-llc-tax-filing-services/).
 
+<span data-needs="/blog/form-1065-filing-cost/">Handing it over? See [what Form 1065 filing costs](/blog/form-1065-filing-cost/).</span>
+
+<span data-needs="/compare/form-5472-software/">Using a program? See [what TurboTax and TaxAct cover](/compare/form-5472-software/).</span>
+
 ## Common Questions
 
 ### Does each foreign partner file a Form 1040-NR?
