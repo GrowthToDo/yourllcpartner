@@ -110,6 +110,8 @@ We prepare Forms 8804 and 8805 as part of our Form 1065 price, from $499, once w
 
 Partners in two countries? [Message us on WhatsApp](https://wa.me/919400474785) before you collect documents. We tell you early if your case fits.
 
+<span data-needs="/blog/form-1065-filing-cost/">See [what other providers charge for Form 1065](/blog/form-1065-filing-cost/), with totals for two, three and four owners.</span>
+
 ## You May Not Need Us
 
 - If your LLC has one owner, you do not file a 1065. See [Form 5472](/services/form-5472-filing/).

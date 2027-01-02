@@ -1,6 +1,6 @@
 ---
 title: "Best Form 1065 Filing Service for Multi-Member LLCs (2027)"
-description: "Form 1065 for a multi-member LLC with non-US partners: 11 services compared, $349 to $1,999, plus the $260 per partner per month late penalty and who signs."
+description: "Form 1065 for a multi-member LLC with non-US partners: 11 services compared, $349 to $1,999 for one return, plus the $260 per partner per month late penalty and who signs."
 published: 2026-12-21
 updated: 2027-01-02
 checked: 2027-01-02
@@ -17,7 +17,7 @@ sources:
   - ["IRS Instructions for Form 5472, checked 2026-12-17", "https://www.irs.gov/instructions/i5472"]
 ---
 
-**Filing Form 1065 for a multi-member LLC costs from $349 to $1,999 on the provider pages we read. We charge from $499 for a simple LLC with two or three partners.** Our price includes Forms 8804 and 8805, the withholding forms for foreign partners, once we confirm that your case fits. The return is due 15 March 2027, and a late one costs $260 per partner per month. Send us complete documents by 1 March 2027 and we file by the due date, or we refund our fee. The refund does not cover IRS penalties.
+**For a simple multi-member LLC with owners abroad, our pick is our own service: from $499, with a filing-date promise. Easyfiling lists the lowest starting price, $349. If you need someone who can speak to the IRS for you, hire a US CPA or enrolled agent.** One return costs $349 to $1,999 on the provider pages we read, and the yearly packages we compare list $827 to $2,499. Our price includes Forms 8804 and 8805, the withholding forms for foreign partners, once we confirm that your case fits. The return is due 15 March 2027, and a late one costs $260 per partner per month. Send us complete documents by 1 March 2027 and we file by the due date, or we refund our fee. The refund does not cover IRS penalties.
 
 This guide covers the 2027 filing season, which is tax year 2026. It is for a multi-member LLC: a US LLC with two or more owners and no corporate tax election. Some or all owners live outside the US. That LLC usually files Form 1065 with a Schedule K-1 for each partner. One owner only? Read our [single-member LLC filing services guide](/resources/single-member-llc-tax-filing-services/) or the [Form 5472 comparison](/resources/form-5472-filing-options/). Not sure which form is yours? See [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 
@@ -33,7 +33,7 @@ We sell one of the options below, so we also say where the others fit better. We
 | Foreign-partner forms with their own published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
 | The lowest listed price | Easyfiling, Form5472.online | From $349: the page says the price depends on entity type and transaction volume. Or $578 with IRS sending for two members and no activity at all, $677 with activity |
 | A rival with a flat one-return price | Greenback, Taxes for Expats, Nonresident Tax, Z-Tax | $800, $800, from $899 and from $900. Greenback and Taxes for Expats mainly serve US expats: ask whether they take non-US partners. Nonresident Tax takes only LLCs whose members are all foreign individuals, with no US business or investment income |
-| Formation, bookkeeping or tax in one yearly fee | A bundle: Firstbase, Doola, Globalfy, Easyfiling | $1,799, $1,999, $1,308 and from $999 a year. Check what each includes. Globalfy says a plan must be active at least 30 days before the tax year ends, so a new plan may not cover 2026 |
+| Formation, bookkeeping or tax in one yearly fee | A bundle: Form5472.online, Easyfiling, Globalfy, Firstbase, Doola, Nonresident Tax | $926 (with activity), $999, $1,308, $1,799, $1,999 and $2,499 a year, most plus state fees. Check what each includes. Globalfy says a plan must be active at least 30 days before the tax year ends, so a new plan may not cover 2026 |
 | A return where the LLC has US business income and withholding | [Your LLC Partner](/services/form-1065-filing/), Cleer, Taxes for Expats, or a US tax professional | We include Forms 8804 and 8805 from $499, once we confirm your case fits. The two rivals publish prices for them |
 | A professional who can speak to the IRS for you | A US CPA, enrolled agent or attorney | IRS Topic 254: only they "can represent taxpayers before the IRS in all matters" |
 | A one-owner LLC | Not this guide | See [Form 5472 filing services](/resources/form-5472-filing-options/) |
@@ -73,7 +73,7 @@ Forms 8804 and 8805 are part of the price, once we confirm that your case fits. 
 | Nonresident Tax | One return, no US business or investment income | From $899; $1,500 late | $75 per K-1 after two | 8804 and 8805 not named |
 | Globalfy | Yearly package | $1,308 a year, plus state fees | No K-1 price stated; each partner's own 1040-NR is $195 | 8804 and 8805 included |
 | Firstbase | Yearly package | $1,799 a year | "Unlimited Forms K1 and 1065" | Not stated |
-| Doola | Yearly package | $1,999 a year, plus state fees | Not stated | Not stated |
+| Doola | Yearly package | $1,999 a year, plus state fees | Not stated | Its help calendar says 8804 and 8805 come with the 1065 filing, depending on the plan |
 | [**Your LLC Partner**](/services/form-1065-filing/) | One return | **From $499** | Final price in writing | 8804 and 8805 included, if your case fits |
 
 "Not stated" means the page we read does not say. The company may say it elsewhere. If a cell matters to you, ask in writing.
@@ -95,13 +95,13 @@ Greenback and Taxes for Expats mainly serve US expats. Greenback's page describe
 | Form5472.online | $529 for two members, plus $49 to send it to the IRS, plus $99 if the LLC had any income, expense or owner payment. Paying a registered agent counts. Members after two: $99 each | Says 8804 and 8805 may be needed. No price |
 | Globalfy | Essential plan: $1,308 a year. Lists "Federal Tax Filings (1040NR + Sch. C, 1120, 1065, K1, 5472)". Monthly bookkeeping and state fees excluded. Multi-member LLCs: "$195/1040NR" | Terms list "Forms 8804/8805 for withholding tax on effectively connected income" |
 | Firstbase | "$1,799" a year, "C-Corps & Multi-Member LLCs" package. "Unlimited Forms K1 and 1065", unlimited state returns, extension "if needed" | Not stated |
-| Doola | "Tax and Compliance" $1,999 a year plus state fees. The tax page names "Form 1065, US Return of Partnership Income + K-1 Forms" but not which plan covers it | Not stated |
+| Doola | "Tax and Compliance" $1,999 a year plus state fees. The tax page names "Form 1065, US Return of Partnership Income + K-1 Forms" but not which plan covers it | Its help calendar says of Form 1065: "The above includes Form 8804 & 8805." It depends on the service you bought |
 | Nonresident Tax | Form 1065 "starts at $899 ($1,500 late)" with two Schedules K-1; each further one $75. Tax years 2023 to 2026. Names its own partnership representative on the return, and mails it. Every member must be a foreign individual, and the LLC must have no US business or investment income. Not offered if members changed during the year | Schedules B-1, K-2 and K-3 "where they are required". 8804 and 8805 not named |
 | **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
 - **The base price is not the total.** Form5472.online, Nonresident Tax, Greenback, Cleer and Z-Tax charge for extra partners. Taxes for Expats charges for extra forms. Add every form your case needs before you compare.
-- **Among the rivals, only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy includes them in its yearly plan. We include them from $499, if your case fits.
-- **Bundles hide the 1065 price.** Globalfy, Firstbase and Doola sell a yearly package. You cannot see what the 1065 part costs alone.
+- **Among the rivals, only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy includes them in its yearly plan, and doola says they come with its Form 1065 filing, depending on the plan. We include them from $499, if your case fits.
+- **Bundles hide the 1065 price.** Globalfy, Firstbase and Doola sell yearly packages, so the 1065 part is hard to price alone. An older doola help page lists $1,500 a year for a tax filing alone. Ask for today's price.
 - **A page may not be written for you.** Greenback and Taxes for Expats name US expats as their main audience.
 
 ### Who prepares it, how it is filed, and the remedy
@@ -112,27 +112,22 @@ Most pages do not say who prepares the return or how it is filed. Greenback's bu
 
 **Our promise, in writing:** send complete documents by 1 March 2027. We file by 15 March 2027, or we refund our fee. The refund does not cover IRS penalties. A price with no date promise leaves the late penalty with you.
 
-## What a multi-member LLC pays: three worked examples
+## What it costs if the LLC has US business income
 
-These totals use only the page prices above, read on 2 January 2027. We did not request a quote from any company. Your total depends on your income, your states and your forms. Cleer's page says how many K-1s its base price covers, and Greenback's says how many partners. For the others we show the extra-partner price as stated.
+This is the case that triggers withholding for foreign partners, so Forms 8804 and 8805 join the return. These figures are for two partners, from pages read on 2 January 2027.
 
-**Worked totals from page prices**
+| Company | Form 1065 with Forms 8804 and 8805 |
+|---|---|
+| [**Your LLC Partner**](/services/form-1065-filing/) | From $499, forms included, if your case fits. We confirm the exact price before you pay |
+| Cleer | LLC package $599 to $1,499: lists both forms, but not Schedules K-2 and K-3. Foreign-partner package $999 to $1,999: up to 3 of each form, extras $249 each. Ask which one you need |
+| Globalfy | $1,308 a year, plus state fees, both forms included |
+| doola | $1,999 a year, plus state fees. It says both forms come with Form 1065, depending on the plan |
+| Taxes for Expats | $1,600 ($800 plus $800). Its page does not say how many partners that covers |
+| Nonresident Tax | Not offered |
 
-| Company | 2 partners, no US business income | 3 partners | 2 partners, US business income (8804 and 8805) |
-|---|---|---|---|
-| Easyfiling | From $349 | From $349 | Not stated |
-| Form5472.online, LLC with activity | $677 | $776 ($677 plus $99) | Not stated |
-| Nonresident Tax | $899 | $974 ($899 plus $75) | Not offered |
-| Taxes for Expats | $800 | Not stated | $1,600 ($800 plus $800) |
-| Z-Tax | From $900 | From $900 plus from $100 per added partner | Not mentioned |
-| Cleer | $999 to $1,999 by tier | Same tier price (3 K-1s included) | Same tier price (up to 3 of each included). Extras $249 each |
-| Greenback | $800, if it takes your case | $895 ($800 plus $95), if it takes your case | Not stated |
-| 1040 Abroad | $1,000 | $1,000 (no per-partner price stated) | Not mentioned |
-| Firstbase | $1,799 a year | $1,799 a year, unlimited K-1s | Not stated |
-| Globalfy | $1,308 a year | $1,308 a year | $1,308 a year, 8804 and 8805 included |
-| [**Your LLC Partner**](/services/form-1065-filing/) | From $499. Final price in writing | From $499. Final price in writing | From $499, forms included, if your case fits. Final price in writing |
+Easyfiling, Form5472.online, Z-Tax, Greenback, 1040 Abroad and Firstbase state no price for this case on the pages we read.
 
-The third column is the case that triggers withholding for foreign partners. Forms 8804 and 8805 enter there: see the next section.
+<span data-needs="/blog/form-1065-filing-cost/">No US business income? See [what Form 1065 filing costs](/blog/form-1065-filing-cost/) for two, three and four owners.</span>
 
 ## Do you need Forms 8804 and 8805 too?
 
@@ -218,7 +213,7 @@ Usually yes, if the LLC is a partnership. The IRS says every domestic partnershi
 
 Not as a partnership, by our reading. The Form 5472 instructions call a foreign-owned US disregarded entity one "wholly owned by a foreign person." A two-owner LLC taxed as a partnership is not wholly owned by one person. If your LLC elected corporate treatment, the answer can change. Check your classification first.
 
-### Why do prices run from $349 to $1,999?
+### Why do prices for one return run from $349 to $1,999?
 
 Scope differs. Providers count partners, forms and states differently. Some include K-1s, some charge per K-1, and some sell a yearly bundle. Our "from $499" is for a simple case that we confirm in writing. Easyfiling's $349 is a starting price too. Ask each company for the final price in writing, with every form listed.
 

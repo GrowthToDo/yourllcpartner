@@ -90,6 +90,8 @@ The Delaware tax and your IRS filing are separate.
 
 Paying Delaware does not file anything with the IRS, and the reverse is also true. A founder can be current with one and behind on the other. Our [US LLC filing deadlines tool](/tools/llc-tax-deadlines/) lists both dates and builds a calendar file. The [Delaware tax calculator](/tools/delaware-franchise-tax-calculator/) shows the $400. For the federal side, read [what Form 5472 is and who files it](/resources/form-5472-foreign-owned-llc/). For all dates in one table, see the [annual compliance calendar](/resources/us-llc-compliance-calendar/).
 
+<span data-needs="/blog/stripe-atlas-pricing/">Formed with Stripe Atlas? See [what an Atlas LLC costs each year](/blog/stripe-atlas-pricing/).</span>
+
 ## When you do not need us
 
 If your only question is the state tax, you do not need us. Pay Delaware on its site, or ask your registered agent. We file federal forms for foreign-owned LLCs. If your LLC had money moving between you and it in 2026, take the free [filing check](/tools/do-i-need-to-file/).

@@ -18,6 +18,16 @@
   status = 301
 
 [[redirects]]
+  from = "/best-services"
+  to = "/best/"
+  status = 301
+
+[[redirects]]
+  from = "/blogs"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
   from = "/comparisons"
   to = "/compare/"
   status = 301

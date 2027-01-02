@@ -2,7 +2,7 @@
 // enters the feed on the build that releases it, never earlier. Submit /rss.xml as a sitemap.
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
-import { isReleased } from '../data/release.mjs';
+import { guidePath, isReleased } from '../data/release.mjs';
 import { BRAND } from '../config';
 
 export async function GET(context) {
@@ -16,7 +16,7 @@ export async function GET(context) {
       title: p.data.title,
       description: p.data.description,
       pubDate: p.data.published,
-      link: `/resources/${p.id}/`,
+      link: guidePath(p.id, p.data.section),
     })),
   });
 }

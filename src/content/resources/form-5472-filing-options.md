@@ -36,11 +36,12 @@ This guide is for the 2027 filing season: the return covers tax year 2026 and is
 
 | If you want | Look at | Why, from their page |
 |---|---|---|
-| The lowest done-for-you price | Form5472 Prep | $149, IRS fax included. It takes pre-orders for tax year 2026 now. 5472Direct lists $149 if you send it yourself, and opens tax year 2026 once the IRS publishes its final 2026 forms |
+| The lowest price with a person's review | Form5472 Prep | $149, IRS fax included. It takes pre-orders for tax year 2026 now. 5472Direct lists $149 if you send it yourself, and opens tax year 2026 once the IRS publishes its final 2026 forms |
 | Help with a missed earlier year, before any IRS notice | Form5472 Prep, 5472Direct | $149 for the first year, then $99 for each extra past year; or $199 for one late year and $348 for two, faxed |
 | A return signed by a US CPA | Illuminous Accounting, Form5472.online | "Prepared and signed by a licensed US CPA", from $425; or $448, and $547 if the LLC had income or expenses |
 | A named preparer and a written promise about penalties | 5472Direct, Form5472.online | 5472Direct names the "US Tax Professional" who signs; publishes a penalty defense guarantee. A $249 option adds a review by a named CPA. Form5472.online names its CPA and publishes a "Zero-Penalty Guarantee" |
 | Formation and tax from one company | ExpressFormations, Firstbase | Both also form companies. The tax filing alone is $399 a year and $899 a year. Formation costs extra, or comes in a larger plan |
+| The lowest price, with no person's review | [Snapfile](https://snapfile.tax/pricing) | $49. Software builds the forms from your answers, you sign online and it faxes them (read 2 January 2027) |
 | To do it yourself, with help | ForeignLLCTax, or the free IRS forms | $49 tool that prints the forms; you sign and send them |
 | A person who reads your bank statements, and a filing-date promise with a refund | Us | $149 for the first 27 LLCs until 15 March 2027, then $249 |
 | Two or more owners | A Form 1065 preparer, us included | Form 5472 is usually not your form. [Our Form 1065 service](/services/form-1065-filing/) |
@@ -141,11 +142,15 @@ You fill in Form 5472 and the pro forma 1120 from the free IRS forms, then fax o
 
 ### 2. A software or do-it-yourself tool
 
-A tool asks questions and prints the forms. You sign and send them. ForeignLLCTax is one example: it lists $49 one-time, and you sign and send the forms yourself. A tool saves typing. It does not decide for you what is reportable.
+A tool asks questions and prints the forms. You sign and send them. ForeignLLCTax is one example: it lists $49 one-time, and you sign and send the forms yourself. [Snapfile](https://snapfile.tax/pricing) also lists $49, and that price includes the fax. Its page says no accountant reviews the forms. A tool saves typing. It does not decide for you what is reportable.
+
+<span data-needs="/compare/form-5472-software/">Thinking about TurboTax or TaxAct? See [what tax software can and cannot do with Form 5472](/compare/form-5472-software/).</span>
 
 ### 3. A low-cost filing service
 
 These companies take your answers online, prepare the forms, and file them for you. Most fax them. Most of their pages list $149 to $399 for a single-member LLC. Some add a person who reviews your forms. Some add help with IRS letters about their own work. Some take missed years.
+
+<span data-needs="/compare/5472direct-vs-form5472-prep/">Down to the two lowest-priced services with a person's review? Read [5472Direct vs Form5472 Prep](/compare/5472direct-vs-form5472-prep/).</span>
 
 ### 4. A CPA firm
 
@@ -156,6 +161,8 @@ Illuminous Accounting is one CPA firm that publishes a price: from US$425 per ye
 ### 5. A formation company's tax filing
 
 Some formation companies also sell this filing, alone or inside a larger plan. Firstbase lists $899 a year for its tax package for a non-US-owned single-member LLC; its page footer is dated 2025, so we could not confirm the price is current for tax year 2026. ExpressFormations lists $399 a year, and says its Pro and Enterprise plans include it. If you only need the filing, compare the price with a flat-price service. <span data-needs="/resources/who-files-form-5472-stripe-atlas-firstbase-doola/">Formed with Atlas, Firstbase or doola? See [who files your Form 5472](/resources/who-files-form-5472-stripe-atlas-firstbase-doola/).</span>
+
+<span data-needs="/alternatives/doola/">Paying for a doola plan? See [doola alternatives for the tax filing alone](/alternatives/doola/).</span>
 
 ### 6. Us
 
@@ -192,7 +199,7 @@ We sell one of these options. Here is where another is the better pick, or where
 - **Anything past one simple current year.** A US CPA, enrolled agent or attorney can represent you before the IRS, which we cannot. They are the right call for a penalty notice, several missed years, a US office or staff, a corporate tax election, or facts that do not fit a flat-price service.
 - **You missed earlier years.** Most providers in the table take late years: see the late-years column. One of them may fit better. We still file your 2026 year.
 - **You want more written promises about errors.** 5472Direct publishes a 30-day refund, a penalty defense guarantee and the name of the person who signs. Form5472.online publishes a "Zero-Penalty Guarantee". Nonresident Tax publishes free fixes and notice help for its own filings. We do not offer penalty help. Our written promise is the date promise and a refund of our fee.
-- **You want the lowest price after 15 March 2027.** Our offer price matches the lowest listed done-for-you price until then. After it ends, Form5472 Prep lists a lower standard price than our $249, and so does 5472Direct once it opens tax year 2026.
+- **You want the lowest price after 15 March 2027.** Our offer price matches the lowest listed price with a person's review until then. After it ends, Form5472 Prep lists a lower standard price than our $249, and so does 5472Direct once it opens tax year 2026.
 - **You want help with IRS letters about the filing.** 1040 Abroad and Form5472.online include it. Nonresident Tax drafts replies to notices about its own filings. 5472Direct checks a letter for free if it faxed the filing.
 - **You want one vendor for formation and tax.** A formation company may suit you. Compare the filing part with a flat-price service first.
 - **Your LLC had no reportable transaction.** Then Form 5472 may not be required: read [Form 5472 with no income](/resources/form-5472-no-income/). You can still file one to keep a clean record. Talk to us.

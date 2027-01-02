@@ -1,0 +1,52 @@
+---
+// Blog index: buying guides in /blog/, newest first, then older guides on price and choosing help.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
+import { guidePath, isReleased } from '../../data/release.mjs';
+const released = await getCollection('resources', (p) => isReleased(p.data.published));
+const posts = released.filter((p) => p.data.section === 'blog').sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const MORE = ['form-5472-filing-cost', 'hire-us-llc-tax-preparer', 'do-you-need-a-cpa-to-file-form-5472', 'who-files-form-5472-stripe-atlas-firstbase-doola'];
+const more = MORE.flatMap((id) => released.filter((p) => p.id === id));
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const title = 'US LLC Tax Filing Costs: Guides for Non-US Owners';
+const description = 'What US LLC tax filing costs and what formation companies include in the price. For owners outside the US, with listed prices and the date we read them.';
+const schema = [{ '@type': 'CollectionPage', name: title, description, url: new URL('/blog/', Astro.site).href, isPartOf: { '@id': new URL('/#org', Astro.site).href } }];
+---
+<Base title={title} description={description} schema={schema} crumbs={[{ name: 'Blog', href: '/blog/' }]}>
+  <div class="wrap page-head">
+    <h1>What US LLC tax filing costs</h1>
+    <p class="sub">What companies charge non-US owners, and what the price leaves out. Looking for a tax rule? See the <a href="/resources/">guides</a>.</p>
+    {[[null, posts], ['More on price and choosing help', more]].map(([h, list]) => (list as typeof posts).length > 0 && (
+      <section>
+        {h && <h2>{h}</h2>}
+        <ul class="list">
+          {(list as typeof posts).map((p) => (
+            <li class="card">
+              {h ? <h3 class="h3"><a href={guidePath(p.id, p.data.section)}>{p.data.title}</a></h3> : <h2 class="h3"><a href={guidePath(p.id, p.data.section)}>{p.data.title}</a></h2>}
+              <p>{p.data.description}</p>
+              <p class="micro">{fmt(p.data.published)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="more">Also see <a href="/best/">the best service for each need</a>, <a href="/compare/">comparisons</a> and <a href="/alternatives/">alternatives</a>.</p>
+  </div>
+  <CtaBand
+    title="Want us to file it for you?"
+    text="Tell Gautham how many owners your LLC has and where you live. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and need my 2026 tax filing done. What do you need from me to start?')]}
+    secondary={['Check if I need to file', '/tools/do-i-need-to-file/']}
+  />
+</Base>
+<style>
+  section { margin-top: 36px; padding: 0; }
+  section > h2 { font-size: 24px; margin: 0 0 16px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .list .card { display: flex; flex-direction: column; gap: 8px; }
+  .list .card > * { margin: 0; }
+  .more { margin-top: 28px; }
+  .list .micro { margin-top: auto; }
+</style>
