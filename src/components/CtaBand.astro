@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../config';
 interface Props {
   title?: string; text?: string;
   /** Main button [label, href]. Default: the free filing check. */
@@ -17,6 +18,6 @@ const {
   <div class="wrap">
     <h2>{title}</h2>
     <p>{text}</p>
-    <div class="actions"><a class="btn" href={primary[1]}>{primary[0]}</a><a href={secondary[1]}>{secondary[0]}</a></div>
+    <div class="actions"><a class="btn" href={primary[1]}>{primary[0]}</a><a href={`mailto:${EMAIL}`}>Or email us</a><a href={secondary[1]}>{secondary[0]}</a></div>
   </div>
 </section>

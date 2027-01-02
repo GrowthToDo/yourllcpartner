@@ -45,11 +45,13 @@ import TalkTo from '../../components/TalkTo.astro';
       <p class="hero-price">{s.flat ? '' : 'From '}{offerOn ? <Fragment><s>{s.price}</s> {s.offer}</Fragment> : s.price}{s.suffix ? ' ' + s.suffix : ''}{offerOn && <span> · Launch offer · first 27 LLCs</span>}</p>
       <div class="actions hero-act"><a class="btn" href={wa}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>Or email us</a></div>
       <p class="micro">Gautham replies within two working days. Please do not send documents in your first message.</p>
+      <p class="micro pay">You pay the full fee before we prepare your forms. Asking is free.</p>
       <TalkTo />
     </div>
     <div class="card raised price-card">
       <Price s={s} />
       <p>{s.priceNote}</p>
+      {s.promise && <p class="promise"><strong>Our date promise.</strong> {s.promise}</p>}
       <div class="card-cta"><a class="btn" href={wa}>Message us on WhatsApp</a><a class="mail" href={`mailto:${EMAIL}`}>Or email us</a></div>
       <ul class="card-trust">{trust.map((t) => <li>{t}</li>)}</ul>
       {offerOn && <details class="terms"><summary>Offer terms</summary><p>{OFFER_TERMS}</p></details>}
@@ -122,6 +124,8 @@ import TalkTo from '../../components/TalkTo.astro';
 <style>
   .hero-price, .hero-act { display: none; }
   .price-card { gap: 12px; }
+  .promise { padding: 12px 14px; background: var(--mist); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; color: var(--ink) !important; font-size: 15px !important; }
+  .pay { margin-top: 6px; }
   .card-cta { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 4px; }
   .card-cta .btn { align-self: stretch; text-align: center; justify-content: center; }
   .card-cta .mail { align-self: center; font-size: 14px; font-weight: 600; }
