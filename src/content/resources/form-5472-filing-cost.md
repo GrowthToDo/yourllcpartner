@@ -25,7 +25,7 @@ sources:
 
 Most done-for-you Form 5472 filings for a foreign-owned single-member LLC cost $299 to $399. Seven of the 11 providers we read that file for you sit in that band. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. We charge $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices read on each provider's page on 17 December 2026.
 
-The 2027 in the title is the filing season: the return is for tax year 2026 and is due in April 2027. The page price is only part of the cost. The rest is what each provider includes and what it bills on top: an extension, a rush, a late year, a second LLC. Who signs, how each one sends the form and what proof you get are in our [comparison of Form 5472 filing options](/resources/form-5472-filing-options/).
+The 2027 in the title is the filing season: the return is for tax year 2026 and is due in April 2027. The page price is only part of the cost. The rest is what each provider includes and what it bills on top: an extension, a rush, a late year, a second LLC. Who signs, how each one sends the form and what proof you get are in our [comparison of Form 5472 filing options](/resources/form-5472-filing-options/). Form 1065 and other comparisons are on our [compare page](/compare/).
 
 ## The price table, read on 17 December 2026
 
@@ -50,7 +50,7 @@ Prices are in US dollars, for one single-member LLC owned by one non-US person, 
 ### What each provider includes and charges extra
 
 - **Form5472 Prep.** Accountant review, IRS fax delivery with a timestamped receipt, filing confirmation, next-year reminder. Standard takes 5 to 7 business days, express under 3 days. Extra: "+ $99 per additional past tax year". Sent by fax.
-- **5472Direct.** Form 5472 and pro forma 1120, reviewed and signed by a named US tax professional. Dated fax receipt on the $199 plan. Extras: fax added later $50. Repeat filings paid before 1 January 2028: $149 faxed, $99 sent by you. Sent by fax, or by you.
+- **5472Direct.** Form 5472 and pro forma 1120, reviewed and signed by a named US tax professional. Dated fax receipt on the $199 plan. Extras: fax added later $50. A CPA review brings the faxed price to $249 (read 2 January 2027). Repeat filings paid before 1 January 2028: $149 faxed, $99 sent by you. Sent by fax, or by you.
 - **form5472.tax.** Both forms, review, "Filed with the IRS, with written confirmation", WhatsApp support. The page says "No add-ons at checkout". It does not say whether it faxes or mails.
 - **US LLC Filings.** Both forms, client review and revision, electronic signing, IRS filing, confirmation. Standard takes 3 to 5 business days. Its banner reads: "Website rebrand coming soon! Updated service pricing is available upon request ahead of the launch." The page does not say whether it faxes or mails.
 - **1040 Abroad.** Both forms, IRS filing "including submission by fax", and help with IRS correspondence about that filing. No extras listed.
@@ -64,8 +64,8 @@ Prices are in US dollars, for one single-member LLC owned by one non-US person, 
 
 Four notes on the table:
 
-- **Nonresident Tax and 2026.** The same page says: "We are not preparing 2026 returns yet. Leave your email and we will write to you once, when we open it." Check that it is open before you plan around the $399.
-- **Nonresident Tax lists price changes from 1 January 2027** for company-owned single-member LLCs. The page lists no change for an individual owner.
+- **Nonresident Tax and 2026.** In December its page said it was not preparing 2026 returns yet. On 2 January 2027 that line was gone, but the page did not say that Form 5472 for 2026 is open. Ask before you plan around the $399.
+- **Nonresident Tax lists $599 if a company owns the LLC** (read 2 January 2027). The $399 is for an individual owner.
 - **Firstbase's page footer is dated 2025.** Check that $899 is its price for tax year 2026. A separate $1,799 on the same page belongs to C-Corps and multi-member LLCs.
 - **US LLC Filings says updated pricing is available on request.** See its banner above.
 

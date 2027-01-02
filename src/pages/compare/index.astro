@@ -1,14 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GuideHub from '../../components/GuideHub.astro';
-const live = ['form-5472-filing-cost', 'form-5472-filing-options', 'multi-member-llc-tax-filing-services', 'who-files-form-5472-stripe-atlas-firstbase-doola'];
-const soon = [
-  'Firstbase vs Your LLC Partner: Form 5472 filing',
-  'doola vs Your LLC Partner: Form 5472 filing',
-  'Stripe Atlas vs filing Form 5472 yourself',
-  '5472Direct vs Your LLC Partner',
-  'Nonresident Tax vs Your LLC Partner',
-  'Form 5472 preparer vs formation company: who should file?',
+const rows: [string, string, string][] = [
+  ['One owner: what does Form 5472 filing cost?', 'form-5472-filing-cost', '$49 for a tool, $149 to $425 for a service, $399 to $899 a year for a package'],
+  ['One owner: who signs, how it is sent, what proof you get', 'form-5472-filing-options', '12 providers side by side'],
+  ['One owner who may also need a Form 1040-NR', 'single-member-llc-tax-filing-services', '$800 to $1,308 for both returns'],
+  ['Two or more owners: Form 1065', 'multi-member-llc-tax-filing-services', '$800 to $1,999; ours from $499'],
+  ['You formed with Stripe Atlas, Firstbase or doola', 'who-files-form-5472-stripe-atlas-firstbase-doola', 'What each plan lists'],
 ];
 const title = 'Compare Form 5472 Filing Services for Non-US LLC Owners';
 const description = 'Side-by-side comparisons of Form 5472 and Form 1065 filing services for non-US LLC owners: prices, what is included, and the date we read each page.';
@@ -18,9 +16,9 @@ const schema = [{ '@type': 'CollectionPage', name: title, description, url: new 
   <GuideHub
     h1="Compare Form 5472 filing services"
     sub="Side-by-side looks at who files Form 5472 and Form 1065 for non-US LLC owners. We read each company's public page, record the price and the date we read it, and say what we did not find."
-    live={live}
-    soon={soon}
-    soonIntro="We are writing these now. Each will name its sources and the date we read them."
+    head={['What you want to compare', 'Guide', 'Listed prices']}
+    rows={rows}
+    note="Prices come from each provider's own page, read between 17 December 2026 and 2 January 2027. Each guide gives the date for each price. Prices change, so check before you pay."
     other={{ label: 'alternatives to a provider or a plan', href: '/alternatives/' }}
   />
 </Base>

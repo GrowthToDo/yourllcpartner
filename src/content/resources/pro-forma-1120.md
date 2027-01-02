@@ -3,7 +3,7 @@ title: "Pro forma 1120 for a foreign-owned LLC: what goes on it"
 metaTitle: "Pro Forma 1120: What It Is and What to Fill In"
 description: "A pro forma 1120 is the cover return a foreign-owned single-member LLC sends with Form 5472. Which items to fill, where it goes, and the 15 April 2027 date."
 published: 2026-12-12
-updated: 2026-12-29
+updated: 2027-01-02
 checked: 2026-12-29
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
@@ -13,7 +13,7 @@ sources:
   - ["IRS Instructions for Form 7004 (rev. 12/2025)", "https://www.irs.gov/instructions/i7004"]
 ---
 
-A pro forma 1120 is a cover return. It carries Form 5472 for a foreign-owned single-member LLC. It is not a corporate tax return with income and expense figures: the IRS asks for a few items on page one and nothing else. For calendar year 2026 the pair is due on 15 April 2027.
+**A pro forma 1120 is a mostly blank Form 1120 that carries Form 5472 for a foreign-owned single-member LLC.** You fill in the LLC's name and address and items B and E on page one, and attach Form 5472. It shows no income or expense figures. For calendar year 2026 the pair is due on 15 April 2027.
 
 Start with the main guide: [Form 5472 for a foreign-owned LLC](/resources/form-5472-foreign-owned-llc/).
 
@@ -88,7 +88,7 @@ To ask for more time, send Form 7004 by that date. [Extend it with Form 7004](/r
 
 *Example. Invented for this page. Not a client.*
 
-Mei owns a Delaware single-member LLC from Canada. Her page one shows the LLC's name and address, and the EIN the IRS gave the LLC in Item B. In Item E she reads the instructions and ticks the box that fits her return. She writes "Foreign-owned U.S. DE" across the top. She leaves the income and tax lines empty. She puts her Form 5472 behind the page and faxes the pair to 855-887-7737.
+Mei owns a Delaware single-member LLC from Canada. Her page one shows the LLC's name and address, and the EIN the IRS gave the LLC in Item B. This is the LLC's first return, so in Item E she ticks "Initial return". She writes "Foreign-owned U.S. DE" across the top. She leaves the income and tax lines empty. She puts her Form 5472 behind the page and faxes the pair to 855-887-7737.
 
 ## Common mistakes
 

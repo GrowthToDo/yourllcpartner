@@ -146,7 +146,7 @@ const allServices: Service[] = [
   {
     slug: 'form-1065-filing', name: 'Form 1065 for multi-member LLCs',
     title: 'Form 1065 for LLCs with Non-US Partners | Your LLC Partner',
-    description: 'Form 1065 and Schedules K-1 for simple multi-member US LLCs whose owners live outside the US.',
+    description: 'Form 1065 and Schedules K-1 for a multi-member US LLC with owners outside the US. From $499, due 15 March 2027. You approve it before we send it.',
     h1: 'Form 1065 for US LLCs with non-US partners',
     summary: 'Partnership return and K-1s for simple multi-member LLCs.',
     intro: 'An LLC with two or more owners usually files a partnership return. We take on simple cases and tell you early if yours is not one.',

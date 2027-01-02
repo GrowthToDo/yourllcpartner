@@ -6,9 +6,10 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 import Faq from '../components/Faq.astro';
 import SourceNote from '../components/SourceNote.astro';
 import { S, CHECKED } from '../data/sources';
+import { countries } from '../data/countries';
 import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '../config';
 ---
-<Base title="Form 5472 and 1065 for Non-US LLC Owners | Your LLC Partner" description="Form 5472, Form 1065 and extensions for founders who own a US LLC from abroad. Fixed prices in writing, and you approve every form before we send it." schema={[{ '@type': 'WebSite', '@id': 'https://yourllcpartner.com/#website', name: BRAND, url: 'https://yourllcpartner.com/', publisher: { '@id': 'https://yourllcpartner.com/#org' } }]}>
+<Base title="Form 5472 and 1065 for Non-US LLC Owners | Your LLC Partner" description={`Own a US LLC from abroad? We file Form 5472 (from $${OFFER_ON ? 149 : 249}, due 15 April 2027) and Form 1065 (from $499, due 15 March). You approve before we send.`} schema={[{ '@type': 'WebSite', '@id': 'https://yourllcpartner.com/#website', name: BRAND, url: 'https://yourllcpartner.com/', publisher: { '@id': 'https://yourllcpartner.com/#org' } }]}>
   <div class="wrap hero split">
     <div>
       <h1>US LLC tax filing for <span style="white-space:nowrap">non-resident</span> founders.</h1>
@@ -83,7 +84,8 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
         ['When should I start?', 'Now. If your LLC uses the calendar year, 2026 has closed and your statements are ready to collect. Form 1065 is due 15 March 2027, and Form 5472 is due 15 April 2027.'],
         ['Do you handle late years or IRS penalties?', 'No. We file tax year 2026 only. You can still book your 2026 filing with us; a US CPA or EA handles the earlier years. For an IRS letter, see a CPA or EA soon, because letters can carry deadlines.'],
       ]} />
-      <p class="actions guide-links"><a href="/resources/form-5472-foreign-owned-llc/">Form 5472 guide</a><a href="/resources/form-5472-no-income/">No income in 2026?</a><a href="/resources/first-year-us-llc-filing/">Formed the LLC in 2026?</a><a href="/resources/form-1065-foreign-partners/">More than one owner?</a></p>
+      <p class="actions guide-links"><a href="/resources/form-5472-foreign-owned-llc/">Form 5472 guide</a><a href="/resources/form-5472-no-income/">No income in 2026?</a><a href="/resources/first-year-us-llc-filing/">Formed the LLC in 2026?</a><a href="/resources/form-1065-foreign-partners/">More than one owner?</a><a href="/resources/form-5472-filing-cost/">What filing costs</a><a href="/resources/">All guides</a></p>
+      <p class="actions guide-links"><strong>Where do you live?</strong>{countries.map((c) => <a href={`/us-llc-tax/${c.slug}/`}>{c.name}</a>)}<a href="/us-llc-tax/">Another country</a></p>
       <SourceNote checked={CHECKED} links={[S.i5472, S.i1065]} />
     </div>
   </section>
