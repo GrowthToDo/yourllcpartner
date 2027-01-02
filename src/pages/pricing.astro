@@ -8,7 +8,7 @@ const [main, ...others] = services;
 const relatedText = 'Hi Gautham, my US LLC has loans or dealings with my family or my other companies. What is the exact price for my 2026 Form 5472?';
 import TalkTo from '../components/TalkTo.astro';
 ---
-<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description="Prices for non-US owners of US LLCs: Form 5472, 7004 and Form 1065, with a launch offer for the first 27 LLCs." crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing: Form 5472 and LLC tax filing | Your LLC Partner" description={`Form 5472 filing $249${OFFER_ON ? ' ($149 for the first 27 LLCs)' : ''}, Form 1065 from $499, Form 7004 $49${OFFER_ON ? ' ($19)' : ''}. Tax year 2026 prices for non-US owners of US LLCs.`} crumbs={[{ name: 'Pricing', href: '/pricing/' }]}>
   <div class="wrap page-head">
     <h1>Form 5472 and Form 1065 filing prices</h1>
     <p class="sub">Clear prices, in writing, before you pay. For founders outside the US who own a US LLC.</p>

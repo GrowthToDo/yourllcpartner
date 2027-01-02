@@ -1,26 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GuideHub from '../../components/GuideHub.astro';
-const live = ['single-member-llc-tax-filing-services', 'multi-member-llc-tax-filing-services', 'hire-us-llc-tax-preparer', 'file-form-5472-yourself'];
-const soon = [
-  'doola alternatives for Form 5472 filing',
-  'Firstbase alternatives for Form 5472 filing',
-  'Stripe Atlas alternatives for Form 5472 filing',
-  '5472Direct alternatives',
-  'Nonresident Tax alternatives',
-  'Greenback alternatives for Form 1065 filing',
+const rows: [string, string, string][] = [
+  ['File Form 5472 yourself', 'file-form-5472-yourself', 'Free IRS forms, or a $49 tool'],
+  ['Move from a yearly package to a single filing', 'form-5472-filing-options', '$149 to $425 for the filing'],
+  ['Find someone who takes missed earlier years', 'form-5472-filing-options', 'The guide lists who takes late years. We do not take them'],
+  ['Get Form 5472 and Form 1040-NR from one company', 'single-member-llc-tax-filing-services', '$800 to $1,308 for both returns. We do not sell the 1040-NR'],
+  ['File for an LLC with two or more owners', 'multi-member-llc-tax-filing-services', '$800 to $1,999; ours from $499'],
+  ['Check a preparer before you pay', 'hire-us-llc-tax-preparer', 'Five questions to send them'],
 ];
 const title = 'Alternatives for Filing Your US LLC Taxes From Abroad';
-const description = 'Other ways to get Form 5472 or Form 1065 filed for a non-US owned LLC: another provider, a formation company plan, or filing it yourself. Sources and dates included.';
+const description = 'Other ways to get Form 5472 or Form 1065 filed for a non-US owned LLC: another provider, a formation company plan, or filing it yourself. With sources.';
 const schema = [{ '@type': 'CollectionPage', name: title, description, url: new URL('/alternatives/', Astro.site).href, isPartOf: { '@id': new URL('/#org', Astro.site).href } }];
 ---
 <Base title={title} description={description} schema={schema} crumbs={[{ name: 'Alternatives', href: '/alternatives/' }]}>
   <GuideHub
     h1="Alternatives for filing your US LLC taxes"
     sub="Other ways to get Form 5472 or Form 1065 filed when you own a US LLC from abroad: a different provider, a formation company's plan, or filing it yourself."
-    live={live}
-    soon={soon}
-    soonIntro="We are writing these now. Each will name its sources and the date we read them."
+    head={['What you want to do instead', 'Guide', 'What to expect']}
+    rows={rows}
+    note="Prices come from each provider's own page, read between 17 December 2026 and 2 January 2027. Each guide gives the date for each price. Prices change, so check before you pay."
     other={{ label: 'side-by-side comparisons', href: '/compare/' }}
   />
 </Base>
