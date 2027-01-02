@@ -2,7 +2,7 @@
 title: "Best Single-Member LLC Tax Filing for Non-US Owners (2027)"
 description: "Own a US LLC alone from abroad? See if Form 5472 is enough or you need a 1040-NR, and compare what each service lists for 2027."
 published: 2026-12-21
-updated: 2026-12-21
+updated: 2027-01-02
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
@@ -16,12 +16,12 @@ sources:
 
 <style>@media (max-width:600px){.post table.stack caption{display:block;width:100%;box-sizing:border-box}}</style>
 
-**A non-US owner of a one-owner US LLC with no US trade or business usually needs only Form 5472 with a pro forma 1120, if it had reportable dealings.** We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026.
+**A non-US owner of a one-owner US LLC with no US trade or business usually needs only Form 5472 with a pro forma 1120, if it had reportable dealings.** We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026. We re-read nonresident.tax and Form5472 Prep on 2 January 2027.
 
-- **Form 5472 only:** the lowest price we found listed is $149, at Form5472 Prep and in our launch offer.
+- **Form 5472 only:** the lowest price we found with IRS faxing included is $149, at Form5472 Prep and in our launch offer.
 - **You also run a US business:** you may owe a personal Form 1040-NR. We are not selling that return.
 - **Corporate tax election:** the LLC files a real Form 1120. Ask a US CPA, enrolled agent or attorney.
-- **Tax year:** no other company below states that it sells tax year 2026. Ask before you pay.
+- **Tax year:** nonresident.tax says it prepares tax year 2026, and Form5472 Prep takes 2026 pre-orders (both read 2 January 2027). Ask the rest before you pay.
 
 This covers owners who are not US citizens or residents and live outside the US. Two or more owners? Read [the multi-member LLC comparison](/resources/multi-member-llc-tax-filing-services/).
 
@@ -33,7 +33,7 @@ This covers owners who are not US citizens or residents and live outside the US.
 |---|---|---|
 | The lowest listed price, Form 5472 only | Form5472 Prep | $149 |
 | Form 5472 with a person reading your statements and a dated promise | Your LLC Partner | $149 offer, then $249 |
-| Both returns from one seller, with an ITIN application prepared | nonresident.tax | $399 plus $500 from 1 January 2027 |
+| Both returns from one seller, with an ITIN application prepared | nonresident.tax | $399 plus $500 |
 | A CPA or enrolled agent who signs | Collie Tax | From $799 a year |
 | The lowest listed price we found for both returns | 1040 Abroad | $300 plus $500 |
 | Filing inside a yearly package | Firstbase or Globalfy | $899 to $1,308 a year |
@@ -82,11 +82,11 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 
 | Service | Form 5472 price | 1040-NR | Who signs or reviews | Tax years stated |
 |---|---|---|---|---|
-| Your LLC Partner | $149 offer, then $249 | Not sold | You sign the return | 2026 |
-| Form5472 Prep | $149 | Not found | A PTIN-holding accountant reviews, you sign | Not stated |
+| Your LLC Partner | $149 offer, then $249 | Not sold | Our preparer and you both sign | 2026 |
+| Form5472 Prep | $149 | Not found | A PTIN-holding accountant reviews, you sign | 2026 pre-orders |
 | US LLC Filings | $299 | Not found | You review and sign | Not stated |
 | 1040 Abroad | $300 | $500 | Not stated | Not stated |
-| nonresident.tax | $399 | Adds $500 from 2027 | You sign by hand | Not 2026 yet |
+| nonresident.tax | $399 | Adds $500 | You sign by hand | 2023 to 2026, if no US business activity |
 | Taxes for Expats | $750 | $525 | CPA guidance, signer not stated | Not stated |
 | Collie Tax | From $799 a year | Not stated for this price | CPA or EA | Not stated |
 
@@ -99,7 +99,7 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 **Case B, Form 5472 plus 1040-NR:**
 
 - **1040 Abroad:** $300 plus $500 is $800.
-- **nonresident.tax:** $399, plus $500 for US business activity on orders from 1 January 2027, is $899.
+- **nonresident.tax:** $399, plus $500 for US business activity, is $899.
 - **Taxes for Expats:** $750 plus $525 is $1,275. A state return is $160 more, and its page says a diligence fee may apply.
 - **Globalfy:** its Essential plan is $1,308 a year and lists "1040NR + Sch. C" with 5472.
 
@@ -133,7 +133,7 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 **Price:** $149 standard or $199 express per tax year, with IRS fax delivery. Its page offers a "100% money-back" guarantee if it fails to submit.
 
-**Watch out:** the page we read does not say it sells tax year 2026 or a 1040-NR.
+**Watch out:** on 2 January 2027 the page took pre-orders for tax year 2026, with final figures confirmed once the IRS releases the 2026 Form 1120. It names no 1040-NR.
 
 ### 3. US LLC Filings
 
@@ -155,9 +155,9 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 **Best for:** one seller for both returns, including the ITIN application form.
 
-**Price:** $399 per filing for a single-member LLC. Its page says US business activity adds $500 on orders from 1 January 2027. Without an ITIN, its page says it also prepares Form W-7 and you mail that package.
+**Price:** $399 per filing for a single-member LLC. Its page says US business activity adds $500. Without an ITIN, its page says it also prepares Form W-7 and you mail that package.
 
-**Watch out:** it says it is not preparing 2026 returns yet. It does not prepare a return for other personal US income.
+**Watch out:** it does not prepare a return for other personal US income.
 
 ### 6. Taxes for Expats
 
@@ -193,7 +193,7 @@ Cleer is not in the table. It lists a 1040-NR at $599 and says it files for fore
 
 ## How we compared
 
-We looked at four things: the listed price, the forms it covers, who signs or reviews, and the tax year. We read each company's own pages on 21 December 2026. We did not buy any service, test turnaround or judge quality.
+We looked at four things: the listed price, the forms it covers, who signs or reviews, and the tax year. We read each company's own pages on 21 December 2026, and re-read nonresident.tax and Form5472 Prep on 2 January 2027. We did not buy any service, test turnaround or judge quality.
 
 - We sell one of the options, so check our row the same way you check the others.
 - Other companies sell these filings and are not listed.

@@ -95,7 +95,7 @@ const allServices: Service[] = [
     related: [
       ['Formed your LLC in 2026? What you file first', '/resources/first-year-us-llc-filing/'],
       ['Five questions to ask before you hire a preparer', '/resources/hire-us-llc-tax-preparer/'],
-      ['Best Form 5472 filing service? 12 compared', '/resources/form-5472-filing-options/'],
+      ['Best Form 5472 filing service? 13 compared', '/resources/form-5472-filing-options/'],
       ['What does Form 5472 filing cost?', '/resources/form-5472-filing-cost/'],
       ['Not ready by 15 April? Ask for an extension', '/services/form-7004-extension/'],
       ['Do you also need a personal US return?', '/resources/form-1040-nr-llc-owner/'],

@@ -18,12 +18,13 @@ const changed = {
   '2026-12-12': ['security'],
   '2026-12-19': ['tools', 'tools/delaware-franchise-tax-calculator', 'us-llc-tax'],
   '2026-12-21': ['services'],
-  '2026-12-23': ['about', 'alternatives', 'how-we-review'],
+  '2026-12-23': ['about', 'how-we-review'],
   '2026-12-29': [
     '', 'resources', 'terms', 'us-llc-tax/canada', 'us-llc-tax/india', 'us-llc-tax/spain', 'us-llc-tax/uae', 'us-llc-tax/uk',
-    'services/form-5472-filing', 'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'pricing', 'about/team', 'privacy', 'compare',
+    'services/form-7004-extension', 'services/form-1065-filing', 'contact', 'pricing', 'about/team', 'privacy',
     'tools/do-i-need-to-file', 'tools/form-5472-reportable-transactions', 'tools/llc-tax-deadlines', 'tools/irs-exchange-rates',
   ],
+  '2027-01-02': ['compare', 'alternatives', 'services/form-5472-filing'],
 };
 for (const [date, pages] of Object.entries(changed)) for (const page of pages) lastmod.set(`https://yourllcpartner.com/${page && `${page}/`}`, date);
 
