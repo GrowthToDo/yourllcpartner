@@ -26,7 +26,7 @@ const schema = [{
       <h3>Part IV: money transactions with a foreign related party</h3>
       <p>Line numbers from Form 5472, Rev. December 2026. "Received" and "paid" mean by the LLC.</p>
     </div>
-    <div class="table"><table>
+    <div class="table lines"><table>
       <thead><tr><th scope="col">Type</th><th scope="col">Received, line</th><th scope="col">Paid, line</th></tr></thead>
       <tbody>{PART_IV.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
@@ -79,3 +79,17 @@ const schema = [{
     secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
   />
 </Base>
+<style>
+  .lines td { font-variant-numeric: tabular-nums; }
+  @media screen and (max-width: 600px) {
+    .lines { overflow: visible; }
+    .lines table { min-width: 0; }
+    .lines :is(th, td) { padding: 12px 6px; }
+    .lines :is(th, td):first-child { padding-left: 0; }
+    .lines :is(th, td):not(:first-child) { width: 76px; padding-right: 0; text-align: right; }
+    .lines td { font-weight: 700; color: var(--navy); }
+    /* Received and Paid stay in view under the site header */
+    .lines thead th { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line), 1px 0 0 #fff; vertical-align: bottom; }
+    .lines thead th:not(:first-child) { word-spacing: 100vw; }
+  }
+</style>

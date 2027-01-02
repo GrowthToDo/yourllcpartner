@@ -92,11 +92,11 @@ const schema = [{
     </ul>
 
     <h2>When to pay franchise tax in Delaware</h2>
-    <div class="table"><table>
-      <thead><tr><th scope="col">Company</th><th scope="col">Due for 2026</th><th scope="col">If late</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Corporation formed in Delaware</th><td>1 March 2027</td><td>$200 penalty, plus 1.5% a month on tax and penalty</td></tr>
-        <tr><th scope="row">LLC</th><td>1 June 2027</td><td>$200 penalty, plus 1.5% a month on tax and penalty</td></tr>
+    <div class="table due"><table role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Company</th><th scope="col" role="columnheader">Due for 2026</th><th scope="col" role="columnheader">If late</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader">Corporation formed in Delaware</th><td role="cell" data-label="Due for 2026">1 March 2027</td><td role="cell" data-label="If late">$200 penalty, plus 1.5% a month on tax and penalty</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">LLC</th><td role="cell" data-label="Due for 2026">1 June 2027</td><td role="cell" data-label="If late">$200 penalty, plus 1.5% a month on tax and penalty</td></tr>
       </tbody>
     </table></div>
     <p>A corporation that owes $5,000 or more makes estimated payments: 40% by 1 June, 20% by 1 September, 20% by 1 December and the rest by 1 March. For other dates, see our <a href="/tools/llc-tax-deadlines/">US LLC filing deadlines</a>.</p>
@@ -128,3 +128,18 @@ const schema = [{
     secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
   />
 </Base>
+<style>
+  /* Phones: one card for each company. Roles keep it a table for screen readers. */
+  @media screen and (max-width: 600px) {
+    .due { overflow: visible; }
+    .due table { display: block; min-width: 0; }
+    .due tbody { display: grid; gap: 12px; }
+    .due thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .due tr:not(thead tr) { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
+    .due tbody :is(th, td) { display: block; border: 0; padding: 0; }
+    .due tbody th { font-size: 17px; }
+    .due td { margin-top: 10px; }
+    .due td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--slate); }
+    .due td[data-label^='Due'] { font-size: 20px; font-weight: 700; color: var(--navy); }
+  }
+</style>
