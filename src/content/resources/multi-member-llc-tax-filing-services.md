@@ -67,7 +67,7 @@ Forms 8804 and 8805 are part of the price, once we confirm that your case fits. 
 | Z-Tax | One return | From $900 | From $100 each | Not stated |
 | Cleer | One return, foreign-owned package | $999, $1,499 or $1,999 by tier | $99 per K-1 beyond 3 | 8804 and 8805: $249 each beyond 3 |
 | 1040 Abroad | One return | $1,000 | Not stated | Not stated |
-| Nonresident Tax (read 2 Jan 2027) | One return, no US business or investment income | From $899; $1,500 late | Not stated | Not stated |
+| Nonresident Tax (read 2 Jan 2027) | One return, no US business or investment income | From $899; $1,500 late | $75 per K-1 after two | 8804 and 8805 not named |
 | Easyfiling | Yearly package | From $999 a year, plus state fees | Not stated | Not stated |
 | Globalfy | Yearly package | $1,308 a year | "$195/1040NR" | FAQ names 8804 and 8805 |
 | Firstbase | Yearly package | $1,799 a year | "Unlimited Forms K1 and 1065" | Not stated |
@@ -93,7 +93,7 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 | Globalfy | Essential plan: $1,308 a year. Lists "Federal Tax Filings (1040NR + Sch. C, 1120, 1065, K1, 5472)". Monthly bookkeeping and state fees excluded. Multi-member LLCs: "$195/1040NR" | FAQ lists "Forms 1120, 1065, 8804, 8805, 5472, and 1040-NR" |
 | Firstbase | "$1,799" a year, "C-Corps & Multi-Member LLCs" package. "Unlimited Forms K1 and 1065", unlimited state returns, extension "if needed" | Not stated |
 | Doola | "Tax and Compliance" $1,999 a year plus state fees. The tax page names "Form 1065, US Return of Partnership Income + K-1 Forms" but not which plan covers it | Not stated |
-| Nonresident Tax | Form 1065 with a Schedule K-1 for each member: "starts at $899 ($1,500 late)". Tax years 2023 to 2026. Adds Schedules B-1, K-2 and K-3 "where they are required", names its own partnership representative on the return, and mails it | Files only "when every member is a foreign individual and the LLC has no US business or investment income" |
+| Nonresident Tax | Form 1065 "starts at $899 ($1,500 late)" with two Schedules K-1; each further one $75. Tax years 2023 to 2026. Names its own partnership representative on the return, and mails it. Every member must be a foreign individual, and the LLC must have no US business or investment income. Not offered if members changed during the year | Schedules B-1, K-2 and K-3 "where they are required". 8804 and 8805 not named |
 | **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
 - **The base price is not the total.** Greenback, Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
