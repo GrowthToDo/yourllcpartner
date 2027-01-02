@@ -1,5 +1,6 @@
 ---
-import { waLink, WA_NUMBER } from '../config';
+import { EMAIL, waLink, WA_NUMBER } from '../config';
+import { priceLine } from '../data/services';
 
 // Every "likely" item must trace to the text of i5472, 26 CFR 1.6038A-2(b) or 26 CFR 1.482-1(i)(7).
 // Anything those sources do not clearly cover is "ask". "where" uses the lines printed on Form 5472 (Rev. 12-2026).
@@ -81,6 +82,11 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   <div class="rc-res" id="rc-res" hidden>
     <h2 class="q" aria-live="polite"></h2>
     <p class="lead-line"></p>
+    <div class="rc-next">
+      <p class="rc-offer" hidden>We can prepare the filing from this list. {priceLine('form-5472-filing')}</p>
+      <div class="rc-act"><a class="btn" id="rc-wa" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a><a id="rc-mail" href={`mailto:${EMAIL}`}>Or email us</a></div>
+      <p class="micro">Gautham replies within two working days. Do not send documents or ID numbers in a message.</p>
+    </div>
     <div data-group="likely" hidden><h3>Likely reportable</h3><ul></ul></div>
     <div data-group="ask" hidden><h3>Ask a tax professional</h3><ul></ul></div>
     <div class="handoff" hidden>
@@ -94,8 +100,6 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
       <button type="button" class="btn secondary">Copy list and notes</button>
       <p class="status micro" role="status"></p>
     </div>
-    <a class="btn" id="rc-wa" href={waLink('I used the Form 5472 transaction checker. Can you help me review my LLC?')}>{WA_NUMBER ? 'Message us on WhatsApp' : 'Contact us'}</a>
-    <p class="micro">Do not send documents or ID numbers in a message.</p>
   </div>
   <a class="rc-jump" href="#rc-res" hidden>See my result (<span>0</span> ticked) <span aria-hidden="true">↓</span></a>
 </div>
@@ -155,9 +159,13 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
     handoff.hidden = !ticked.length;
     // O-7 (owner, 2026-12-19): the WhatsApp message lists the ticked item names only. Never amounts or notes.
     const wa = res.querySelector<HTMLAnchorElement>('#rc-wa')!;
-    wa.href = waLink(ticked.length
-      ? `Hi Gautham, my checker list: ${ticked.map((b) => b.nextElementSibling!.textContent!.trim()).join('; ')}`
-      : 'I used the Form 5472 transaction checker. Can you help me review my LLC?');
+    const msg = ticked.length
+      ? `Hi Gautham, my checker list: ${ticked.map((b) => b.nextElementSibling!.textContent!.trim()).join('; ')}. Can you file my 2026 Form 5472?`
+      : 'I used the Form 5472 transaction checker. Can you help me review my LLC?';
+    wa.href = waLink(msg);
+    const mail = res.querySelector<HTMLAnchorElement>('#rc-mail')!;
+    mail.href = `${mail.href.split('?')[0]}?body=${encodeURIComponent(msg)}`;
+    res.querySelector<HTMLElement>('.rc-offer')!.hidden = !ticked.length;
     list.value = preparerSummary(pick('likely'), pick('ask'));
     status.textContent = '';
   }
@@ -210,8 +218,12 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   .rc-res :global(li) { margin-top: 14px; }
   .rc-res :global(li p) { color: var(--slate); margin-top: 4px; font-size: 16px; }
   .rc-res :global(li p.micro) { font-size: 13px; }
-  .rc-res .btn { margin-top: 24px; }
-  .rc-res.empty { border: 2px dashed #9aa6b8; }
+  .rc-next { margin-top: 18px; padding-top: 4px; }
+  .rc-offer { color: var(--ink); font-size: 16px; }
+  .rc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+  .rc-act a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .rc-next .micro { margin-top: 10px; }
+  .rc-res.empty { border: 2px dashed var(--slate); }
   .rc-res.empty h2 { font: 700 19px/1.35 var(--sans); color: var(--navy); }
   .rc-res.empty .lead-line { color: var(--slate); font-size: 15px; margin-top: 8px; }
   .handoff p { margin-top: 8px; }
@@ -221,6 +233,8 @@ const groups: { title: string; hint?: string; items: Item[] }[] = [
   .handoff .btn { margin-top: 12px; }
   .rc-res { scroll-margin-top: 84px; }
   .rc-jump { display: none; }
+  /* above the cookie bar while it is open */
+  :global(body:has(#consent:not([hidden]))) .rc-jump { bottom: 124px !important; }
   @media (max-width: 860px) {
     .rc-jump:not([hidden]) { display: block; line-height: 48px; white-space: nowrap; position: fixed; left: 16px; bottom: 16px; z-index: 40; max-width: calc(100% - 96px); min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 20px rgba(10,25,48,.25); }
   }
