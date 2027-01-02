@@ -1,17 +1,17 @@
 ---
-import { EMAIL } from '../config';
+import { EMAIL, waLink } from '../config';
 interface Props {
   title?: string; text?: string;
   /** Main button [label, href]. Default: the free filing check. */
   primary?: [string, string];
-  /** Second link [label, href]. Default: the contact page. */
+  /** Second link [label, href]. Default: WhatsApp. */
   secondary?: [string, string];
 }
 const {
   title = 'Not sure what your LLC has to file?',
   text = 'Answer seven questions about Form 5472. Free, and your answers stay in your browser.',
   primary = ['Check if I need to file', '/tools/do-i-need-to-file/'],
-  secondary = ['Contact us', '/contact/'],
+  secondary = ['Message us on WhatsApp', waLink('Hi Gautham, I own a US LLC and have a question about my 2026 filing.')],
 } = Astro.props;
 ---
 <section class="cta">
