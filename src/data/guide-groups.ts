@@ -2,7 +2,7 @@
 // Read by the Resources index (cards) and by each guide (breadcrumb topic level).
 export const GROUPS: [string, string[]][] = [
   ['Start here', ['first-year-us-llc-filing', 'foreign-owned-llc-tax-faq', 'single-vs-multi-member-llc', 'form-5472-foreign-owned-llc', 'us-llc-tax-documents', 'ein-foreign-owned-llc']],
-  ['Choosing help', ['hire-us-llc-tax-preparer', 'do-you-need-a-cpa-to-file-form-5472', 'form-5472-filing-cost', 'form-5472-filing-options', 'single-member-llc-tax-filing-services', 'multi-member-llc-tax-filing-services', 'who-files-form-5472-stripe-atlas-firstbase-doola']],
+  ['Choosing help', ['hire-us-llc-tax-preparer', 'do-you-need-a-cpa-to-file-form-5472', 'form-5472-filing-cost', 'form-1065-filing-cost', 'form-5472-filing-options', 'single-member-llc-tax-filing-services', 'multi-member-llc-tax-filing-services', 'who-files-form-5472-stripe-atlas-firstbase-doola']],
   ['Form 5472 filing', ['form-5472-instructions', 'form-5472-no-income', 'form-5472-reportable-transactions', 'pro-forma-1120', 'form-5472-deadline-extension', 'form-5472-penalty', 'file-form-5472-yourself']],
   ['Two or more owners, and your own return', ['single-member-llc-added-partner', 'form-1065-foreign-partners', 'form-1065-2026-changes', 'form-1065-line-by-line-foreign-partners', 'forms-8804-8805', 'form-1040-nr-llc-owner']],
   ['Dates and state fees', ['us-llc-compliance-calendar', 'delaware-llc-annual-tax']],

@@ -127,6 +127,8 @@ Not sure which form applies? Try [our free check](/tools/do-i-need-to-file/).
 - [Single or multi-member LLC: Form 5472 or 1065?](/resources/single-vs-multi-member-llc/)
 - [Best Form 1065 filing service for multi-member LLCs](/resources/multi-member-llc-tax-filing-services/)
 
+<span data-needs="/resources/form-1065-filing-cost/">Want the price first? See [what Form 1065 filing costs](/resources/form-1065-filing-cost/) for two, three and four owners.</span>
+
 <span data-needs="/resources/single-member-llc-added-partner/">Did your LLC have one owner and add a partner in 2026? Read [what to file now](/resources/single-member-llc-added-partner/).</span>
 
 ## Common Questions

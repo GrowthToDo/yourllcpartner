@@ -1,27 +1,27 @@
 ---
 title: "Best Form 1065 Filing Service for Multi-Member LLCs (2027)"
-description: "Form 1065 for a multi-member LLC with non-US partners: 10 services compared, $800 to $1,999, plus the $260 per partner per month late penalty and who signs."
+description: "Form 1065 for a multi-member LLC with non-US partners: 11 services compared, $578 to $1,999, plus the $260 per partner per month late penalty and who signs."
 published: 2026-12-21
 updated: 2027-01-02
-checked: 2026-12-21
+checked: 2027-01-02
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 1065 filing", href: "/services/form-1065-filing/" }
 sources:
-  - ["IRS Instructions for Form 1065 (2025 edition), checked 2026-12-21", "https://www.irs.gov/instructions/i1065"]
-  - ["IRS Instructions for Form 7004 (rev. 12/2025), checked 2026-12-21", "https://www.irs.gov/instructions/i7004"]
-  - ["IRS Instructions for Forms 8804, 8805, and 8813, checked 2026-12-21", "https://www.irs.gov/instructions/i8804"]
-  - ["IRS Revenue Procedure 2025-32, section 4, checked 2026-12-21", "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]
+  - ["IRS Instructions for Form 1065 (2025 edition), checked 2027-01-02", "https://www.irs.gov/instructions/i1065"]
+  - ["IRS Instructions for Form 7004 (rev. 12/2025), checked 2027-01-02", "https://www.irs.gov/instructions/i7004"]
+  - ["IRS Instructions for Forms 8804, 8805, and 8813, checked 2027-01-02", "https://www.irs.gov/instructions/i8804"]
+  - ["IRS Revenue Procedure 2025-32, section 4, checked 2027-01-02", "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"]
   - ["Treas. Reg. 1.6081-5, checked 2026-12-21", "https://www.law.cornell.edu/cfr/text/26/1.6081-5"]
   - ["IRS Topic 254, How to choose a tax return preparer, checked 2026-12-17", "https://www.irs.gov/taxtopics/tc254"]
   - ["IRS Instructions for Form 5472, checked 2026-12-17", "https://www.irs.gov/instructions/i5472"]
 ---
 
-**Filing Form 1065 for a multi-member LLC costs $800 to $1,999 on the provider pages we read. We charge from $499 for a simple LLC with two or three partners.** Our price includes Forms 8804 and 8805, the withholding forms for foreign partners, once we confirm that your case fits. The return is due 15 March 2027, and a late one costs $260 per partner per month. Send us complete documents by 1 March 2027 and we file by the due date, or we refund our fee. The refund does not cover IRS penalties.
+**Filing Form 1065 for a multi-member LLC costs $578 to $1,999 on the provider pages we read. We charge from $499 for a simple LLC with two or three partners.** <span data-needs="/resources/form-1065-filing-cost/">For totals by number of owners, see [what Form 1065 filing costs](/resources/form-1065-filing-cost/).</span> Our price includes Forms 8804 and 8805, the withholding forms for foreign partners, once we confirm that your case fits. The return is due 15 March 2027, and a late one costs $260 per partner per month. Send us complete documents by 1 March 2027 and we file by the due date, or we refund our fee. The refund does not cover IRS penalties.
 
 This guide covers the 2027 filing season, which is tax year 2026. It is for a multi-member LLC: a US LLC with two or more owners and no corporate tax election. Some or all owners live outside the US. That LLC usually files Form 1065 with a Schedule K-1 for each partner. One owner only? Read our [single-member LLC filing services guide](/resources/single-member-llc-tax-filing-services/) or the [Form 5472 comparison](/resources/form-5472-filing-options/). Not sure which form is yours? See [single vs multi-member LLC](/resources/single-vs-multi-member-llc/).
 
-We sell one of the options below, so we also say where the others fit better. We did not buy any service or test anyone's quality. Every provider row rests on what its own page said when we read it on 21 December 2026, or on the later date we give. Prices change, so re-check before you pay.
+We sell one of the options below, so we also say where the others fit better. We did not buy any service or test anyone's quality. Every provider row rests on what its own page said when we read it on 2 January 2027. Prices change, so re-check before you pay.
 
 ## Best Form 1065 filing service for each need
 
@@ -31,7 +31,7 @@ We sell one of the options below, so we also say where the others fit better. We
 |---|---|---|
 | A low price and a date promise, for a simple case | [Your LLC Partner](/services/form-1065-filing/) | From $499. Send complete documents by 1 March 2027, we file by 15 March 2027, or we refund our fee |
 | Foreign-partner forms with their own published price | Cleer, Taxes for Expats | Cleer names a package for "partnerships with foreign members" and prices Forms 8804 and 8805 at $249 each. Taxes for Expats lists Forms 8804 and 8805 at $800 |
-| The lowest rival base price | Greenback, Taxes for Expats, Nonresident Tax, Z-Tax | $800, $800, from $899 and from $900. Greenback and Taxes for Expats serve US expats: ask whether they take non-US partners. Nonresident Tax takes only LLCs whose members are all foreign individuals, with no US business or investment income |
+| The lowest rival base price | Form5472.online, Greenback, Taxes for Expats, Nonresident Tax, Z-Tax | $578, $800, $800, from $899 and from $900. Form5472.online lists $677 if the LLC had income or expenses. Greenback and Taxes for Expats serve US expats: ask whether they take non-US partners. Nonresident Tax takes only LLCs whose members are all foreign individuals, with no US business or investment income |
 | Formation, bookkeeping or tax in one yearly fee | A bundle: Firstbase, Doola, Globalfy, Easyfiling | $1,799, $1,999, $1,308 and from $999 a year. Check what each includes |
 | A return where the LLC has US business income and withholding | [Your LLC Partner](/services/form-1065-filing/), Cleer, Taxes for Expats, or a US tax professional | We include Forms 8804 and 8805 from $499, once we confirm your case fits. The two rivals publish prices for them |
 | A professional who can speak to the IRS for you | A US CPA, enrolled agent or attorney | IRS Topic 254: only they "can represent taxpayers before the IRS in all matters" |
@@ -58,16 +58,17 @@ Forms 8804 and 8805 are part of the price, once we confirm that your case fits. 
 
 ## Multi-member LLC tax filing services compared (2027 season)
 
-**Page prices, read 21 Dec 2026**
+**Page prices, read 2 January 2027**
 
 | Company | What the price buys | Page price | Extra partners | Foreign-partner forms |
 |---|---|---|---|---|
-| Taxes for Expats | One return | $800 | $75 per extra K-1 | 8804 and 8805: $800 |
+| Form5472.online | One return | $578; $677 with income or expenses | $99 per member after two | Its Form 1065 page says they may be needed; no price listed |
+| Taxes for Expats | One return | $800 | Not stated | 8804 and 8805: $800 |
 | Greenback | One return (small business) | $800, up to 2 partners | $95 per extra partner | Not stated |
 | Z-Tax | One return | From $900 | From $100 each | Not stated |
 | Cleer | One return, foreign-owned package | $999, $1,499 or $1,999 by tier | $99 per K-1 beyond 3 | 8804 and 8805: $249 each beyond 3 |
 | 1040 Abroad | One return | $1,000 | Not stated | Not stated |
-| Nonresident Tax (read 2 Jan 2027) | One return, no US business or investment income | From $899; $1,500 late | $75 per K-1 after two | 8804 and 8805 not named |
+| Nonresident Tax | One return, no US business or investment income | From $899; $1,500 late | $75 per K-1 after two | 8804 and 8805 not named |
 | Easyfiling | Yearly package | From $999 a year, plus state fees | Not stated | Not stated |
 | Globalfy | Yearly package | $1,308 a year | "$195/1040NR" | FAQ names 8804 and 8805 |
 | Firstbase | Yearly package | $1,799 a year | "Unlimited Forms K1 and 1065" | Not stated |
@@ -84,40 +85,42 @@ Greenback and Taxes for Expats serve US expats. Greenback's page describes "U.S.
 
 | Company | What the page lists | Foreign-partner items |
 |---|---|---|
+| Form5472.online | "Base preparation (2 members) $529", plus $49 for "IRS fax submission and proof of filing", plus $99 if the LLC had income or expenses. Each further member $99. Standard filing in 8 business days | Its Form 1065 page says the LLC "may have to file Forms 8804 and 8805". Not on its price page |
 | Cleer | Foreign-owned package: $999, $1,499 or $1,999 by income or expense tier. Up to 3 each of Forms 5472, K-1, K-2, K-3, 8804 and 8805, plus 1 state return. Extras: K-1 $99, K-2 $199, K-3 $99, extra state return $249 | Described as for "partnerships with foreign members". Forms 8804 and 8805: $249 each beyond the included ones |
 | Greenback | "Form 1065, 1120, or 1120-S preparation", $800 flat, "up to 2 partners", "+$95 per extra partner". For "U.S. expats who own a partnership, S corporation, C corporation or multi-member LLC". State return: $195 | Forms 8804 and 8805 not named. The page says international forms are "named and priced before work begins" |
-| Taxes for Expats | "U.S. Partnership" $800. Extra K-1 $75. K-1 with K-3: $200 an hour on top. Non-personal state return $300 | Forms 8804 and 8805 ("partnership withholding"): $800 |
+| Taxes for Expats | "U.S. Partnership" $800. State return for a business $300. The page does not say how many partners the price covers | Forms 8804 and 8805 ("partnership withholding"): $800 |
 | 1040 Abroad | $1,000 flat, "no hidden fees". Includes Form 1065, a K-1 for each partner and e-filing "when eligible" | Not mentioned |
 | Z-Tax | "Starting at $900". Additional partner "starting at $100 each". Multi-state "starting at $1,200+". Fees "may increase based on complexity" | Not mentioned |
-| Easyfiling | Business 360: "$999+ state fees / year". "Forms 5472, 1120, and 1065 handled" | Not stated. Its foreign-owner text covers single-member LLCs |
+| Easyfiling | Business 360: "$999 + state fees / year". "Forms 5472, 1120, and 1065 handled" | Not stated. Its foreign-owner text covers single-member LLCs |
 | Globalfy | Essential plan: $1,308 a year. Lists "Federal Tax Filings (1040NR + Sch. C, 1120, 1065, K1, 5472)". Monthly bookkeeping and state fees excluded. Multi-member LLCs: "$195/1040NR" | FAQ lists "Forms 1120, 1065, 8804, 8805, 5472, and 1040-NR" |
 | Firstbase | "$1,799" a year, "C-Corps & Multi-Member LLCs" package. "Unlimited Forms K1 and 1065", unlimited state returns, extension "if needed" | Not stated |
 | Doola | "Tax and Compliance" $1,999 a year plus state fees. The tax page names "Form 1065, US Return of Partnership Income + K-1 Forms" but not which plan covers it | Not stated |
 | Nonresident Tax | Form 1065 "starts at $899 ($1,500 late)" with two Schedules K-1; each further one $75. Tax years 2023 to 2026. Names its own partnership representative on the return, and mails it. Every member must be a foreign individual, and the LLC must have no US business or investment income. Not offered if members changed during the year | Schedules B-1, K-2 and K-3 "where they are required". 8804 and 8805 not named |
 | **Us** | From $499. We confirm your case fits and give the final price in writing | Included, if your case fits |
 
-- **The base price is not the total.** Greenback, Cleer, Taxes for Expats and Z-Tax charge for extra partners or forms. Add every form your case needs before you compare.
+- **The base price is not the total.** Form5472.online, Greenback, Nonresident Tax, Cleer and Z-Tax charge for extra partners, and Taxes for Expats charges for Forms 8804 and 8805. Add every form your case needs before you compare.
 - **Among the rivals, only Cleer and Taxes for Expats price Forms 8804 and 8805.** Globalfy's FAQ lists them, with no separate price. We include them from $499, if your case fits.
 - **Bundles hide the 1065 price.** Easyfiling, Globalfy, Firstbase and Doola sell a yearly package. You cannot see what the 1065 part costs alone.
 - **Cheap pages may not serve you.** Greenback and Taxes for Expats name US expats as their audience.
 
 ### Who prepares it, how it is filed, and the remedy
 
-Most pages do not say who prepares the return or how it is filed. Greenback's business return page says "Prepared by an expat CPA or IRS Enrolled Agent". Easyfiling says "prepared and reviewed by licensed CPAs". 1040 Abroad e-files "when eligible". Globalfy says it will "prepare and file your federal business income tax". Who signs is not stated by any of them.
+Most pages do not say who prepares the return or how it is filed. Greenback's business return page says "Prepared by an expat CPA or IRS Enrolled Agent". Easyfiling says "prepared and reviewed by licensed CPAs". 1040 Abroad e-files "when eligible". Globalfy says it will "prepare and file your federal business income tax". Form5472.online lists "Named licensed CPA preparation and signature". The others do not say who signs.
 
-**None of the ten pages promises a refund or a filing date for the tax return.** Doola has a formation guarantee ("we'll refund that portion") that does not cover tax filing. A policy may sit on a page we did not read, such as terms or an FAQ. Ask each company for its promise in writing.
+**None of the 11 pages promises to refund its fee if it misses the IRS due date.** Form5472.online lists 8 business days for a Form 1065 and a "Zero-Penalty Guarantee". We did not read its full terms. Doola has a formation guarantee ("we'll refund that portion") that does not cover tax filing. A policy may sit on a page we did not read, such as terms or an FAQ. Ask each company for its promise in writing.
 
 **Our promise, in writing:** send complete documents by 1 March 2027. We file by 15 March 2027, or we refund our fee. The refund does not cover IRS penalties. A price with no date promise leaves the late penalty with you.
 
 ## What a multi-member LLC pays: three worked examples
 
-These totals use only the page prices above, read on 21 December 2026. We did not request a quote from any company. Your total depends on your income, your states and your forms. Cleer's page says how many K-1s its base price covers, and Greenback's says how many partners. For the others we show the extra-partner price as stated.
+These totals use only the page prices above, read on 2 January 2027. We did not request a quote from any company. Your total depends on your income, your states and your forms. Cleer's page says how many K-1s its base price covers, and Greenback's says how many partners. For the others we show the extra-partner price as stated.
 
 **Worked totals from page prices**
 
 | Company | 2 partners, no US business income | 3 partners | 2 partners, US business income (8804 and 8805) |
 |---|---|---|---|
-| Taxes for Expats | $800 | $800 plus $75 per extra K-1 | $1,600 ($800 plus $800) |
+| Form5472.online | $578, or $677 with income or expenses | $677, or $776 with income or expenses | Not priced |
+| Taxes for Expats | $800 | Not stated | $1,600 ($800 plus $800) |
 | Z-Tax | From $900 | From $900 plus from $100 per added partner | Not mentioned |
 | Cleer | $999 to $1,999 by tier | Same tier price (3 K-1s included) | Same tier price (up to 3 of each included). Extras $249 each |
 | Greenback | $800, if it takes your case | $895 ($800 plus $95), if it takes your case | Not stated |
@@ -222,18 +225,18 @@ We file Form 7004 by 15 March 2027 if your documents reach us after 1 March. It 
 
 ## How we checked
 
-We read each provider page in a browser on 21 December 2026, including Cleer's price tabs. On 29 December 2026 we read Greenback's business return page and corrected its rows: an earlier version said it named no Form 1065 and no partner count. On 2 January 2027 we read Nonresident Tax's federal tax page and corrected its rows: an earlier version used only its plans page. Scope, prices and quoted words come from the page text. We read the IRS pages for the due date, the extension rule, the signing rule and the withholding rule. We read Revenue Procedure 2025-32 for the penalty amount.
+We first read these pages in December 2026. On 2 January 2027 we read each one again, including Cleer's price tabs, and added Form5472.online. We also corrected Taxes for Expats: an earlier version listed a $75 fee per extra K-1, but that fee is in its list for personal returns. Earlier corrections: Greenback's rows on 29 December 2026 and Nonresident Tax's on 2 January 2027. Scope, prices and quoted words come from the page text. We read the IRS pages for the due date, the extension rule, the signing rule and the withholding rule. We read Revenue Procedure 2025-32 for the penalty amount.
 
 We did not buy any service, request any quote, test any turnaround, read reviews or judge quality. We did not repeat any company's claims about its competitors. A "not stated" cell means the page we read did not say. Other companies file Form 1065 and are not listed. Some pages failed to load or showed no Form 1065 price, so those firms are left out. Pages change. Spot an error? [Tell us](mailto:gautham@sellontube.com) and we will fix it.
 
-Provider pages, each read 2026-12-21: [Cleer](https://cleertax.com/pricing), [Greenback pricing](https://greenbacktaxservices.com/pricing), [Greenback business returns](https://www.greenbacktaxservices.com/services/small-business-tax-return-for-americans-living-abroad/) (read 2026-12-29), [Taxes for Expats](https://www.taxesforexpats.com/services/fees-all-forms.html), [1040 Abroad](https://1040abroad.com/services/irs-form-1065/), [Firstbase](https://firstbase.io/pricing), [Z-Tax](https://sites.google.com/site/zaraktaxconsulting/professional-fee-schedule), [Doola tax page](https://doola.com/products/tax-package), [Doola pricing](https://doola.com/pricing), [Globalfy](https://globalfy.com/en/plans-and-prices/), [Nonresident Tax](https://nonresident.tax/federal-tax/) (read 2027-01-02) and [Easyfiling](https://easyfiling.com/).
+Provider pages, each read 2027-01-02: [Form5472.online prices](https://www.form5472.online/pricing) and its [Form 1065 page](https://www.form5472.online/multi-member-llc-form-1065-schedule-k-1), [Cleer](https://www.cleertax.com/pricing/), [Greenback services](https://www.greenbacktaxservices.com/services/), [Greenback business returns](https://www.greenbacktaxservices.com/services/small-business-tax-return-for-americans-living-abroad/), [Taxes for Expats](https://www.taxesforexpats.com/services/fees-all-forms.html), [1040 Abroad](https://1040abroad.com/services/irs-form-1065/), [Firstbase](https://firstbase.io/pricing), [Z-Tax](https://sites.google.com/site/zaraktaxconsulting/professional-fee-schedule), [Doola tax page](https://www.doola.com/tax-filing/), [Doola pricing](https://doola.com/pricing), [Globalfy](https://globalfy.com/en/plans-and-prices/), [Nonresident Tax](https://nonresident.tax/federal-tax/) and [Easyfiling](https://easyfiling.com/).
 
 ## Sources and dates
 
-- IRS, [Instructions for Form 1065 (2025 edition)](https://www.irs.gov/instructions/i1065), checked 2026-12-21.
-- IRS, [Instructions for Form 7004](https://www.irs.gov/instructions/i7004), checked 2026-12-21.
-- IRS, [Instructions for Forms 8804, 8805, and 8813](https://www.irs.gov/instructions/i8804), checked 2026-12-21.
-- IRS, [Revenue Procedure 2025-32, section 4](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), $260 for returns required to be filed in 2027, checked 2026-12-21.
+- IRS, [Instructions for Form 1065 (2025 edition)](https://www.irs.gov/instructions/i1065), checked 2027-01-02.
+- IRS, [Instructions for Form 7004](https://www.irs.gov/instructions/i7004), checked 2027-01-02.
+- IRS, [Instructions for Forms 8804, 8805, and 8813](https://www.irs.gov/instructions/i8804), checked 2027-01-02.
+- IRS, [Revenue Procedure 2025-32, section 4](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), $260 for returns required to be filed in 2027, checked 2027-01-02.
 - [Treas. Reg. 1.6081-5](https://www.law.cornell.edu/cfr/text/26/1.6081-5), extension for books kept outside the US, checked 2026-12-21.
 - IRS, [Topic 254, How to choose a tax return preparer](https://www.irs.gov/taxtopics/tc254) and [Instructions for Form 5472](https://www.irs.gov/instructions/i5472), checked 2026-12-17.
 - Our own terms: [pricing](/pricing/), the [Form 1065 service page](/services/form-1065-filing/) and [how we review a filing](/how-we-review/).
