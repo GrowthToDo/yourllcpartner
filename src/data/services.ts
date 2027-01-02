@@ -1,4 +1,5 @@
 import { S } from './sources';
+import { OFFER_ON } from '../config';
 
 export interface Service {
   slug: string; name: string; title: string; description: string; h1: string; summary: string; intro: string;
@@ -225,3 +226,11 @@ const allServices: Service[] = [
 ];
 
 export const services: Service[] = allServices.filter((s) => !PAUSED.includes(s.slug));
+
+/** One price sentence for boxes and tool results, for example "$149 for the first 27 LLCs, then $249. From $349 with loans, ...". */
+export const priceLine = (slug: string): string => {
+  const s = services.find((x) => x.slug === slug);
+  if (!s) return '';
+  const main = OFFER_ON && s.offer ? `${s.offer} for the first 27 LLCs, then ${s.price}.` : `${s.flat ? '' : 'From '}${s.price}.`;
+  return s.cardNote ? `${main} ${s.cardNote}` : main;
+};

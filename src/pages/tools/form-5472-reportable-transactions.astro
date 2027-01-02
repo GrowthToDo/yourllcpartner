@@ -1,4 +1,5 @@
 ---
+import { waLink } from '../../config';
 import Base from '../../layouts/Base.astro';
 import ReportableChecker from '../../components/ReportableChecker.astro';
 import SourceNote from '../../components/SourceNote.astro';
@@ -71,5 +72,10 @@ const schema = [{
       ['26 CFR 1.482-1(i)(7), definition of transaction (Cornell LII copy)', 'https://www.law.cornell.edu/cfr/text/26/1.482-1'],
     ]} />
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Want us to file from your list?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I used your transaction checker. Can you file my 2026 Form 5472?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>

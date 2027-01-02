@@ -123,7 +123,12 @@ const faqs: [string, string][] = [
       ['IRS Instructions for Form 5472', 'https://www.irs.gov/instructions/i5472'],
     ]} />
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Need the rates for a Form 5472?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I used your exchange rate tool. Can you file my 2026 Form 5472?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
 <style>
   .table td{font-variant-numeric:tabular-nums}

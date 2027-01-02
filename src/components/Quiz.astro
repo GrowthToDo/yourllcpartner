@@ -1,9 +1,7 @@
 ---
 // The price in the result comes from services.ts, so it changes with OFFER_ON.
-import { OFFER_ON } from '../config';
-import { services } from '../data/services';
-const s = services.find((x) => x.slug === 'form-5472-filing')!;
-const price = (OFFER_ON && s.offer ? `${s.offer} launch price for the first 27 LLCs, then ${s.price}. ` : `${s.price}. `) + s.cardNote;
+import { priceLine } from '../data/services';
+const price = priceLine('form-5472-filing');
 ---
 <div class="quiz tool" id="quiz" data-print-tool data-price={price}><noscript>Turn on JavaScript to use the check.</noscript></div>
 <script>
@@ -24,7 +22,7 @@ const price = (OFFER_ON && s.offer ? `${s.offer} launch price for the first 27 L
     late: ['See a CPA or EA about the earlier year', 'We file the coming season only and do not handle missed years.', 'Hi Gautham, I did the Form 5472 check on your site. I want you to file my 2026 Form 5472. What do you need from me to start?', 'We file for tax year 2026 only. You can still book your 2026 filing with us; a US CPA or EA handles the earlier years.'],
     corp: ['This service is not the right fit', 'An LLC taxed as a corporation files a full return. Ask a CPA or EA.'],
     usoffice: ['Your case needs a CPA or EA', 'A US office or staff can change what you must file.'],
-    ask: ['Ask us before you decide', 'One of your answers needs a closer look. Formation costs and payments made for the LLC are easy to miss.', 'I did the Form 5472 check and my result needs a closer look. Can you help?'],
+    ask: ['Ask us before you decide', 'One of your answers needs a closer look. Formation costs and payments made for the LLC are easy to miss.', 'I did the Form 5472 check and my result needs a closer look. Can you help?', `Tell us which answer you were unsure about. We say whether your case fits before you pay. Our price: ${document.getElementById('quiz')!.dataset.price}`],
     likely: ['Your LLC likely needs Form 5472 for 2026', 'For a calendar year it is due 15 April 2027. We prepare the forms, you approve them, and we fax them to the IRS.', 'I did the Form 5472 check. My LLC likely needs the 2026 filing. What is the next step?', `Our price: ${document.getElementById('quiz')!.dataset.price}`],
   };
   // Tone band per outcome (D-49): go = likely needs the filing, ask = needs a closer look, refer = outside this check.
