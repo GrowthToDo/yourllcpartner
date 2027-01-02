@@ -49,7 +49,8 @@ const json = JSON.stringify(chatData, shown).replace(/</g, '\\u003c');
 .ylp-chat__launcher-photo{display:block;width:100%;height:100%;border-radius:999px;object-fit:cover}
 .ylp-chat__launcher-badge{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:24px;height:24px;border:2px solid #fff;border-radius:999px;background:var(--c-brand);color:#fff}
 .ylp-chat[data-open="true"] .ylp-chat__launcher{display:none}
-.ylp-chat :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ylp-chat :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.ylp-chat__head :focus-visible{outline-color:var(--gold)}
 
 .ylp-chat__nudge{display:flex;align-items:center;gap:4px;max-width:280px;margin:0 0 12px auto;padding:4px 4px 4px 14px;background:#fff;border:1px solid var(--c-line);border-radius:999px;box-shadow:0 8px 24px rgba(10,25,48,.16)}
 .ylp-chat__nudge[hidden]{display:none}
@@ -95,7 +96,7 @@ const json = JSON.stringify(chatData, shown).replace(/</g, '\\u003c');
 .ylp-chat__form{display:flex;gap:8px;padding:12px 16px;background:#fff;border-top:1px solid var(--c-line)}
 .ylp-chat__input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--c-body);border-radius:999px;font:inherit;font-size:16px;color:var(--c-text);background:#fff}
 .ylp-chat__input::placeholder{color:var(--c-body)}
-.ylp-chat__input:focus-visible{outline:3px solid var(--gold);outline-offset:0}
+.ylp-chat__input:focus-visible{outline:3px solid var(--navy);outline-offset:0}
 .ylp-chat__send{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:999px;background:var(--c-brand);color:#fff;cursor:pointer}
 .ylp-chat__send:hover{background:var(--c-hover)}
 .ylp-chat__foot{padding:8px 16px 12px;background:#fff;color:var(--c-body);font-size:13px;text-align:center}

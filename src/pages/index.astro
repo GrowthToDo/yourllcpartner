@@ -36,6 +36,13 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
     <div class="wrap">
       <h2>What we file</h2>
       <p class="lead">Tax filings for foreign-owned US LLCs, for tax year 2026.</p>
+      <div class="notice date-promise">
+        <p><strong>Our date promise.</strong> We file by the IRS due date, or we refund our fee. The refund does not cover IRS penalties.</p>
+        <ul>
+          <li><strong>One owner (Form 5472):</strong> send complete documents by 1 April 2027 and we file by 15 April 2027.</li>
+          <li><strong>Two or more owners (Form 1065):</strong> send complete documents by 1 March 2027 and we file by 15 March 2027.</li>
+        </ul>
+      </div>
       <ServiceCards />
     </div>
   </section>
@@ -44,8 +51,8 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
       <h2>Four steps, done properly</h2>
       <ol class="grid four steps">
         <li class="card"><h3>Check</h3><p>Tell us about your LLC. We reply within two working days and say whether your case fits.</p></li>
-        <li class="card"><h3>Agree</h3><p>You get the price and terms in writing, and give consent for us to handle your data.</p></li>
-        <li class="card"><h3>Send documents</h3><p>Send statements after your year closes. We give you upload instructions when you book.</p></li>
+        <li class="card"><h3>Agree</h3><p>You get the price and terms in writing, and give consent for us to handle your data. You pay the full fee before we prepare your forms.</p></li>
+        <li class="card"><h3>Send documents</h3><p>Your 2026 statements are ready to collect. Send them once we agree the work. We give you upload instructions when you book.</p></li>
         <li class="card"><h3>Approve and file</h3><p>You review and sign. We send it and give you the proof.</p></li>
       </ol>
     </div>
@@ -61,7 +68,7 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
         <h3>Go to a CPA or EA if</h3>
         <ul class="cross">
           <li>The IRS sent a letter or penalty notice, or you need someone to represent you.</li>
-          <li>Earlier years were due and not filed.</li>
+          <li>You need an earlier year filed. We can still file your 2026 return.</li>
           <li>You need income tax advice or a treaty position.</li>
           <li>Your LLC has a US office or staff.</li>
         </ul>
@@ -73,8 +80,8 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
       <h2>Questions owners ask</h2>
       <Faq items={[
         ['I had no sales. Do I need to file anything?', 'Often yes. A foreign-owned single-member LLC may need Form 5472 if money moved between you and the LLC, and your state may have its own yearly requirements.'],
-        ['When should I start?', 'Now is a good time to book. You send documents after your year closes. For calendar-year LLCs, partnership returns are due 15 March 2027 and Form 5472 on 15 April 2027.'],
-        ['Do you handle late years or IRS penalties?', 'No. We file the coming season only. For missed years or IRS letters, see a CPA or EA soon, because letters can carry deadlines.'],
+        ['When should I start?', 'Now. If your LLC uses the calendar year, 2026 has closed and your statements are ready to collect. Form 1065 is due 15 March 2027, and Form 5472 is due 15 April 2027.'],
+        ['Do you handle late years or IRS penalties?', 'No. We file tax year 2026 only. You can still book your 2026 filing with us; a US CPA or EA handles the earlier years. For an IRS letter, see a CPA or EA soon, because letters can carry deadlines.'],
       ]} />
       <p class="actions guide-links"><a href="/resources/form-5472-foreign-owned-llc/">Form 5472 guide</a><a href="/resources/form-5472-no-income/">No income in 2026?</a><a href="/resources/first-year-us-llc-filing/">Formed the LLC in 2026?</a><a href="/resources/form-1065-foreign-partners/">More than one owner?</a></p>
       <SourceNote checked={CHECKED} links={[S.i5472, S.i1065]} />
@@ -108,6 +115,10 @@ import { BRAND, SHOW_EXPERIENCE_LINE, EXPERIENCE_LINE, OFFER_ON, waLink } from '
   .trk .pend .dot { background: #fff; border: 2px solid #b9c2d0; color: #6b7690; }
   .trk-sm { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--slate); }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .date-promise { max-width: none; border-left: 4px solid var(--gold); font-size: 16px; }
+  .date-promise ul { margin: 8px 0 0; padding-left: 20px; }
+  .date-promise li + li { margin-top: 4px; }
+  .date-promise p, .date-promise li { max-width: none; }
   .hero-pill { text-decoration: none; }
   .hero-pill:hover { text-decoration: underline; }
   .hero-pill s { font-weight: 500; }

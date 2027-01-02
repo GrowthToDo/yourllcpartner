@@ -33,6 +33,9 @@ const DEFAULT_CHIPS: Chip[] = [
   { label: 'Talk to a person', go: 'HUMAN' },
 ];
 
+/** Country names people type. Weak keywords: a real topic in the same message wins. */
+const COUNTRIES = ['india', 'canada', 'united kingdom', 'uk', 'england', 'spain', 'uae', 'dubai', 'australia', 'new zealand', 'singapore', 'malaysia', 'mexico', 'germany', 'france', 'italy', 'portugal', 'netherlands', 'belgium', 'switzerland', 'austria', 'ireland', 'sweden', 'norway', 'denmark', 'finland', 'poland', 'romania', 'greece', 'turkey', 'ukraine', 'estonia', 'israel', 'nigeria', 'kenya', 'ghana', 'south africa', 'egypt', 'morocco', 'pakistan', 'bangladesh', 'sri lanka', 'nepal', 'indonesia', 'philippines', 'thailand', 'vietnam', 'china', 'hong kong', 'taiwan', 'japan', 'korea', 'brazil', 'argentina', 'colombia', 'chile', 'peru', 'saudi arabia', 'qatar'];
+
 const A: Record<string, Answer> = {};
 
 /* ---------- guided flow ---------- */
@@ -80,7 +83,7 @@ We prepare Form 5472 with the pro forma Form 1120 for tax year 2026. You check a
 A.REL = {
   title: 'Loans and related companies',
   text: `If you lent money to the LLC, or the LLC paid your family or your other company, or bought from them, those are related dealings.
-**Form 5472 with related dealings** is from $349. We read your bank statements and confirm the price in writing before you pay.`,
+**Form 5472 with related dealings** is from $349. Tell us about the loans or payments. We confirm the price in writing before you pay.`,
   keywords: ['!loan', '!lent', 'lend', 'owner draw', 'capital i put', 'capital contribution', 'money i put', 'put in money', 'borrow', 'related party', 'related parties', 'related company', 'related dealing', 'my other company', 'my indian company', 'my company in', 'parent company', 'family member', 'my family', 'my own company', 'own company', 'inventory from', 'bought inventory', 'lent money', 'loaned', 'loan to my llc', 'import', 'bought from', 'paid my', 'transfer pricing'],
   cta: [wa('Ask on WhatsApp', "Hi, I need Form 5472 filed, and my LLC has related dealings. What do you need from me to start?"), { label: 'See pricing', href: '/pricing/' }],
   chips: [{ label: 'Check my transactions', go: 'NEED' }, { label: 'Talk to a person', go: 'HUMAN' }],
@@ -160,12 +163,43 @@ A.NEED = {
   title: 'Do I need to file?',
   text: `Often yes. A foreign-owned single-member LLC may need Form 5472 even with no income, if money moved between you and the LLC. Money you paid to form or fund the LLC can count.
 Our free check asks a few questions and tells you if you likely need to file. Your answers stay in your browser.`,
-  keywords: ['need to file', 'have to file', 'must i file', 'should i file', 'do i file', 'required to file', 'filing compulsory', 'filing mandatory', 'filing required', 'need filing', 'mandatory', 'compulsory', 'no income', 'zero income', 'no revenue', 'zero revenue', 'no sale', 'zero sale', 'any sale', 'any income', 'any revenue', 'any transaction', '0 transaction', '0 income', '0 revenue', '0 sale', 'income nahi', 'file karna padega', 'karna padega', 'no transaction', 'no activity', 'dormant', 'inactive', 'no money', 'made nothing', 'doing nothing', 'sitting there', 'without income', 'without us income', 'no us income', 'covered by', 'apply to me', 'does this apply', 'need to report', 'send anything to', 'not active', 'never used', 'did nothing', 'no business', 'no profit', 'loss', 'nil return', 'nil', 'zero return', 'empty llc', 'not started', 'reportable', 'is it required', 'is filing required', 'still need to file'],
+  keywords: ['need to file', 'have to file', 'must i file', 'should i file', 'do i file', 'required to file', 'filing compulsory', 'filing mandatory', 'filing required', 'need filing', 'mandatory', 'compulsory', 'no income', 'zero income', 'no revenue', 'zero revenue', 'no sale', 'zero sale', 'any sale', 'any income', 'any revenue', 'any transaction', '0 transaction', '0 income', '0 revenue', '0 sale', 'income nahi', 'file karna padega', 'karna padega', 'no transaction', 'no activity', 'zero activity', '0 activity', 'any activity', 'nothing happened', 'dormant', 'inactive', 'no money', 'made nothing', 'doing nothing', 'sitting there', 'without income', 'without us income', 'no us income', 'covered by', 'apply to me', 'does this apply', 'need to report', 'send anything to', 'not active', 'never used', 'did nothing', 'no business', 'no profit', 'loss', 'nil return', 'nil', 'zero return', 'empty llc', 'not started', 'reportable', 'is it required', 'is filing required', 'still need to file'],
   cta: [
     { label: 'Check if I need to file', href: '/tools/do-i-need-to-file/' },
     { label: 'Check my transactions', href: '/tools/form-5472-reportable-transactions/' },
   ],
   chips: [{ label: 'Form 5472 filing', go: 'F5472' }, { label: 'When is it due?', go: 'DEADLINE' }, { label: 'Talk to a person', go: 'HUMAN' }],
+};
+A.COUNTRY = {
+  title: 'Do you serve my country?',
+  text: `Yes, in most cases. We work with owners who live outside the US, are not US citizens or US tax residents, and own the LLC themselves.
+We file US forms only. Your home country has its own rules for a US LLC, so ask a local adviser about those.`,
+  keywords: ['!do you serve', '!which countries', '!which country', '!my country', '~i live in', '~living in', '~i am from', '~im from', '~resident of', '~citizen of', 'outside the us', 'work with client in', ...COUNTRIES.map((c) => `~${c}`)],
+  cta: [wa('Ask on WhatsApp', 'Hi, I live outside the US and own a US LLC. Can you do my 2026 filing?'), { label: 'Country guides', href: '/us-llc-tax/' }],
+  chips: [{ label: 'Do I need to file?', go: 'NEED' }, { label: 'Prices', go: 'PRICE' }],
+};
+A.NEW26 = {
+  title: 'LLC formed in 2026',
+  text: `A new LLC can have a filing for its first year. Money you paid to form or fund the LLC in 2026 can be reportable, even with no sales.
+Our free check helps you see whether you likely need to file.`,
+  keywords: ['!formed in 2026', '!formed my llc in 2026', '!opened in 2026', '!opened my llc in 2026', '!started in 2026', '!registered in 2026', '!created in 2026', '!formed this year', '!formed last year', 'first year', 'first time filing', 'first filing', 'just formed'],
+  cta: [{ label: 'Check if I need to file', href: '/tools/do-i-need-to-file/' }, ask5472],
+  chips: [{ label: 'Form 5472 filing', go: 'F5472' }, { label: 'When is it due?', go: 'DEADLINE' }],
+};
+A.OLDER = {
+  title: 'LLC formed before 2026',
+  text: `We can look at your 2026 filing. Each tax year is a separate filing, so check whether an earlier year was also due.
+If an earlier year was due and not filed, a US CPA or EA handles that one. You can still book your 2026 filing with us.`,
+  keywords: ['!formed in 2025', '!opened in 2025', '!started in 2025', '!registered in 2025', '!created in 2025', '!since 2025', '!formed in 2024', '!opened in 2024', '!started in 2024', '!registered in 2024', '!created in 2024', '!since 2024'],
+  cta: [wa('Ask about my 2026 filing', 'Hi, my LLC was formed before 2026. Can you do its 2026 filing?'), mail],
+  chips: [{ label: 'Do I need to file?', go: 'NEED' }, { label: 'Prices', go: 'PRICE' }],
+};
+A.SPECIAL = {
+  title: 'More than one LLC, a married couple, or a closed LLC',
+  text: `We look at these cases one by one. Tell us how many LLCs there are, who owns each one and whether any has closed. We say whether your case fits, and the price, before you pay.`,
+  keywords: ['!two llc', '!2 llc', '!three llc', '!3 llc', '!second llc', '!multiple llc', '!several llc', '!husband and wife', '!wife and i', '!husband and i', '!me and my wife', '!me and my husband', '!married couple', '!my spouse', '!closed my llc', '!llc is closed', '!dissolved my llc', '!closed in 2026', '!dissolved in 2026'],
+  cta: [wa('Ask on WhatsApp', 'Hi, I have a question about my LLC. Here is how it is owned:'), mail],
+  chips: [{ label: 'Prices', go: 'PRICE' }, { label: 'When is it due?', go: 'DEADLINE' }],
 };
 A.DEADLINE = {
   title: 'Due dates',
@@ -191,9 +225,10 @@ Sources: IRS Instructions for Form 5472 and IRS Revenue Procedure 2025-32.`,
 /* ---------- what we do not do ---------- */
 A.LATE = {
   title: 'Missed or late years',
-  text: `We file the coming season only, tax year 2026. We do not handle missed years or late filings.
-For earlier years that were due and not filed, please see a CPA or EA soon.`,
-  keywords: ['late', '!missed', 'missing', '!back filing', '!back year', 'past year', 'previous year', 'prior year', 'earlier year', 'old year', 'backlog', 'catch up', 'didnt file', 'did not file', 'never filed', 'not filed', 'filed nothing', 'nothing filed', 'forgot', 'forgot to file', '!missed deadline', '!missed the deadline', '2019', '2020', '2021', '2022', 'overdue', 'delinquent', '2023', '2024', '2025', '!deadline passed', '!already passed', '!past the date', 'did not know', 'didnt know', '!remove penalty', 'penalty removal', 'waive', 'after deadline', 'streamlined', 'reasonable cause', 'abate', 'abatement'],
+  text: `We file tax year 2026 only. We do not handle missed years or late filings.
+For earlier years that were due and not filed, please see a CPA or EA soon. You can still book your 2026 filing with us.`,
+  keywords: ['late', '!missed', 'missing', '!back filing', '!back year', 'past year', 'previous year', 'prior year', 'earlier year', 'old year', 'backlog', 'catch up', 'didnt file', 'did not file', 'never filed', 'not filed', 'filed nothing', 'nothing filed', 'forgot', 'forgot to file', '!missed deadline', '!missed the deadline', '2019', '2020', '2021', '2022', 'overdue', 'delinquent', '2023', '2024', '2025 return', '2025 tax', '2025 filing', '2025 form', 'for 2025', 'file 2025', 'filed 2025', 'year 2025', '!deadline passed', '!already passed', '!past the date', 'did not know', 'didnt know', '!remove penalty', 'penalty removal', 'waive', 'after deadline', 'streamlined', 'reasonable cause', 'abate', 'abatement'],
+  cta: [wa('Ask about my 2026 filing', 'Hi, an earlier year was not filed. I want to ask about my 2026 filing only.'), mail],
   chips: [{ label: 'What we do file', go: 'F5472' }, { label: 'Penalty for not filing', go: 'PENALTY' }],
 };
 A.IRSLETTER = {
@@ -208,13 +243,15 @@ A.ADVICE = {
   text: `We do not give legal or income tax advice, or take treaty positions.
 If you need advice on how much tax you owe, whether your income is effectively connected, or your LLC has a US office or US staff, please see a CPA or EA.`,
   keywords: ['advice', 'advise', 'tax planning', 'save tax', 'reduce tax', 'reduce my tax', 'save my tax', 'lower my tax', 'minimize tax', 'minimise tax', 'avoid tax', 'how much tax', 'should i pay tax', 'pay tax in', 'tax in my country', 'tax will i pay', 'owe tax', 'tax rate', 'treaty', 'dtaa', 'double tax', 'taxed twice', 'tax twice', 'eci', 'effectively connected', 'us office', 'us staff', 'us employee', 'employee in the us', 'office in the us', 'nexus', 'sales tax', 'gst', 'income tax in india', 'tax in canada', 'cra', 'hmrc', 'itr', 'withholding', 'should i elect', 's corp', 'c corp', '8832', '2553', 'lawyer', 'legal'],
+  cta: [wa('Ask about the filing itself', 'Hi, I have a question about the 2026 filing for my LLC.'), mail],
   chips: [{ label: 'What we do file', go: 'F5472' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 A.FORMATION = {
   title: 'Forming an LLC, EIN or bank',
   text: `We do not form LLCs, get EINs or ITINs, act as registered agent, or open bank accounts.
-We prepare the yearly US tax filings for an LLC you already own.`,
+We prepare the yearly US tax filings for an LLC you already own. Already have the LLC? Ask about its 2026 filing.`,
   keywords: ['form an llc', 'form a llc', 'form llc', 'formation', 'open the llc', 'open an llc for me', 'dont have one yet', 'dont have an llc', 'no llc yet', 'register an llc', 'register llc', 'registration', 'incorporate', 'open an llc', 'open llc', 'start an llc', 'start a llc', 'set up an llc', 'setup llc', 'new llc', 'create llc', 'ein', 'itin', 'ss-4', 'ss4', 'bank account', 'open a bank', 'mercury', 'relay', 'payoneer', '~stripe', 'registered agent', 'virtual address', 'boi', 'dissolve', 'close my llc', 'close llc'],
+  cta: [wa('Ask about my 2026 filing', 'Hi, I already have a US LLC. Can you file for 2026?'), mail],
   chips: [{ label: 'What we do file', go: 'F5472' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 A.STATE = {
@@ -231,8 +268,8 @@ A.PROCESS = {
   title: 'How it works',
   text: `Four steps:
 - **Check:** tell us about your LLC. We reply within two working days and say whether your case fits.
-- **Agree:** you get the price and terms in writing, and consent to us handling your data.
-- **Send documents:** after your year closes, using the upload instructions we give you.
+- **Agree:** you get the price and terms in writing, and consent to us handling your data. You pay the full fee before we prepare your forms.
+- **Send documents:** once we agree the work, send your 2026 statements with the upload instructions we give you.
 - **Approve and file:** you review and sign. We fax it to the IRS and send you the fax report.
 For Form 5472, we check the bank statements of every LLC that had transactions in 2026. An LLC with no money in or out in 2026 (including owner contributions or loans) skips this step. You confirm "no activity" in writing when you start.
 A foreign-owned single-member LLC cannot e-file Form 5472. It goes by fax or mail. The fax report shows it went through; it is not an IRS acceptance.`,
@@ -277,7 +314,7 @@ A.SECURITY = {
 We ask for your written consent first, then send upload instructions. We never ask for bank or payment logins or passwords.
 What you type in this chat stays in your browser. We do not receive or store it.`,
   keywords: ['safe', 'secure', 'security', 'privacy', 'private', 'confidential', 'data', 'protect', 'gdpr', 'leak', 'upload', 'secure to send', 'safe to send', 'store my', 'keep my', 'delete my', 'send my passport', 'send passport', 'email my', 'whatsapp my', 'share my', 'login', 'password', 'bank login'],
-  cta: [{ label: 'How we handle documents', href: '/security/' }],
+  cta: [{ label: 'How we handle documents', href: '/security/' }, askWa, mail],
   chips: [{ label: 'Documents we need', go: 'DOCS' }, { label: 'Talk to a person', go: 'HUMAN' }],
 };
 
