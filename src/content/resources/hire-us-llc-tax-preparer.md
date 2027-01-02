@@ -2,7 +2,8 @@
 title: "Read This Before You Hire Someone to File Your US LLC Taxes"
 description: "Five questions to ask before you hire a Form 5472 preparer for your US LLC, with good answers, warning signs and a message you can copy and send."
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-02
+checked: 2026-12-17
 author: "gautham"
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
 image: "/images/hire-us-llc-tax-preparer/share.png"
@@ -18,13 +19,13 @@ sources:
   - ["IRS Instructions for Form 1120", "https://www.irs.gov/instructions/i1120"]
 ---
 
+**The short answer:** to choose a Form 5472 preparer, ask five things. What date will they file by? How do they confirm the owners and find your reportable transactions? Who prepares the return, and how many foreign-owned LLCs have they worked on? How do they send it? What proof do you get? Get the answers in writing.
+
 Your US LLC may have to file with the IRS even if it earned nothing. Money you put in or took out can be enough, and the penalty for not filing Form 5472 on time is $25,000.
 
 So you look for someone to handle it. The IRS says anyone can be a paid preparer if they have a Preparer Tax Identification Number (PTIN). It also says their skills and education differ. Sorting them out is left to you.
 
-I am Gautham at Your LLC Partner, and filing these forms is what we sell. Put the questions below to any preparer, including us.
-
-**The short answer:** to choose a Form 5472 preparer, ask five things. What date will they file by? How do they confirm the owners and find your reportable transactions? Who prepares the return, and how many foreign-owned LLCs have they worked on? How do they send it? What proof do you get? Get the answers in writing.
+I am Gautham at Your LLC Partner, and filing these forms is what we sell. Put those questions to any preparer, including us.
 
 ## First, check that your LLC has to file
 
@@ -101,7 +102,7 @@ If they fax it, ask for the transmission report. If they mail it, ask what posti
 
 Ask to read the return before it goes, and for a copy of everything that was sent. The IRS also tells taxpayers to use a preparer who gives them a copy.
 
-On price, ask what costs extra. Extensions, loans between you and the LLC, and payments to your other companies are common places for a quote to grow. Get the final figure in writing before you agree. [Ours are on one page.](/pricing/) To see what twelve providers list, read [Form 5472 filing cost](/resources/form-5472-filing-cost/). To see who signs and what each one promises, with a pick for each need, read [best Form 5472 filing service](/resources/form-5472-filing-options/).
+On price, ask what costs extra. Extensions, loans between you and the LLC, and payments to your other companies are common places for a quote to grow. Get the final figure in writing before you agree. [Ours are on one page.](/pricing/) To see what 13 providers list, read [Form 5472 filing cost](/resources/form-5472-filing-cost/). To see who signs and what each one promises, with a pick for each need, read [best Form 5472 filing service](/resources/form-5472-filing-options/).
 
 ## Copy this message and send it to any preparer
 
