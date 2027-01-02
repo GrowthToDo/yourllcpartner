@@ -31,7 +31,7 @@ const schema = [{ '@type': 'CollectionPage', name: title, description, url: new 
         </ul>
       </section>
     ))}
-    <p>Also see <a href="/best/">the best service for each need</a>, <a href="/compare/">comparisons</a> and <a href="/alternatives/">alternatives</a>.</p>
+    <p class="more">Also see <a href="/best/">the best service for each need</a>, <a href="/compare/">comparisons</a> and <a href="/alternatives/">alternatives</a>.</p>
   </div>
   <CtaBand />
 </Base>
@@ -41,5 +41,6 @@ const schema = [{ '@type': 'CollectionPage', name: title, description, url: new 
   .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .list .card { display: flex; flex-direction: column; gap: 8px; }
   .list .card > * { margin: 0; }
+  .more { margin-top: 28px; }
   .list .micro { margin-top: auto; }
 </style>
