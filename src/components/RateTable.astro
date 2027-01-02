@@ -28,7 +28,7 @@ const { id, label, rows } = Astro.props;
   .rates th, .rates td { padding: 10px 12px; }
   .rates td { font-variant-numeric: tabular-nums; }
   .long { overflow-wrap: anywhere; }
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 760px) {
     .years { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
     .years legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--slate); }
     .years label { position: relative; display: block; cursor: pointer; }
@@ -50,7 +50,7 @@ const { id, label, rows } = Astro.props;
     .rates:has([value='2022']:checked) .y2022,
     .rates:has([value='2021']:checked) .y2021 { display: table-cell; }
     /* the column names stay in view under the site header */
-    .rates thead th { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line), 1px 0 0 #fff; }
+    .rates thead { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line); }
   }
   @media screen and (max-width: 359px) {
     .rates table { font-size: 13px; }

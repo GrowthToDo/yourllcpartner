@@ -89,7 +89,8 @@ const schema = [{
     .lines :is(th, td):not(:first-child) { width: 76px; padding-right: 0; text-align: right; }
     .lines td { font-weight: 700; color: var(--navy); }
     /* Received and Paid stay in view under the site header */
-    .lines thead th { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line), 1px 0 0 #fff; vertical-align: bottom; }
+    .lines thead { position: sticky; top: 68px; z-index: 1; background: #fff; box-shadow: 0 1px 0 var(--line); }
+    .lines thead th { vertical-align: bottom; }
     .lines thead th:not(:first-child) { word-spacing: 100vw; }
   }
 </style>
