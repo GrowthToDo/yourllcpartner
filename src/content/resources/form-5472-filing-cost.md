@@ -24,7 +24,7 @@ sources:
   - ["ForeignLLCTax pricing, checked 2027-01-02", "https://foreignllctax.com/pricing"]
 ---
 
-Most done-for-you Form 5472 filings for a foreign-owned single-member LLC cost $299 to $399. Seven of the 12 providers we read that file for you sit in that band. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. We charge $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices read on each provider's page on 2 January 2027.
+Most done-for-you Form 5472 filings for a foreign-owned single-member LLC cost $299 to $399. Seven of the 12 providers we read that file for you sit in that band. The lowest of those lists $149, and Firstbase lists $899 a year as a package. Two automatic tools cost $49, and one of them, Snapfile, also faxes the form. We charge $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices read on each provider's page on 2 January 2027.
 
 The 2027 in the title is the filing season: the return is for tax year 2026 and is due in April 2027. The page price is only part of the cost. The rest is what each provider includes and what it bills on top: an extension, a rush, a late year, a second LLC. Who signs, how each one sends the form and what proof you get are in our [comparison of Form 5472 filing options](/resources/form-5472-filing-options/). Form 1065 and other comparisons are on our [compare page](/compare/).
 
@@ -123,7 +123,8 @@ The IRS instructions for Form 5472 set a $25,000 penalty for a form not filed wh
 
 We do not fit every case. Based on what each page says, another provider may suit you better when:
 
-- **You want the lowest price and will send it yourself.** ForeignLLCTax lists $49 for guided forms you sign and file. 5472Direct lists $149 with the sending left to you.
+- **You want the lowest price and no person's review.** [Snapfile](https://snapfile.tax/pricing) lists $49 to build the forms from your answers, take your signature online and fax them. No accountant reviews them. We did not find whether it can fax a 2026 form before the IRS publishes the 2026 Form 1120.
+- **You want a low price and will send it yourself.** ForeignLLCTax lists $49 for guided forms you sign and file. 5472Direct lists $149 with the sending left to you.
 - **You want the lowest reviewed-and-faxed price.** Form5472 Prep lists $149 at standard speed, matching our launch price and $100 under our standard $249.
 - **You want a named signer on the page.** 5472Direct names the US tax professional who signs. Illuminous Accounting and Form5472.online say a US CPA signs, and each names its CPA. Illuminous Accounting also sells IRS representation.
 - **You have a missed earlier year.** We file tax year 2026 only. 5472Direct says it prepares tax years 2023 to 2025. Several others in the table list late-year pricing. Check that each page covers your year.
@@ -144,7 +145,7 @@ Our [five questions to ask any preparer](/resources/hire-us-llc-tax-preparer/) w
 
 ### How much does it cost to file Form 5472?
 
-Most done-for-you services charge $299 to $399 for a single-member LLC: seven of the 12 we read. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. Our standard price is $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices were read on 2 January 2027 and can change.
+Most done-for-you services charge $299 to $399 for a single-member LLC: seven of the 12 we read. The lowest of those lists $149, and Firstbase lists $899 a year as a package. Two automatic tools, Snapfile and ForeignLLCTax, cost $49. Our standard price is $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices were read on 2 January 2027 and can change.
 
 ### What do you get for $149?
 

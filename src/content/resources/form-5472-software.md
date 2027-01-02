@@ -18,20 +18,20 @@ sources:
   - ["ForeignLLCTax terms (read 2027-01-02)", "https://foreignllctax.com/terms"]
 ---
 
-**TurboTax does not support Form 5472. TaxAct lists it inside its $172.99 corporate program, but asks buyers for a US address, US phone and US card. And no software can e-file it for you: the IRS makes a foreign-owned, one-owner LLC fax or mail the form.** So software fills in boxes. You still print, sign, send and keep the proof.
+**TurboTax does not support Form 5472. TaxAct lists it inside its $172.99 corporate program, and its help page asks buyers abroad for a US address, phone and card. No software can e-file it, because the IRS makes a foreign-owned LLC with one owner fax or mail the form.** Two tools built for this exact filing cost $49: ForeignLLCTax, where you send the forms, and Snapfile, which faxes them for you.
 
-For one simple LLC, the choice is usually between the free IRS forms, a $49 tool, and paying someone. We are one of the services you can pay, so check the links. We read every page here on 2 January 2027.
+You can also use the free IRS forms, or pay a person. We are one of the services you can pay. We read every page here on 2 January 2027. That day, the IRS had not yet published the 2026 Form 1120 that goes with Form 5472, so some tools and services were still waiting for it.
 
 ## What each option does for a foreign-owned LLC with one owner
 
 | Option | Price | Form 5472? | The catch |
 |---|---|---|---|
 | IRS forms from irs.gov | Free | Yes | You work out every box yourself |
-| [ForeignLLCTax](https://foreignllctax.com/pricing) | $49 once, or a $99 bundle for 2026 | Yes, with the cover Form 1120 | You check, sign and send it |
-| [TaxAct Business 1120](https://www.taxact.com/business-taxes/online/c-corporation) | $172.99 | Listed, up to five copies | Built for full corporate returns. US address, phone and card asked for |
+| [ForeignLLCTax](https://foreignllctax.com/pricing) | $49 once. It also sells a $99 bundle for 2026, and its pages do not agree on whether $49 covers 2026 today | Yes, with the Form 1120 cover page | You check, sign and send it |
+| [Snapfile](https://snapfile.tax/pricing) | $49 once; $69 for each extra past year | Yes, with the Form 1120 cover page, and it faxes both | Automatic checks only. No accountant reviews it |
+| [TaxAct Business 1120](https://www.taxact.com/business-taxes/online/c-corporation) | $172.99 | Listed, up to five copies | Built for full corporate returns. Its help page asks for a US address, phone and card |
 | [TurboTax Desktop Business](https://turbotax.intuit.com/small-business-taxes/cd-download) | $194 | **No** | Windows 11 only |
-| [5472Direct](https://www.5472direct.com/pricing), you send it | $149 | Yes | Not software alone: a named preparer reviews and signs. 2026 is not open for payment yet |
-| **Your LLC Partner (us)** | **<span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249** | Yes | A service: we prepare it, you approve, we fax it |
+| **Your LLC Partner (us)** | **<span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249. From $349 with loans, family payments or a second company** | Yes | Not software. A person prepares it, you approve, we fax it |
 
 We could not read H&R Block's or FreeTaxUSA's form lists, so we can't tell you whether they support Form 5472.
 
@@ -41,7 +41,7 @@ The IRS instructions say: "If you are a foreign-owned U.S. DE, you cannot file F
 
 You send two forms together:
 
-1. **Form 5472,** which lists the money that moved between you and the LLC.
+1. **Form 5472,** which lists what moved between the LLC and you, your family or your other companies.
 2. **A "pro forma" Form 1120,** which works as a cover page. You fill in only the name, address, EIN and a few tick boxes, and write "Foreign-owned U.S. DE" across the top.
 
 They go by fax to 855-887-7737 or by mail to the IRS in Ogden, Utah. Do not press "e-file" on a normal Form 1120 in any program. That is a different return, for a corporation that pays tax.
@@ -50,49 +50,52 @@ They go by fax to 855-887-7737 or by mail to the IRS in Ogden, Utah. Do not pres
 
 No. Form 5472 is not on TurboTax Business's 2026 form lists, and TurboTax says: "Forms missing from the table aren't supported in TurboTax." Form 1120 is there, but only as a full corporate return.
 
-TurboTax Desktop Business does handle Form 1065, for LLCs with two or more owners. See below.
+TurboTax Desktop Business does handle [Form 1065, for LLCs with two or more owners](#two-or-more-owners-software-for-form-1065).
 
 ## Can TaxAct file Form 5472?
 
-It can fill it in. TaxAct says it supports Form 5472 "within the corporate Form 1120". Think about four points before you pay $172.99:
+It can fill it in. TaxAct says it supports Form 5472 "within the corporate Form 1120". Before you pay $172.99:
 
-- **You would buy a full corporate program to use a small part of one page.** We found no TaxAct page on the pro forma 1120, or on LLCs with one foreign owner.
+- **You would buy a full corporate program and use only a few boxes of it.** We found no TaxAct page on the pro forma 1120, or on LLCs with one foreign owner.
 - **Its Form 5472 page does not warn that this type of LLC can't e-file.** You need to know that yourself.
 - **Paying may be hard from abroad.** Its help page asks for a US address, a US phone number and a US-based credit card.
 - **The 2026 form may not be ready.** It was on TaxAct's list on 2 January, with no release date shown.
 
-## Is the $49 tool worth it?
+## Are the $49 tools worth it?
 
-ForeignLLCTax is built for this one case, and it is clear about its limits. Its terms say: "We do not sign, file, transmit, fax, mail, or otherwise deliver any form to the IRS on your behalf."
+Both are built for this one case, and both are clear about their limits.
 
-**It fits you if** you already know what counts as a reportable transaction and want the forms laid out. **It does not fit if** you want someone to check your numbers. Sales are final once you download the package.
+**ForeignLLCTax** prepares the PDFs and instructions. Its terms say: "We do not sign, file, transmit, fax, mail, or otherwise deliver any form to the IRS on your behalf." Sales are final once you download the package. Its 2026 forms carry a "DO NOT FILE" mark until the IRS publishes the 2026 Form 1120.
 
-For 2026, its forms carry a "DO NOT FILE" mark until the IRS publishes the 2026 Form 1120. When we read irs.gov on 2 January, the Form 1120 there was still the 2025 one.
+**Snapfile** builds the forms from your answers or a bank file, takes your signature online, faxes the package and gives you the fax receipt. Its price page says "no accountant or tax professional reviews it". It refunds the $49 if the fax can't be delivered. The service started in May 2026, and we did not find whether it can fax a 2026 return today.
 
-## The part no software does for you
+A $49 tool suits you if you already know which payments the form must show. If you are unsure, remember that no person checks your entries at either one.
 
-Typing the numbers is quick. Finding the right numbers is the hard part, and the program can't see your bank account.
+## What software will not ask you
+
+A program knows only what you type or upload. These are easy to miss:
 
 - Did you pay a formation fee from your own card? It can count.
-- Did you move money to yourself? It counts, even if you call it salary or a refund.
+- Did you move money to yourself? It counts, whatever name you give the payment.
 - Did the LLC pay your brother, or your company at home? That can need its own Form 5472.
 - Did you lend the LLC money? It goes in a different part of the form.
 
-A form that is substantially incomplete can be treated as not filed, and the penalty is [$25,000](/resources/form-5472-penalty/). Our free [transactions checker](/tools/form-5472-reportable-transactions/) helps you list what counts, whichever route you pick.
+The IRS can treat a form with important parts missing as not filed, and the penalty is [$25,000](/resources/form-5472-penalty/). Our free [transactions checker](/tools/form-5472-reportable-transactions/) helps you list what counts, whichever route you pick.
 
 ## Two or more owners: software for Form 1065
 
-Your LLC files Form 1065 instead, due 15 March 2027. Here software does more.
+Your LLC files Form 1065 instead, due 15 March 2027. The big programs cover that form.
 
 | | TurboTax Desktop Business | TaxAct Business 1065 |
 |---|---|---|
 | Price | $194, state extra | $162.99, plus $59.99 per state |
 | Runs on | Windows 11 | Browser, or a PC download |
+| Paying from abroad | Intuit staff answers on its forum say you need a US billing address | Help page asks for a US address, phone and card |
 | Form 1065 and Schedule K-1 | Yes | Yes |
 | Schedules K-2 and K-3, for foreign items | Listed | Listed |
-| Forms 8804 and 8805, for tax held back on foreign owners | Not on its list | Listed |
+| Forms 8804 and 8805, for foreign owners' share of US business income | Not on its list | Listed |
 
-Foreign owners often get stuck on the tax number. TaxAct says you can e-file for an owner with no US number only if that owner has applied for one. The IRS lets some foreign owners use zeros instead: our [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/#what-if-a-partner-has-no-ssn-or-itin) explains who.
+An owner with no US tax number is a common problem. In TaxAct, you can e-file only if that owner has applied for a number. The IRS has a separate rule that lets some foreign owners enter zeros, and TaxAct's page does not mention it. Our [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/#what-if-a-partner-has-no-ssn-or-itin) explains who.
 
 We file Form 1065 from $499. <span data-needs="/blog/form-1065-filing-cost/">See [what other providers charge](/blog/form-1065-filing-cost/).</span>
 
@@ -100,22 +103,24 @@ We file Form 1065 from $499. <span data-needs="/blog/form-1065-filing-cost/">See
 
 **Do it yourself if** you had a handful of simple payments, you read IRS instructions without trouble, and you can send a fax and keep the report. Follow our [7 steps to file Form 5472 yourself](/resources/file-form-5472-yourself/). You may not need software at all.
 
-**Pay someone if** you had many transfers, family or a second company is involved, or you don't want to guess.
+**Pay someone if** you had many transfers, or a loan, family or a second company is involved.
 
-**Choose us if** you live outside the US and need one simple 2026 filing:
+**We fit** if you live outside the US and need a 2026 filing. One simple LLC costs <span data-offer>$149 on the offer, then </span>$249. With a loan, family payments or a second company, it is from $349.
 
 - We read your 2026 bank statements and list what the form must show.
 - You approve the forms. We fax them and send you the fax report.
 - Send complete documents by 1 April 2027 and we file by 15 April, or we refund our fee. The refund does not cover IRS penalties.
 - You talk to Gautham on WhatsApp or email.
 
-Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. Compare us with [12 other providers](/resources/form-5472-filing-options/) first if you like.
+**Who prepares it.** A preparer in India who holds a PTIN, the number the IRS requires from paid preparers, prepares Form 5472 and signs as paid preparer. You approve it and sign as the owner.
+
+Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. We are new under this name, so there are no public reviews of us yet. Compare us with [13 other providers](/resources/form-5472-filing-options/) first if you like.
 
 ## Common questions
 
 ### What is the best software for Form 5472?
 
-For one foreign owner, the free IRS forms or the $49 ForeignLLCTax tool fit better than TaxAct's corporate program. TurboTax can't do it.
+For one foreign owner, the free IRS forms or a $49 tool, ForeignLLCTax or Snapfile, fit better than TaxAct's corporate program. TurboTax can't do it.
 
 ### Can I use IRS Free File Fillable Forms?
 
@@ -127,11 +132,11 @@ Yes. Programs such as Drake Tax and UltraTax CS have a Form 5472 screen. They ar
 
 ### Can I start in software and have you finish?
 
-Yes. Tell Gautham what you have done so far. We would still read your bank statements before we file.
+Yes. Tell Gautham what you have done so far. We would still read your bank statements before we file, so the price is the same.
 
 ### Can I ask for more time?
 
-Yes. Form 7004 gives six more months if the IRS gets it by 15 April 2027. This LLC sends it by fax or mail too, with "Foreign-owned U.S. DE" across the top. See [the Form 7004 service](/services/form-7004-extension/).
+Yes. Form 7004 gives six more months if you fax or mail it by 15 April 2027. This LLC sends it by fax or mail too, with "Foreign-owned U.S. DE" across the top. See [how the extension works](/resources/form-5472-deadline-extension/).
 
 ## How we checked
 
@@ -139,7 +144,7 @@ We read each product's price, form list and help pages, and the IRS instructions
 
 ## Talk to us
 
-Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20looked%20at%20software%20for%20Form%205472%20and%20would%20rather%20have%20someone%20file%20it.%20What%20do%20you%20need%20from%20me%20to%20start%3F) (an Indian number) with the number of owners and whether money moved in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. Please send no documents in your first message.
+Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20looked%20at%20software%20for%20Form%205472%20and%20would%20rather%20have%20someone%20file%20it.%20What%20do%20you%20need%20from%20me%20to%20start%3F) (an Indian number) with the number of owners and whether money moved in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price and tells you [how to send documents](/security/). You pay in full before we prepare the forms. Please send no documents in your first message.
 
 *We are not affiliated with the IRS or any software company named here. This page is general information, not tax or legal advice. We cannot represent you before the IRS.*
 
@@ -148,5 +153,6 @@ Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text
 - IRS: [Instructions for Form 5472 (12/2026)](https://www.irs.gov/instructions/i5472), [Form 5472](https://www.irs.gov/pub/irs-pdf/f5472.pdf), [Form 1120](https://www.irs.gov/pub/irs-pdf/f1120.pdf) and [Free File Fillable Forms list](https://www.irs.gov/e-file-providers/free-file-fillable-forms-program-limitations-and-available-forms), read 2 January 2027.
 - TurboTax: [Desktop Business](https://turbotax.intuit.com/small-business-taxes/cd-download) and [its forms table](https://ttlc.intuit.com/community/tax-planning-and-deadlines/help/irs-forms-availability-table-for-turbotax-business/00/26225), read 2 January 2027.
 - TaxAct: [Business 1120](https://www.taxact.com/business-taxes/online/c-corporation), [Business 1065](https://www.taxact.com/business-taxes/online/partnership-llc), [Form 5472 help](https://www.taxact.com/support/20250/form-5472-information-return-of-a-25-foreign-owned-u-s-corporation), [ordering from outside the US](https://support.taxact.com/support/330/ordering-from-outside-the-united-states) and [owners with no US tax number](https://www.taxact.com/support/22570/nonresident-partner-e-file-without-itin-or-ssn), read 2 January 2027.
-- [ForeignLLCTax pricing](https://foreignllctax.com/pricing), [2026 bundle](https://foreignllctax.com/early-bird-2026) and [terms](https://foreignllctax.com/terms), and [5472Direct pricing](https://www.5472direct.com/pricing), read 2 January 2027.
+- [ForeignLLCTax pricing](https://foreignllctax.com/pricing), [2026 bundle](https://foreignllctax.com/early-bird-2026) and [terms](https://foreignllctax.com/terms), and Snapfile's [pricing](https://snapfile.tax/pricing), [terms](https://snapfile.tax/terms) and [about](https://snapfile.tax/about) pages, read 2 January 2027.
+- Intuit forum answers on paying from abroad: [one](https://ttlc.intuit.com/community/taxes/discussion/foreign-billing-address-and-phone-number/00/3465374) and [two](https://ttlc.intuit.com/community/taxes/discussion/paying-for-turbo-tax-with-foreign-address/00/2674788), read 2 January 2027. They are about 1 and 4 years old.
 - Our own prices and date promise: [pricing](/pricing/).

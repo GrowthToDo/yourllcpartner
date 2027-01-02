@@ -1,6 +1,6 @@
 ---
 title: "Form 1065 Filing Cost 2027: What an LLC With Partners Pays"
-description: "Form 1065 filing costs from $349 to $1,999 on 11 provider pages. See totals for two, three and four owners abroad, and the five things that raise the price."
+description: "Form 1065 filing costs $349 to $1,999 for one return on 11 provider pages. See totals for two, three and four owners abroad, and what raises the price."
 published: 2027-01-05
 updated: 2027-01-05
 checked: 2027-01-02
@@ -20,15 +20,15 @@ sources:
   - ["Cleer, foreign-owned LLCs (read 2027-01-02)", "https://www.cleertax.com/services/taxes-foreign-owned-llc/"]
 ---
 
-**Having Form 1065 filed for a US LLC with two owners abroad costs from $349 to $1,000 as a single return, and $1,308 to $1,999 inside a yearly package. One specialist goes up to $1,999 for a busier LLC. We charge from $499, with the foreign-partner forms included if your case fits.** The return for 2026 is due 15 March 2027. Late costs $260 per owner, per month.
+**For a small US LLC with two owners abroad, one Form 1065 costs from $349 to $1,000. We charge from $499, and that includes the extra forms for foreign partners if your case fits.** An LLC with more money moving through it can pay up to $1,999, and yearly packages run from $827 to $2,499. The return for 2026 is due 15 March 2027. Late costs $260 per owner, per month.
 
-We sell this filing, so check the links as you read. We read 11 providers' pages on 2 January 2027, and we did not buy from any of them.
+We sell this filing. The rival prices come from 11 providers' own pages, read on 2 January 2027. We did not buy from any of them.
 
-This page is for an LLC with two or more owners that has not chosen to be taxed as a corporation. Own it alone? You need Form 5472 instead: see [what that costs](/resources/form-5472-filing-cost/).
+This page is for an LLC with two or more owners that has not chosen to be taxed as a corporation. If you own it alone, you need Form 5472 instead: see [what that costs](/resources/form-5472-filing-cost/).
 
 ## What two, three and four owners pay
 
-The common case first: every owner is a person living abroad, and the LLC has no US business income. That usually means no US office, no US staff and work done outside the US.
+The common case first: every owner is a person living abroad, and the LLC has no US business income. If you have a US office, US staff or work done inside the US, ask before you use these totals.
 
 **Total for one Form 1065, with a Schedule K-1 for each owner**
 
@@ -41,7 +41,7 @@ The common case first: every owner is a person living abroad, and the LLC has no
 | Taxes for Expats | $800 | Not stated | Not stated |
 | Nonresident Tax | $899 | $974 | $1,049 |
 | Z-Tax | From $900 | From $1,000 | From $1,100 |
-| Cleer, foreign-partner package, up to $5,000 income or expense | $999 | $999 | $1,098 |
+| Cleer, foreign-partner package, up to $5,000 of income or expense | $999 | $999 | From $1,098 |
 | 1040 Abroad | $1,000 | $1,000 | $1,000 |
 
 A Schedule K-1 is the page that shows one owner's share. Each owner gets one.
@@ -50,17 +50,21 @@ How to read the low and high ends:
 
 - **Easyfiling's $349 is a starting price.** Its page says "Pricing depends on your entity type and transaction volume." Its pricing page also sells tax filing inside a $999 yearly plan. Ask which one you would get.
 - **Form5472.online lists $578 if nothing happened at all.** One payment for a registered agent makes the LLC "active", so most LLCs should use the $677 line. That includes $49 to send the return to the IRS.
-- **Greenback and 1040 Abroad write mainly for US citizens abroad.** Ask whether they take owners who are not US persons.
-- **Z-Tax does not say how many owners its base price covers.** We assumed two.
-- **Cleer charges more as the LLC grows:** $1,499 from $5,000 to $250,000 of income or expense, and $1,999 up to $1 million. It also has a cheaper LLC package from $599, which does not list Schedules K-2 and K-3. Ask which one your LLC needs.
+- **Greenback and 1040 Abroad write mainly for US citizens abroad.** Ask whether they take owners who are not US citizens or residents.
+- **Z-Tax and Taxes for Expats do not say how many owners the base price covers.** We assumed two.
+- **Cleer charges more as the LLC grows:** $1,499 from $5,000 to $250,000 of income or expense, and $1,999 up to $1 million. It also has an LLC package from $599, with Forms 8804 and 8805 and one state return. That one does not list Schedules K-2 and K-3, two long schedules some LLCs with foreign owners must add.
+- **Schedules K-2 and K-3 can cost extra.** Taxes for Expats lists $200 to $500. Ask any provider about them before you pay, us included. Our [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/#do-you-need-schedules-k-2-and-k-3) shows who can skip them.
 
 ## Yearly packages that include Form 1065
 
 | Package | Price a year | Worth knowing |
 |---|---|---|
-| Globalfy Essential | $1,308 plus state fees | Includes Forms 8804 and 8805. The plan must be active at least 30 days before the tax year ends, so a new plan may not cover 2026 |
+| Form5472.online bundle | $926 plus state fees, or $827 with no activity | Registered agent and state filing included |
+| Easyfiling Business 360 | $999 plus state fees | Also includes company formation and bookkeeping software |
+| Globalfy Essential | $1,308 plus state fees | Includes Forms 8804 and 8805. The plan must be active at least 30 days before the tax year ends. Ask if one bought now can cover 2026 |
 | Firstbase | $1,799 | Unlimited K-1s and state returns. Costs more if your books are not complete |
-| doola Tax and Compliance | $1,999 plus state fees | Files an extension only if you bought before 15 February |
+| doola Tax and Compliance | $1,999 plus state fees | Its terms offer an extension only if you buy before 15 February 2027 |
+| Nonresident Tax Full Compliance | $2,499 plus state fees | Bookkeeping, state filing and registered agent included |
 
 A package makes sense if you will use the other parts, such as bookkeeping or state filings. If you only need the return, a single filing costs less.
 
@@ -68,7 +72,7 @@ A package makes sense if you will use the other parts, such as bookkeeping or st
 
 ### 1. US business income
 
-If the LLC earns income from a US trade or business, it may have to hold back tax for foreign owners. That adds Form 8804, and a Form 8805 for each of those owners. This is where totals jump.
+If the LLC has income from a US trade or business and a foreign owner shares in it, it files Form 8804, and usually a Form 8805 for that owner. It may also have to pay tax to the IRS on the owner's behalf. Totals jump here.
 
 | Provider | Forms 8804 and 8805 |
 |---|---|
@@ -77,13 +81,15 @@ If the LLC earns income from a US trade or business, it may have to hold back ta
 | Globalfy | Included in the yearly plan |
 | Taxes for Expats | $800 on top, so $1,600 |
 | Nonresident Tax | Does not take this case |
-| The other seven | No price on the pages we read |
+| doola | Its help calendar says they come with the Form 1065 filing, depending on the plan |
+| Easyfiling | Lists "Foreign partner reporting, if applicable". Ask if that means these two forms |
+| The other five | No price on the pages we read |
 
 Our [guide to Forms 8804 and 8805](/resources/forms-8804-8805/) explains who needs them.
 
 ### 2. More owners
 
-Most providers include two owners. Each extra one costs $75 to $100. Cleer includes three.
+Form5472.online, Greenback and Nonresident Tax include two owners. Cleer includes three. Where a page prices an extra owner, it is $75 to $100.
 
 ### 3. A company as an owner
 
@@ -95,7 +101,7 @@ Form 1065 needs a profit and loss figure. If nobody kept books in 2026, someone 
 
 ### 5. Starting late
 
-Form5472.online adds $199 if you order 15 days or less before the deadline. Nonresident Tax charges $1,500 in place of $899 once the return is late. An extension costs $99 there and $100 at Taxes for Expats.
+Form5472.online adds $199 if you order 15 days or less before the deadline. Nonresident Tax charges $1,500 in place of $899 once the return is late with no extension. An extension costs $99 there and $100 at Taxes for Expats.
 
 ## What we charge, and what is included
 
@@ -110,9 +116,9 @@ Why "from"? We ask a short list of questions first: how many owners, who they ar
 
 **Our date promise:** send complete documents by 1 March 2027 and we file by 15 March 2027, or we refund our fee. The refund does not cover IRS penalties. If your documents arrive after 1 March, we file for an extension by 15 March.
 
-**What we do not take:** earlier years you missed, IRS letters, treaty claims, and each owner's personal US return (Form 1040-NR). A US CPA or enrolled agent can help with those.
+**What we do not take:** earlier years you missed, penalty or question letters from the IRS, claims under a tax treaty, and each owner's personal US return (Form 1040-NR). A US CPA or enrolled agent can help with those.
 
-Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. We are new under this name, so there are no public reviews of us yet. See the [full Form 1065 service](/services/form-1065-filing/).
+Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. Our team prepares and reviews the return. We are new under this name, so there are no public reviews of us yet. See the [full Form 1065 service](/services/form-1065-filing/).
 
 ## What a late return costs
 
@@ -124,21 +130,21 @@ The IRS charges $260 for each owner, for each month or part of a month, for up t
 | 3 | $780 | $2,340 | $9,360 |
 | 4 | $1,040 | $3,120 | $12,480 |
 
-So for two owners, one month late costs more than our starting price. Form 7004 gives six more months if you send it by 15 March. Read [how the Form 1065 extension and dates work](/resources/form-1065-foreign-partners/).
+Form 7004 gives six more months if you send it by 15 March. Read [how the Form 1065 extension and dates work](/resources/form-1065-foreign-partners/).
 
 ## Can you file Form 1065 yourself?
 
 Yes. The form and instructions are free on [irs.gov](https://www.irs.gov/forms-pubs/about-form-1065). Expect to need finished books, the right owner details for each K-1, and answers on Schedule B about foreign owners. Our [line-by-line guide](/resources/form-1065-line-by-line-foreign-partners/) walks through it. <span data-needs="/compare/form-5472-software/">Thinking about TurboTax or TaxAct? See [what the software covers](/compare/form-5472-software/).</span>
 
-You may not need a return at all. The IRS says a partnership must file "unless it neither receives income nor incurs any expenditures treated as deductions or credits." That is a narrow exception. A bank fee or agent fee may count as an expense, so ask before you skip it.
+You may not need a return at all. The IRS says a partnership must file "unless it neither receives income nor incurs any expenditures treated as deductions or credits for federal income tax purposes." That is a narrow exception. A bank fee or agent fee may count as an expense, so ask before you skip it.
 
 ## When another provider fits better
 
 - **You want the lowest starting price.** Easyfiling lists $349. Get the final figure in writing.
 - **You want a US CPA named as the signer.** Form5472.online names one.
-- **Your LLC has a few simple payments and only individual owners abroad.** Nonresident Tax publishes one clear price, $899, and says 2026 is open.
+- **Your LLC has a few simple payments and only individual owners abroad.** Nonresident Tax publishes one clear price, $899, and already takes 2026. It does not take US investment income or a change of owners during the year.
 - **You need several state returns or finished books.** A Firstbase or doola package may save you time.
-- **You have missed years or an IRS letter.** Hire a US CPA, enrolled agent or attorney.
+- **You have missed years, or a penalty letter from the IRS.** Hire a US CPA, enrolled agent or attorney.
 
 Want to compare the companies and not only the price? See [the best Form 1065 service for each need](/resources/multi-member-llc-tax-filing-services/).
 
@@ -146,7 +152,7 @@ Want to compare the companies and not only the price? See [the best Form 1065 se
 
 ### How much does it cost to file Form 1065?
 
-On the 11 pages we read, a single return for two owners costs from $349 to $1,000 for a quiet LLC. Busier LLCs pay up to $1,999 at Cleer. Yearly packages cost $1,308 to $1,999. We charge from $499.
+From $349 to $1,000 for one return, on the 11 providers' pages we read, if the LLC is small and has two owners. Cleer charges up to $1,999 as income grows. We charge from $499.
 
 ### Is there an IRS fee to file Form 1065?
 
@@ -166,7 +172,7 @@ We read each provider's price and service pages on 2 January 2027, and matched t
 
 ## Talk to us
 
-Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20our%20US%20LLC%20has%20__%20owners%20outside%20the%20US.%20What%20do%20you%20need%20from%20us%20to%20start%20our%202026%20Form%201065%3F) (an Indian number) with the number of owners, where they live, and whether the LLC earned money in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. Please send no documents in your first message.
+Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20our%20US%20LLC%20has%20__%20owners%20outside%20the%20US.%20What%20do%20you%20need%20from%20us%20to%20start%20our%202026%20Form%201065%3F) (an Indian number) with the number of owners, where they live, and whether the LLC earned money in 2026. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price and tells you [how to send documents](/security/). You pay in full before we prepare the forms. Please send no documents in your first message.
 
 *We are not affiliated with the IRS. This post is general information, not tax or legal advice. We cannot represent you before the IRS.*
 

@@ -21,7 +21,7 @@ sources:
   - ["IRS Instructions for Form 5472 (read 2027-01-02)", "https://www.irs.gov/instructions/i5472"]
 ---
 
-**Stripe Atlas costs $500, paid once. After that, an Atlas LLC costs $500 a year to keep: $400 Delaware tax and $100 for the registered agent. The yearly US tax filing is separate, and we found nothing in Atlas's list that includes it.** With our filing for one owner at our standard $249, a normal later year comes to $749.
+**Stripe Atlas costs $500, paid once. After that, an Atlas LLC costs $500 a year to keep: $400 Delaware tax and $100 for the registered agent. Atlas does not list the yearly US tax filing as included, so budget for that too.** With our filing for one owner at our standard $249, a normal later year comes to $749.
 
 We sell that tax filing, and we are not connected to Stripe. We read Stripe's and Delaware's pages on 2 January 2027.
 
@@ -29,7 +29,7 @@ We sell that tax filing, and we are not connected to Stripe. We read Stripe's an
 
 **Cost of a Delaware LLC formed with Stripe Atlas, owned from outside the US**
 
-| Cost | First year | Each later year | Who you pay |
+| Cost | For your first year | For each later year | Who you pay |
 |---|---|---|---|
 | Atlas set-up, with Delaware filing fees | $500 | $0 | Stripe |
 | Registered agent | Included | $100 | Stripe charges your card |
@@ -55,8 +55,6 @@ Take an LLC formed through Atlas in September 2026 with one owner.
 | 1 June 2027 | Delaware LLC tax for 2026 | $400 |
 | September 2027 | Registered agent renewal | $100 |
 
-Two things surprise people here.
-
 - **Delaware charges the full $400 for a part year.** Its tax page says there is "no proration". An LLC formed in December pays the same as one formed in January.
 - **The tax filing comes before your first anniversary.** You may owe a 2026 filing even if you formed the LLC late in the year and sold nothing. See [what to file when you formed in 2026](/resources/first-year-us-llc-filing/).
 
@@ -64,7 +62,7 @@ With two or more owners, the date is earlier: Form 1065 is due 15 March 2027.
 
 ## Is the Delaware tax $300 or $400?
 
-It is $400. Delaware raised it from $300 with a law that took effect on 1 January 2026. Two Stripe guides and its documentation still said $300 when we read them, so set aside the higher amount. Pay late and Delaware adds $200, plus 1.5% a month on the tax and penalty. Our [Delaware LLC tax guide](/resources/delaware-llc-annual-tax/) shows how to pay it.
+It is $400. Delaware raised it from $300 with a law that took effect on 1 January 2026. Two Stripe guides and its documentation still said $300 when we read them, and so did one answer on Delaware's own FAQ page. Delaware's tax page and the law both say $400, so keep $400 ready. Pay late and Delaware adds $200, plus 1.5% a month on the tax and penalty. Our [Delaware LLC tax guide](/resources/delaware-llc-annual-tax/) shows how to pay it.
 
 ## What do you get for the $500?
 
@@ -72,7 +70,7 @@ It is $400. Delaware raised it from $300 with a law that took effect on 1 Januar
 - Delaware's filing fees.
 - The registered agent for the first year. This is the address that receives legal papers. It is not a mail-forwarding address.
 - Your company's tax number, the EIN. If you have no US Social Security number, Stripe's documentation says 10 to 45 business days after the company is formed.
-- Legal templates, and $2,500 in Stripe credits that last one year. The credits can't pay for Atlas or the registered agent.
+- Legal templates, and $2,500 in credits towards Stripe's own fees, valid for one year. The credits can't pay for Atlas or the registered agent.
 
 You do not need to live in the US or be a US citizen. Stripe has limits for some countries, so check that yours is supported.
 
@@ -94,9 +92,9 @@ Missing the filing costs far more than the filing. The IRS penalty for not filin
 |---|---|---|---|
 | One owner, outside the US | [Form 5472 with a pro forma 1120](/services/form-5472-filing/), if it had reportable dealings | 15 April 2027 | <span data-offer>$149 for the first 27 LLCs until 15 March 2027, then </span>$249 |
 | Two or more owners | [Form 1065](/services/form-1065-filing/) with a Schedule K-1 for each | 15 March 2027 | From $499 |
-| You chose corporate tax, or formed a C corporation | A full Form 1120 | Ask a US CPA or enrolled agent | We do not file this |
+| You chose corporate tax, or formed a C corporation | A full Form 1120. Ask a US CPA or enrolled agent | 15 April 2027 for a calendar year | We do not file this |
 
-Money you put in to start the LLC counts as a reportable dealing, even with no sales. Our [free filing check](/tools/do-i-need-to-file/) takes seven questions.
+A reportable dealing is money or property that moves between the LLC and you, your family or your other companies. Money you put in to start the LLC counts, even with no sales. Our price is from $349 if there are loans, family payments or a second company. Our [free filing check](/tools/do-i-need-to-file/) takes seven questions.
 
 ## Is Stripe Atlas worth it if you live outside the US?
 
@@ -115,9 +113,11 @@ We do one job: the yearly US tax filing for LLCs owned from outside the US.
 3. You send your 2026 bank statements. We read them and list what the IRS form has to show.
 4. You check and approve the forms. For Form 5472, we fax them and send you the fax report.
 
+**Who prepares it.** A preparer in India who holds a PTIN, the number the IRS requires from paid preparers, prepares Form 5472 and signs as paid preparer. You approve it and sign as the owner.
+
 For one owner, send complete documents by 1 April 2027 and we file by 15 April 2027, or we refund our fee. For two or more owners, the dates are 1 March and 15 March. The refund does not cover an IRS penalty.
 
-Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. We do not pay your Delaware tax, form companies or act as registered agent.
+Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles. We are new under this name, so there are no public reviews of us yet. We do not pay your Delaware tax, form companies or act as registered agent.
 
 ## Common questions
 
@@ -131,7 +131,7 @@ Yes, in your Stripe Dashboard. But Delaware requires every LLC to have one, so h
 
 ### What does it cost to close an Atlas LLC?
 
-Stripe lists two partners for this: one at $99 and one at $300. Unpaid Delaware tax is extra, and the LLC may still need a final US tax filing.
+Stripe lists three partners for this. Two show a price, $99 and $300. Unpaid Delaware tax is extra, and the LLC may still need a final US tax filing.
 
 ### Is the price different for an LLC with two owners?
 
@@ -143,7 +143,7 @@ We read Stripe's Atlas, pricing, documentation and support pages, Delaware's tax
 
 ## Talk to us
 
-Formed with Atlas and not sure what is due? Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20US%20LLC%20with%20Stripe%20Atlas.%20It%20has%20__%20owner(s).%20What%20do%20you%20need%20from%20me%20to%20start%20my%202026%20tax%20filing%3F) (an Indian number) with the month you formed it and the number of owners. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. Please send no documents in your first message.
+Formed with Atlas and not sure what is due? Message Gautham on WhatsApp at [+91 94004 74785](https://wa.me/919400474785?text=Hi%20Gautham%2C%20I%20formed%20my%20US%20LLC%20with%20Stripe%20Atlas.%20It%20has%20__%20owner(s).%20What%20do%20you%20need%20from%20me%20to%20start%20my%202026%20tax%20filing%3F) (an Indian number) with the month you formed it and the number of owners. Or email [gautham@sellontube.com](mailto:gautham@sellontube.com). He replies within two working days. He confirms the price and tells you [how to send documents](/security/). You pay in full before we prepare the forms. Please send no documents in your first message.
 
 *We are not affiliated with the IRS. This post is general information, not tax or legal advice. We cannot represent you before the IRS.*
 

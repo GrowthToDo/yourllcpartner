@@ -19,7 +19,7 @@ sources:
 
 **If you own a US LLC alone, live outside the US and have no US trade or business, you usually need one filing: Form 5472 with a pro forma 1120.** It applies if the LLC had reportable dealings, such as money you put in, and for tax year 2026 it is due 15 April 2027. We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026. We read Form5472 Prep and nonresident.tax again on 2 January 2027.
 
-- **Form 5472 only:** the lowest price we found with IRS faxing included is $149, at Form5472 Prep and in our launch offer.
+- **Form 5472 only:** the lowest price we found with a person's review and the IRS fax is $149, at Form5472 Prep and in our launch offer. [Snapfile](https://snapfile.tax/pricing) lists $49 with the fax, and no accountant reviews the forms (read 2 January 2027).
 - **You also run a US business:** you may owe a personal Form 1040-NR. We are not selling that return.
 - **Corporate tax election:** the LLC files a real Form 1120. Ask a US CPA, enrolled agent or attorney.
 - **Tax year:** nonresident.tax says it prepares tax year 2026, and Form5472 Prep takes 2026 pre-orders (both read 2 January 2027). Ask the rest before you pay.
@@ -32,7 +32,7 @@ This covers owners who are not US citizens or residents and live outside the US.
 
 | If you need | Look at | Listed price |
 |---|---|---|
-| The lowest listed price, Form 5472 only | Form5472 Prep | $149 |
+| The lowest price with a person's review, Form 5472 only | Form5472 Prep | $149 |
 | Form 5472 with a person reading your statements and a dated promise | Your LLC Partner | $149 offer, then $249 |
 | Both returns from one seller, with an ITIN application prepared | nonresident.tax | $399 plus $500 |
 | A CPA or enrolled agent who signs | Collie Tax | From $799 a year |
@@ -130,7 +130,7 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 ### 2. Form5472 Prep
 
-**Best for:** the lowest listed price for Form 5472.
+**Best for:** the lowest listed price for Form 5472 with a person's review.
 
 **Price:** $149 standard or $199 express per tax year, with IRS fax delivery. Its page offers a "100% money-back" guarantee if it fails to submit.
 
