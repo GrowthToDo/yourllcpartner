@@ -3,6 +3,7 @@ title: "Best Single-Member LLC Tax Filing for Non-US Owners (2027)"
 description: "Own a US LLC alone from abroad? See if Form 5472 is enough or you need a 1040-NR, and compare what each service lists for 2027."
 published: 2026-12-21
 updated: 2027-01-02
+checked: 2026-12-21
 author: "sathyanand"
 ownEnding: true
 service: { name: "Form 5472 filing", href: "/services/form-5472-filing/" }
@@ -16,7 +17,7 @@ sources:
 
 <style>@media (max-width:600px){.post table.stack caption{display:block;width:100%;box-sizing:border-box}}</style>
 
-**A non-US owner of a one-owner US LLC with no US trade or business usually needs only Form 5472 with a pro forma 1120, if it had reportable dealings.** We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026. We re-read nonresident.tax and Form5472 Prep on 2 January 2027.
+**If you own a US LLC alone, live outside the US and have no US trade or business, you usually need one filing: Form 5472 with a pro forma 1120.** It applies if the LLC had reportable dealings, such as money you put in, and for tax year 2026 it is due 15 April 2027. We file that form, so we are one of the services compared here. Prices and terms come from each company's own page, checked 21 December 2026. We read Form5472 Prep and nonresident.tax again on 2 January 2027.
 
 - **Form 5472 only:** the lowest price we found with IRS faxing included is $149, at Form5472 Prep and in our launch offer.
 - **You also run a US business:** you may owe a personal Form 1040-NR. We are not selling that return.
@@ -94,7 +95,7 @@ The LLC can still need Form 5472. The instructions say "A corporation is 25% for
 
 ## What the whole set costs
 
-**Case A, Form 5472 only:** the listed prices start at $149. The CPA-signed option starts at $799 a year. Ours is $249, or $149 under the offer. It is $349 with related dealings.
+**Case A, Form 5472 only:** the listed prices start at $149. The CPA-signed option starts at $799 a year. Ours is $249, or $149 under the offer. It is from $349 with related dealings.
 
 **Case B, Form 5472 plus 1040-NR:**
 
@@ -113,7 +114,7 @@ These are list prices for different scopes. Your final price depends on your fac
 
 **Best for:** case A, when you want a person to check your statements and a date promise in writing.
 
-**Price:** $149 for the first 27 LLCs until 15 March 2027, then $249. It is $349 with loans, related companies or imports.
+**Price:** $149 for the first 27 LLCs until 15 March 2027, then $249. It is from $349 with loans, related companies or imports.
 
 We are new: 2027 is our first filing season under our own name. The team is not new. Our team has worked on filings for 200+ foreign-owned US LLCs across the past 3 years, in earlier roles.
 
@@ -133,7 +134,7 @@ We are new: 2027 is our first filing season under our own name. The team is not 
 
 **Price:** $149 standard or $199 express per tax year, with IRS fax delivery. Its page offers a "100% money-back" guarantee if it fails to submit.
 
-**Watch out:** on 2 January 2027 the page took pre-orders for tax year 2026, with final figures confirmed once the IRS releases the 2026 Form 1120. It names no 1040-NR.
+**Watch out:** for 2026 it takes pre-orders. Its page says it emails you once the IRS releases the 2026 Form 1120, "expected in January", and you then confirm your final figures. The page does not mention a 1040-NR.
 
 ### 3. US LLC Filings
 
@@ -193,7 +194,7 @@ Cleer is not in the table. It lists a 1040-NR at $599 and says it files for fore
 
 ## How we compared
 
-We looked at four things: the listed price, the forms it covers, who signs or reviews, and the tax year. We read each company's own pages on 21 December 2026, and re-read nonresident.tax and Form5472 Prep on 2 January 2027. We did not buy any service, test turnaround or judge quality.
+We looked at four things: the listed price, the forms it covers, who signs or reviews, and the tax year. We read each company's own pages on 21 December 2026, and read Form5472 Prep and nonresident.tax again on 2 January 2027. We did not buy any service, test turnaround or judge quality.
 
 - We sell one of the options, so check our row the same way you check the others.
 - Other companies sell these filings and are not listed.
@@ -221,7 +222,7 @@ Not by the income alone. The question is whether you are engaged in a US trade o
 
 ## Sources and dates
 
-The IRS pages are listed under official sources. Company pages, all read 2026-12-21:
+The IRS pages are listed under official sources. Company pages, all read 2026-12-21 (Form5472 Prep and nonresident.tax also 2027-01-02):
 
 - [Form5472 Prep](https://form5472prep.com/)
 - [US LLC Filings](https://usllcfilings.com/)

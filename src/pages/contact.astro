@@ -7,8 +7,8 @@ import { EMAIL, WA_DISPLAY, waLink } from '../config';
 // Steps copied from the home page "Four steps" section. Design review D-33.
 const steps: [string, string][] = [
   ['Check', 'Tell us about your LLC. We reply within two working days and say whether your case fits.'],
-  ['Agree', 'You get the price and terms in writing, and give consent for us to handle your data.'],
-  ['Send documents', 'Send statements after your year closes. We give you upload instructions when you book.'],
+  ['Agree', 'You get the price and terms in writing, and give consent for us to handle your data. You pay the full fee before we prepare your forms.'],
+  ['Send documents', 'Your 2026 statements are ready to collect. Send them once we agree the work. We give you upload instructions when you book.'],
   ['Approve and file', 'You review and sign. We send it and give you the proof.'],
 ];
 ---
@@ -17,7 +17,8 @@ const steps: [string, string][] = [
     <div>
       <h1>Contact us</h1>
       <p class="sub">Ask us about your filing on WhatsApp or by email.</p>
-      <div class="actions"><a class="btn" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a></div>
+      <div class="actions"><a class="btn" href={waLink('I would like to ask about my LLC filing.')}>Message us on WhatsApp</a><a class="btn secondary" href={`mailto:${EMAIL}`}>Email us</a></div>
+      <p class="micro">Asking is free. Gautham replies within two working days.</p>
       <dl class="ways">
         <dt>WhatsApp</dt><dd><a href={waLink('I would like to ask about my LLC filing.')}>{WA_DISPLAY}</a></dd>
         <dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>

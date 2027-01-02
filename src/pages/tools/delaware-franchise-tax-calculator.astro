@@ -35,7 +35,7 @@ const schema = [{
   publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="Delaware Franchise Tax Calculator: LLC and Corporation" description="Free Delaware franchise tax calculator. A Delaware LLC pays a flat $400 a year, due 1 June. Corporations: both methods side by side, with worked examples." schema={schema} crumbs={[{ name: 'Delaware franchise tax calculator', href: '/tools/delaware-franchise-tax-calculator/' }]}>
+<Base title="Delaware Franchise Tax Calculator: LLC and Corporation" description="Free Delaware franchise tax calculator. A Delaware LLC pays a flat $400 a year, due 1 June. Corporations: both methods side by side, with worked examples." schema={schema} crumbs={[{ name: 'Free tools', href: '/tools/' }, { name: 'Delaware franchise tax calculator', href: '/tools/delaware-franchise-tax-calculator/' }]}>
   <div class="wrap page-head prose">
     <h1>Delaware franchise tax calculator</h1>
     <p class="sub"><strong>A Delaware LLC pays a flat $400 a year, due 1 June. A Delaware corporation pays the lower of two methods, from $175 up to $200,000, due 1 March.</strong></p>
@@ -121,5 +121,10 @@ const schema = [{
     <Faq items={faq} />
     <SourceNote checked="19 December 2026" links={links} />
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Your LLC may also have an IRS filing"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I own a Delaware LLC from outside the US. What do I file with the IRS for 2026?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>

@@ -17,7 +17,7 @@
 
 import Slugger from 'github-slugger';
 
-const CLOSING = /^(want a second pair of eyes|want a person to look|ask us$|talk to us$|next step$|now ask us$|not sure which one is yours|our scope$)/i;
+const CLOSING = /^(want a second pair of eyes|want a person to look|want us to fill it in|ask us$|talk to us$|next step$|now ask us$|not sure which one is yours|our scope$)/i;
 const SOURCES = /^sources and dates$/i;
 
 const isEl = (n, tag) => n && n.type === 'element' && (!tag || n.tagName === tag);

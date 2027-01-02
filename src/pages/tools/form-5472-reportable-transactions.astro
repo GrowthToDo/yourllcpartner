@@ -1,4 +1,5 @@
 ---
+import { waLink } from '../../config';
 import Base from '../../layouts/Base.astro';
 import ReportableChecker from '../../components/ReportableChecker.astro';
 import SourceNote from '../../components/SourceNote.astro';
@@ -12,7 +13,7 @@ const schema = [{
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="Form 5472 Reportable Transactions Checker (Free Tool)" description={description} schema={schema} crumbs={[{ name: 'Form 5472 reportable transactions checker', href: '/tools/form-5472-reportable-transactions/' }]}>
+<Base title="Form 5472 Reportable Transactions Checker (Free Tool)" description={description} schema={schema} crumbs={[{ name: 'Free tools', href: '/tools/' }, { name: 'Form 5472 reportable transactions checker', href: '/tools/form-5472-reportable-transactions/' }]}>
   <div class="wrap page-head">
     <h1>Form 5472 reportable transactions checker</h1>
     <p class="sub">Tick what happened during the tax year and get a list, with form lines, to hand to a preparer. This is for a US LLC with one foreign owner that has not chosen to be taxed as a corporation. This is a first screen, not tax advice.</p>
@@ -71,5 +72,10 @@ const schema = [{
       ['26 CFR 1.482-1(i)(7), definition of transaction (Cornell LII copy)', 'https://www.law.cornell.edu/cfr/text/26/1.482-1'],
     ]} />
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Want us to file from your list?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I used your transaction checker. Can you file my 2026 Form 5472?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>

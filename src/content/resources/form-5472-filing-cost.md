@@ -24,9 +24,9 @@ sources:
   - ["ForeignLLCTax pricing, checked 2027-01-02", "https://foreignllctax.com/pricing"]
 ---
 
-Most done-for-you Form 5472 filings for a foreign-owned single-member LLC cost $299 to $399. Seven of the 12 providers we read that file for you sit in that band. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. We charge $249. Prices read on each provider's page on 2 January 2027.
+Most done-for-you Form 5472 filings for a foreign-owned single-member LLC cost $299 to $399. Seven of the 12 providers we read that file for you sit in that band. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. We charge $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices read on each provider's page on 2 January 2027.
 
-The 2027 in the title is the filing season: the return is for tax year 2026 and is due in April 2027. The page price is only part of the cost. The rest is what each provider includes and what it bills on top: an extension, a rush, a late year, a second LLC. Who signs, how each one sends the form and what proof you get are in our [comparison of Form 5472 filing options](/resources/form-5472-filing-options/).
+The 2027 in the title is the filing season: the return is for tax year 2026 and is due in April 2027. The page price is only part of the cost. The rest is what each provider includes and what it bills on top: an extension, a rush, a late year, a second LLC. Who signs, how each one sends the form and what proof you get are in our [comparison of Form 5472 filing options](/resources/form-5472-filing-options/). Form 1065 and other comparisons are on our [compare page](/compare/).
 
 ## The price table, read on 2 January 2027
 
@@ -34,7 +34,7 @@ Prices are in US dollars, for one single-member LLC owned by one non-US person, 
 
 | Provider | Price | Form 7004 (extension) |
 |---|---|---|
-| **Your LLC Partner** | **$249; from $349 with loans, related companies or imports** | **[$49](/services/form-7004-extension/), only with our Form 5472 filing** |
+| **Your LLC Partner** | **$149 for the first 27 LLCs until 15 March 2027, then $249; from $349 with loans, family or related companies, or imports** | **[$49](/services/form-7004-extension/), or $19 on the offer, only with our Form 5472 filing** |
 | [Form5472 Prep](https://www.form5472prep.com/) | $149 standard; $199 express | $19 |
 | [5472Direct](https://www.5472direct.com/) | $199 faxed by them; $249 with a CPA review; $149 sent by you | Free tool, January to 15 April |
 | [form5472.tax](https://form5472.tax/) | $299 flat | Not on the page we read |
@@ -69,6 +69,7 @@ Four notes on the table:
 
 - **Who is open for 2026.** Nonresident Tax and Form5472.online say they take tax year 2026. Form5472 Prep takes pre-orders. 5472Direct quotes 2026 prices, but its price page says 2026 opens once the IRS publishes its final 2026 forms. Ask before you plan around a price.
 - **Form5472.online's lower total is for an LLC with no income and no expenses.** Most trading LLCs should compare the $547 figure. Its home page applies $547 to "reportable activity", so confirm which price you get.
+- **Nonresident Tax lists $599 if a company owns the LLC** (read 2 January 2027). The $399 is for an individual owner.
 - **Firstbase's page footer is dated 2025.** Check that $899 is its price for tax year 2026. A separate $1,799 on the same page belongs to C-Corps and multi-member LLCs.
 - **US LLC Filings says updated pricing is available on request.** See its banner above.
 
@@ -91,7 +92,7 @@ Extras that recur across rows: a second tax year, an extension, a rush, a second
 
 ## What we charge
 
-Our standard price for Form 5472 plus the [pro forma 1120](/resources/pro-forma-1120/) is **$249 per LLC for tax year 2026**. It is **from $349** if your LLC has loans between you and it, payments with other companies you own, or imports. We tell you the final price in writing before you agree to anything. A lower offer price can apply for a limited number of LLCs. [Current offer terms are on our pricing page](/pricing/), and only there. The full service is on our [Form 5472 filing page](/services/form-5472-filing/).
+Our standard price for Form 5472 plus the [pro forma 1120](/resources/pro-forma-1120/) is **$249 per LLC for tax year 2026**. It is **from $349** if your LLC has loans between you and it, payments with your family or other companies you own, or imports. We tell you the final price in writing before you agree to anything. The launch offer is **$149** for the first 27 LLCs that pay by 15 March 2027. [Current offer terms are on our pricing page](/pricing/). The full service is on our [Form 5472 filing page](/services/form-5472-filing/).
 
 What the price includes:
 
@@ -121,7 +122,7 @@ The IRS instructions for Form 5472 set a $25,000 penalty for a form not filed wh
 We do not fit every case. Based on what each page says, another provider may suit you better when:
 
 - **You want the lowest price and will send it yourself.** ForeignLLCTax lists $49 for guided forms you sign and file. 5472Direct lists $149 with the sending left to you.
-- **You want the lowest reviewed-and-faxed price.** Form5472 Prep lists $149 at standard speed, under our standard $249.
+- **You want the lowest reviewed-and-faxed price.** Form5472 Prep lists $149 at standard speed, matching our launch price and $100 under our standard $249.
 - **You want a named signer on the page.** 5472Direct names the US tax professional who signs. Illuminous Accounting and Form5472.online say a US CPA signs, and each names its CPA. Illuminous Accounting also sells IRS representation.
 - **You have a missed earlier year.** We file tax year 2026 only. 5472Direct says it prepares tax years 2023 to 2025. Several others in the table list late-year pricing. Check that each page covers your year.
 - **You need it within a day or two.** US LLC Filings lists a 24-hour option at $399. Laramie Ledger lists express preparation at +$149. Form5472.online lists 24 to 48 hours at +$299. 5472Direct says forms are ready to sign within 24 hours of payment, once it opens tax year 2026.
@@ -141,11 +142,11 @@ Our [five questions to ask any preparer](/resources/hire-us-llc-tax-preparer/) w
 
 ### How much does it cost to file Form 5472?
 
-Most done-for-you services charge $299 to $399 for a single-member LLC: seven of the 12 we read. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. Our standard price is $249. Prices were read on 2 January 2027 and can change.
+Most done-for-you services charge $299 to $399 for a single-member LLC: seven of the 12 we read. The lowest lists $149, and Firstbase lists $899 a year as a package. A do-it-yourself tool costs $49. Our standard price is $249, or $149 for the first 27 LLCs that pay by 15 March 2027. Prices were read on 2 January 2027 and can change.
 
 ### What do you get for $149?
 
-Two providers list $149, with different terms. Form5472 Prep reviews the forms and faxes them at standard speed. 5472Direct reviews and signs them and leaves the sending to you. Ask any provider who reviews the forms, how they are sent and what record you receive.
+Two other providers list $149, with different terms. Form5472 Prep reviews the forms and faxes them at standard speed. 5472Direct reviews and signs them and leaves the sending to you. Our launch price is also $149: we read your bank statements, prepare both forms, and fax them after you approve. Ask any provider who reviews the forms, how they are sent and what record you receive.
 
 ### Does the price include the pro forma 1120?
 

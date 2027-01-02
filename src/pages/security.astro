@@ -1,4 +1,5 @@
 ---
+import { EMAIL, waLink } from '../config';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="How we handle your documents | Your LLC Partner" description="What documents we ask for, how you send them to us, and what we never ask for: no bank logins, no passwords." crumbs={[{ name: 'Document security', href: '/security/' }]}>
@@ -8,7 +9,12 @@ import Base from '../layouts/Base.astro';
     <p>We ask for your written consent first. Then we send you upload instructions. Do not send documents before that.</p>
     <h2>What we ask for</h2>
     <ul><li>The LLC’s formation and EIN documents</li><li>Statements for each account the LLC used</li><li>Your identity and address details</li><li>Copies of earlier filings, if any</li></ul>
+    <h2>Who uses them, and why</h2>
+    <p>Your preparer works from India. We use your documents only to prepare your filing and to meet record-keeping duties, and we keep them no longer than that needs. You can ask to see, correct or delete your data at any time. Our <a href="/privacy/">privacy note</a> has the details.</p>
     <h2>What we never ask for</h2>
     <ul><li>Bank or payment account logins or passwords</li><li>Documents by email or chat</li></ul>
+    <h2>Ask us first</h2>
+    <p>Not sure what is safe to send? Ask before you send anything. You do not need documents to ask a question.</p>
+    <div class="actions"><a class="btn" href={waLink('Hi Gautham, I have a question about how you handle documents.')}>Message us on WhatsApp</a><a href={`mailto:${EMAIL}`}>Or email us</a></div>
   </div>
 </Base>

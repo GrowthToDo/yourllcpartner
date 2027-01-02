@@ -110,7 +110,7 @@ const offAxis = [
         <p class="sub">If you alone own a US LLC and live in the UK, the IRS generally wants <strong>Form 5472 with a pro forma Form 1120</strong> for 2026. That holds with no sales. It is due by <strong>15 April 2027</strong>. The IRS takes this form by fax or post only, not online. The form looks at money moving between you and your LLC, not at profit.</p>
         <p class="ctry-two"><strong>Two or more owners?</strong> Your form and date are different: usually Form 1065, by 15 March 2027. <a href="#two-owners">Go to your part</a>.</p>
       </div>
-      <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>From {PO}</strong> for the first 27 LLCs to book and pay, then {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} <a href="#price">Full price and terms below</a>.</p>
+      <p>We prepare the forms, you check them, we fax them, and you get the fax report. {OFFER_ON ? <Fragment><strong>{PO}</strong> for the first 27 LLCs to book and pay, then {P}.</Fragment> : <Fragment><strong>{P}</strong> for one Form 5472.</Fragment>} It starts at $349 with loans, imports, or payments to your family or a company you also own. <a href="#price">Full price and terms below</a>.</p>
       <div class="actions"><a class="btn" href={wa}>Message us on WhatsApp</a><a href="#price">See price and steps</a></div>
       <p class="micro">Gautham replies within two working days.</p>
       {SHOW_EXPERIENCE_LINE ? <p class="proof">{EXPERIENCE_LINE} <a href="/how-we-review/">See how we review a filing</a>.</p> : <p class="proof"><a href="/how-we-review/">See how we review a filing</a>.</p>}
@@ -123,7 +123,7 @@ const offAxis = [
         <div><dt>Forms</dt><dd>Form 5472 + pro forma Form 1120</dd></div>
         <div><dt>Due for 2026</dt><dd><strong>15 April 2027</strong></dd></div>
         <div><dt>Sent by</dt><dd>Fax or post only, not online</dd></div>
-        <div><dt>Our price</dt><dd>{OFFER_ON ? <Fragment><strong>From {PO}</strong> for the first 27 LLCs, then {P}</Fragment> : <strong>{P}</strong>}</dd></div>
+        <div><dt>Our price</dt><dd>{OFFER_ON ? <Fragment><strong>{PO}</strong> for the first 27 LLCs, then {P}</Fragment> : <strong>{P}</strong>}</dd></div>
         <div><dt>You get</dt><dd>The forms to check, then the fax report</dd></div>
         <div><dt>If it is missed</dt><dd>IRS penalty from $25,000</dd></div>
       </dl>
@@ -481,11 +481,11 @@ const offAxis = [
         <div class="card cpu-p">
           <p class="tag">More to report</p>
           <p class="price">from $349</p>
-          <p>If the LLC has loans, imports, or payments to a company you also own.</p>
+          <p>If the LLC has loans, imports, or payments to your family or a company you also own.</p>
         </div>
       </div>
       <p class="cpu-incl">That covers a check of your bank statements, both forms, your approval, the fax and the fax report.</p>
-      <p class="cpu-incl">If the LLC has loans, imports, or payments to a company you also own, the price starts at $349. The IRS wants one Form 5472 for each related party, so list them all.</p>
+      <p class="cpu-incl">If the LLC has loans, imports, or payments to your family or a company you also own, the price starts at $349. The IRS wants one Form 5472 for each related party, so list them all.</p>
       <p class="cpu-incl">For scale only, at our example rate of £1 = $1.25, {OFFER_ON ? `${PO} is about £${gbp(PO)} and ${P} about £${gbp(P)}` : `${P} is about £${gbp(P)}`}. Your bank sets the real rate on the day.</p>
 
       <h3 class="cpu-h3">What we do and do not do</h3>

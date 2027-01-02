@@ -20,7 +20,7 @@ const schema = [{
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': new URL('/#org', Astro.site).href },
 }];
 ---
-<Base title="When Are LLC Taxes Due? 2027 Filing Deadlines" description={description} schema={schema} crumbs={[{ name: 'LLC tax filing deadlines 2027', href: '/tools/llc-tax-deadlines/' }]}>
+<Base title="When Are LLC Taxes Due? 2027 Filing Deadlines" description={description} schema={schema} crumbs={[{ name: 'Free tools', href: '/tools/' }, { name: 'LLC tax filing deadlines 2027', href: '/tools/llc-tax-deadlines/' }]}>
   <div class="wrap page-head">
     <h1>LLC tax filing deadlines 2027 for non-US owners</h1>
     <p class="sub"><strong>A foreign-owned single-member LLC files Form 5472 with a pro forma 1120 by 15 April 2027. A multi-member LLC files Form 1065 by 15 March 2027.</strong> Federal dates are for tax year 2026 on a calendar year. Pick the ones that apply and add them to your calendar.</p>
@@ -59,5 +59,10 @@ const schema = [{
     <Faq items={faqs} />
     <SourceNote checked={CHECKED} links={[S.i1065, S.i5472, S.i1120, S.i7004, S.i1040nr, S.nra, ['26 U.S.C. 7503, weekends and holidays (Cornell LII copy)', 'https://www.law.cornell.edu/uscode/text/26/7503'], S.de, ['Delaware Division of Corporations, annual report and tax payments', 'https://corp.delaware.gov/paytaxes/'], S.wy]} />
   </div>
-  <CtaBand />
+  <CtaBand
+    title="Want your filing done before the date?"
+    text="Message Gautham on WhatsApp. He replies within two working days."
+    primary={['Message us on WhatsApp', waLink('Hi Gautham, I used your deadlines tool. What do you file for my US LLC for 2026, and by when?')]}
+    secondary={['Take the free filing check', '/tools/do-i-need-to-file/']}
+  />
 </Base>
